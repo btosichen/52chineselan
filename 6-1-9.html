@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>第九課 火燒連環船｜自學寶典</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#FFFBEF; --paper:#FFFFFF; --line:#FFE3B3;
+  --ink:#2B2A4C; --ink2:#4E4C70; --ink3:#8A88A8;
+  --pink:#FF5C8A; --pink-lt:#FFE4EC;
+  --orange:#FF8A1F; --orange-lt:#FFEEDB;
+  --sun:#FFC83D; --sun-lt:#FFF6D6;
+  --mint:#14B87A; --mint-lt:#DDF8EC;
+  --sky:#1F9BFF; --sky-lt:#DFF1FF;
+  --grape:#9A5CF0; --grape-lt:#F0E6FF;
+  --ok:#12A866; --ok-lt:#DCF7E9; --bad:#F2405E; --bad-lt:#FFE3E8;
+  --f-display:'LXGW WenKai TC','Kaiti TC','BiauKai','DFKai-SB','Noto Serif TC',serif;
+  --f-body:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;
+  --r:20px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);background-image:radial-gradient(#FFE6A8 1.4px,transparent 1.4px);background-size:26px 26px;color:var(--ink);font-family:var(--f-body);font-size:19px;line-height:1.85}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:4px solid var(--sky);outline-offset:2px}
+
+/* ===== header ===== */
+.top{position:sticky;top:0;z-index:50;background:linear-gradient(100deg,#FF5C8A 0%,#FF8A1F 35%,#FFC83D 62%,#14B87A 82%,#1F9BFF 100%);box-shadow:0 4px 20px rgba(255,92,138,.3);color:#fff}
+.top-in{max-width:960px;margin:0 auto;padding:10px 16px 0;display:flex;align-items:center;gap:12px}
+.logo{flex:none;width:58px;height:58px;border-radius:18px;background:#fff;display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.15);animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-4px) rotate(3deg)}}
+.top h1{margin:0;font-family:var(--f-display);font-size:1.6rem;letter-spacing:.08em;line-height:1.2;text-shadow:0 2px 5px rgba(0,0,0,.2)}
+.top .sub{font-size:.85rem;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.2)}
+.overall{margin-left:auto;text-align:center;background:rgba(255,255,255,.95);color:var(--pink);border-radius:16px;padding:4px 12px;font-size:.75rem;font-weight:700;line-height:1.3;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.overall b{display:block;font-size:1.3rem;color:var(--ink);white-space:nowrap}
+.tabs{max-width:960px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 12px 0;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:0;background:rgba(255,255,255,.28);padding:9px 15px;border-radius:16px 16px 0 0;font-weight:900;font-size:1rem;color:#fff;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.2);transition:.15s}
+.tab:hover{background:rgba(255,255,255,.45)}
+.tab.on{background:var(--bg);color:var(--tc);text-shadow:none}
+
+main{max-width:960px;margin:0 auto;padding:22px 16px 90px}
+.panel[hidden]{display:none}
+h2.ttl{font-family:var(--f-display);font-size:2rem;margin:6px 0 4px;color:var(--tc);display:flex;align-items:center;gap:10px}
+h2.ttl .em{font-size:2.2rem}
+.lead{color:var(--ink2);margin:0 0 18px;font-size:1.05rem}
+h3{font-size:1.3rem;margin:26px 0 12px;display:flex;align-items:center;gap:8px}
+h3 .pill{font-size:.8rem;padding:2px 12px;border-radius:99px;color:#fff;background:var(--tc)}
+
+.card{background:var(--paper);border-radius:var(--r);padding:18px 20px;margin:14px 0;box-shadow:0 4px 0 var(--line),0 6px 18px rgba(255,138,31,.10);border:3px solid var(--line)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.tag{display:inline-block;padding:1px 10px;border-radius:99px;font-size:.82rem;font-weight:700;margin-right:4px}
+.t-pink{background:var(--pink-lt);color:#C8285A}.t-orange{background:var(--orange-lt);color:#C25A00}.t-mint{background:var(--mint-lt);color:#08805A}.t-sky{background:var(--sky-lt);color:#0B6BC2}.t-grape{background:var(--grape-lt);color:#6B30C2}.t-sun{background:var(--sun-lt);color:#9A6A00}
+mark{background:linear-gradient(transparent 55%,#FFE27A 55%);color:inherit;padding:0 2px}
+.big{font-size:1.15rem}
+.note{background:var(--sun-lt);border:3px dashed var(--sun);border-radius:16px;padding:12px 16px;margin:12px 0}
+.note b{color:#B07800}
+
+/* info cards on home */
+.fact{border-radius:var(--r);padding:16px 18px;color:var(--ink);border:3px solid}
+.fact .ic{font-size:2rem;line-height:1}
+.fact h4{margin:4px 0 6px;font-size:1.15rem}
+.fact p{margin:0}
+.f1{background:var(--pink-lt);border-color:#FFB3C8}.f2{background:var(--sky-lt);border-color:#9DD3FF}.f3{background:var(--mint-lt);border-color:#93E6C3}.f4{background:var(--grape-lt);border-color:#CFB2FA}.f5{background:var(--orange-lt);border-color:#FFC58F}.f6{background:var(--sun-lt);border-color:#FFE08A}
+
+/* flow */
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.step{flex:1 1 160px;background:#fff;border:3px solid var(--c);border-radius:18px;padding:10px 12px;position:relative}
+.step .no{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;font-weight:900;margin-right:6px}
+.step .yw{font-family:var(--f-display);font-size:1.15rem;font-weight:700;color:var(--c)}
+.step .bh{font-size:.92rem;color:var(--ink2)}
+.arrow{align-self:center;font-size:1.6rem;color:var(--orange)}
+.vs{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;font-family:var(--f-display);font-size:1.6rem;margin:6px 0}
+.vs .box{padding:10px 20px;border-radius:18px;font-weight:700}
+
+/* text */
+.sent{background:#fff;border-radius:var(--r);border:3px solid var(--line);padding:16px 18px;margin:14px 0;box-shadow:0 4px 0 var(--line)}
+.sent .hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.sent .num{width:34px;height:34px;border-radius:50%;background:var(--c,var(--orange));color:#fff;display:grid;place-items:center;font-weight:900}
+.yw{font-family:var(--f-display);font-size:1.65rem;line-height:2;letter-spacing:.06em}
+.kw{border-bottom:3px dotted var(--pink);cursor:pointer;color:#C8285A;font-weight:700;border-radius:4px;padding:0 1px}
+.kw:hover,.kw.on{background:var(--pink-lt)}
+.bub{display:none;background:var(--pink-lt);border-radius:14px;padding:8px 14px;margin:6px 0;font-size:1rem}
+.bub.show{display:block}
+.bh-box{display:none;background:var(--sky-lt);border-left:6px solid var(--sky);border-radius:12px;padding:10px 14px;margin-top:8px}
+.bh-box.show{display:block}
+.btn{border:0;border-radius:14px;padding:8px 16px;font-weight:900;font-size:1rem;background:var(--c,var(--sky));color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.15);transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.btn.ghost{background:#fff;color:var(--c,var(--sky));border:3px solid var(--c,var(--sky));box-shadow:none}
+.btn.sm{padding:4px 12px;font-size:.9rem}
+
+/* word cards */
+.flip{perspective:900px;height:178px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .fa,.flip .fbk{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:3px solid}
+.flip .fa{background:#fff;border-color:var(--c)}
+.flip .fa .ch{font-family:var(--f-display);font-size:3.2rem;line-height:1.1;color:var(--c);font-weight:700}
+.flip .fa .zy{font-size:.85rem;color:var(--ink3)}
+.flip .fbk{background:var(--cl);border-color:var(--c);transform:rotateY(180deg);font-size:1.05rem;line-height:1.7}
+.flip .fbk b{color:var(--c)}
+.cmp{display:flex;flex-wrap:wrap;gap:8px}
+.cmp span{background:#fff;border:2px solid var(--line);border-radius:12px;padding:4px 10px;font-size:1rem}
+.cmp span b{font-family:var(--f-display);font-size:1.3rem;color:var(--orange)}
+table.tb{width:100%;border-collapse:separate;border-spacing:0;border-radius:16px;overflow:hidden;border:3px solid var(--line);background:#fff;font-size:1rem}
+.tb th{background:var(--tc);color:#fff;padding:8px 10px;text-align:left}
+.tb td{padding:8px 10px;border-top:2px solid #FFF0D2;vertical-align:top}
+.tb td:first-child{font-weight:900;white-space:nowrap;color:var(--tc)}
+
+/* quiz */
+.score-bar{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid var(--tc);border-radius:18px;padding:10px 16px;margin:8px 0 6px;flex-wrap:wrap}
+.score-bar .pb{flex:1 1 180px;height:16px;background:#F2F2F2;border-radius:99px;overflow:hidden}
+.score-bar .pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sun),var(--tc));border-radius:99px;transition:width .4s}
+.score-bar .sc{font-weight:900;color:var(--tc);font-size:1.1rem}
+.q{background:#fff;border:3px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:16px 0;box-shadow:0 4px 0 var(--line)}
+.q .qh{display:flex;gap:10px;align-items:flex-start}
+.q .qn{flex:none;min-width:40px;height:40px;border-radius:14px;background:var(--tc);color:#fff;font-weight:900;display:grid;place-items:center;font-size:1.05rem}
+.q .qt{font-weight:700;font-size:1.12rem}
+.q .ctx{background:var(--sun-lt);border-radius:14px;padding:10px 14px;margin:10px 0 4px;font-size:1.05rem}
+.q .ctx.yw2{font-family:var(--f-display);font-size:1.3rem}
+.opts{display:grid;gap:10px;margin-top:12px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#FFFDF6;border:3px solid #F0E2C4;border-radius:16px;padding:10px 14px;font-size:1.05rem;transition:.12s}
+.opt:hover:not([disabled]){border-color:var(--tc);background:#fff;transform:translateX(3px)}
+.opt .lt{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid var(--tc);color:var(--tc);font-weight:900;display:grid;place-items:center;font-size:.9rem}
+.opt[disabled]{cursor:default}
+.opt.right{background:var(--ok-lt);border-color:var(--ok)}
+.opt.right .lt{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{background:var(--bad-lt);border-color:var(--bad)}
+.opt.wrong .lt{background:var(--bad);border-color:var(--bad);color:#fff}
+.fb{display:none;margin-top:12px;border-radius:16px;padding:12px 16px;font-size:1rem}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-lt);border:3px solid #8FE0B8}
+.fb.no{background:var(--bad-lt);border:3px solid #FFB0BF}
+.fb .ev{display:block;margin-top:6px;background:#fff;border-radius:10px;padding:6px 10px;font-family:var(--f-display);font-size:1.1rem}
+.fb .ev::before{content:"🔍 文中證據：";font-family:var(--f-body);font-size:.85rem;font-weight:900;color:var(--sky)}
+textarea{width:100%;min-height:96px;border:3px solid #F0E2C4;border-radius:16px;padding:10px 14px;font:inherit;font-size:1.05rem;resize:vertical;background:#FFFDF6;margin-top:10px}
+textarea:focus{outline:none;border-color:var(--tc)}
+.ans{display:none;margin-top:12px;background:var(--mint-lt);border:3px solid #93E6C3;border-radius:16px;padding:12px 16px;font-size:1rem}
+.ans.show{display:block}
+.ans h5{margin:0 0 4px;font-size:1rem;color:#08805A}
+.self{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.scaf{background:#fff;border:3px dashed var(--grape);border-radius:16px;padding:10px 16px;font-size:1rem;margin:10px 0}
+.layer{display:inline-block;font-size:.8rem;font-weight:900;padding:1px 10px;border-radius:99px;margin-left:6px;vertical-align:middle}
+.L1{background:var(--sky-lt);color:#0B6BC2}.L2{background:var(--orange-lt);color:#C25A00}.L3{background:var(--grape-lt);color:#6B30C2}
+.done-banner{display:none;text-align:center;font-size:1.3rem;font-weight:900;background:linear-gradient(90deg,var(--sun-lt),var(--pink-lt),var(--sky-lt));border-radius:20px;padding:16px;margin:20px 0;border:3px solid var(--sun)}
+.done-banner.show{display:block;animation:pop .5s}
+@keyframes pop{0%{transform:scale(.8);opacity:0}100%{transform:scale(1);opacity:1}}
+.modnav{display:flex;justify-content:space-between;gap:10px;margin-top:26px;flex-wrap:wrap}
+
+/* home module buttons */
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.mod{border:0;border-radius:20px;padding:14px;text-align:left;color:#fff;background:var(--c);box-shadow:0 5px 0 rgba(0,0,0,.15);transition:transform .12s}
+.mod:hover{transform:translateY(-3px)}
+.mod .e{font-size:2rem;display:block}
+.mod b{font-size:1.1rem;display:block}
+.mod small{opacity:.95;font-weight:700}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:#fff;border:3px solid var(--pink);border-radius:20px;padding:10px 22px;font-weight:900;box-shadow:0 8px 24px rgba(0,0,0,.15);transition:transform .35s;z-index:99;font-size:1.05rem}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.empty{text-align:center;color:var(--ink3);padding:30px}
+.empty .e{font-size:3rem}
+footer{text-align:center;color:var(--ink3);font-size:.85rem;padding:20px}
+@media (max-width:600px){
+  body{font-size:18px}
+  .top h1{font-size:1.25rem}.logo{width:48px;height:48px}
+  .yw{font-size:1.4rem}
+  h2.ttl{font-size:1.6rem}
+  .arrow{display:none}
+}
+@media print{.top,.modnav,.btn{display:none}}
+.card{border-width:3px}
+.tb td{line-height:1.7}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="logo" aria-hidden="true">
+      <!-- 可愛小戰船吉祥物 -->
+      <svg width="48" height="48" viewBox="0 0 64 64">
+        <path d="M30 6 L30 34" stroke="#8A5A2B" stroke-width="3" stroke-linecap="round"/>
+        <path d="M31 8 Q46 14 31 24 Z" fill="#FF5C8A" stroke="#E0306A" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M22 18 q-4 -6 1 -11 q0 5 4 6 q-1 -4 3 -7 q3 7 -2 12 q-3 2 -6 0z" fill="#FFC83D" stroke="#FF8A1F" stroke-width="1.6"/>
+        <path d="M6 34 L58 34 Q54 50 32 52 Q10 50 6 34 Z" fill="#FFB347" stroke="#FF8A1F" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="24" cy="41" r="3" fill="#2B2A4C"/><circle cx="40" cy="41" r="3" fill="#2B2A4C"/>
+        <circle cx="25" cy="40" r="1" fill="#fff"/><circle cx="41" cy="40" r="1" fill="#fff"/>
+        <ellipse cx="18" cy="46" rx="3" ry="2" fill="#FF5C8A" opacity=".6"/><ellipse cx="46" cy="46" rx="3" ry="2" fill="#FF5C8A" opacity=".6"/>
+        <path d="M29 46 Q32 49 35 46" fill="none" stroke="#2B2A4C" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M2 56 q5 -4 10 0 t10 0 t10 0 t10 0 t10 0 t10 0" fill="none" stroke="#1F9BFF" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <h1>第九課・火燒連環船</h1>
+      <div class="sub">🔥 赤壁之戰鬥智大作戰｜六上國語 自學寶典</div>
+    </div>
+    <div class="overall">⭐ 答對<b id="ovScore">0 / 0</b></div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="分頁">
+    <button class="tab on" data-tab="home" style="--tc:var(--pink)">🏠 重點總覽</button>
+    <button class="tab" data-tab="text" style="--tc:var(--orange)">📜 課文精讀</button>
+    <button class="tab" data-tab="words" style="--tc:var(--mint)">🔤 生字語詞</button>
+    <button class="tab" data-tab="m1" style="--tc:var(--sky)">🔍 閱讀理解</button>
+    <button class="tab" data-tab="m2" style="--tc:var(--orange)">🧩 成語情境</button>
+    <button class="tab" data-tab="m3" style="--tc:var(--grape)">🩺 語病句型</button>
+    <button class="tab" data-tab="m4" style="--tc:var(--mint)">🎨 修辭</button>
+    <button class="tab" data-tab="m5" style="--tc:var(--pink)">✏️ 寫作</button>
+    <button class="tab" data-tab="wrong" style="--tc:var(--bad)">📕 錯題本</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- ================= HOME ================= -->
+<section class="panel" id="p-home" style="--tc:var(--pink)">
+  <h2 class="ttl"><span class="em">⛵</span>重點總覽</h2>
+  <p class="lead">先花 5 分鐘看完這一頁，把「人物＋三個計策」記起來，再去做題目，效果最好喔！</p>
+
+  <div class="grid g3">
+    <div class="fact f1"><div class="ic">📚</div><h4>出處</h4><p>改寫自明朝<b>羅貫中</b>《<b>三國演義</b>》（中國四大名著之一），寫的是東漢末年的<mark>赤壁之戰</mark>。</p></div>
+    <div class="fact f2"><div class="ic">🧾</div><h4>文體</h4><p><b>記敘文本（小說）</b>。用人物<b>對話</b>和情節鋪陳說故事，節奏緊湊、<b>高潮迭起</b>。</p></div>
+    <div class="fact f3"><div class="ic">💡</div><h4>大意</h4><p>敘述<b>孫劉聯軍</b>運用計謀大敗<b>曹操</b>，進而<b>三分天下</b>的故事。</p></div>
+    <div class="fact f4"><div class="ic">🎯</div><h4>主旨</h4><p>兵力少也能<mark>善用計謀、掌握天時</mark>以弱勝強；而<b>驕傲輕敵</b>的人，再強大也可能失敗。</p></div>
+    <div class="fact f5"><div class="ic">🧭</div><h4>單元</h4><p>第三單元「<b>問題解決</b>」：看故事人物怎麼運用計策<b>突破困境</b>、扭轉劣勢。</p></div>
+    <div class="fact f6"><div class="ic">⭐</div><h4>寫作特色</h4><p>大量<b>四字語詞、成語</b>，句子<b>簡潔有力</b>，營造戰爭一觸即發的<b>緊張感</b>。</p></div>
+  </div>
+
+  <h3>👥 人物大集合 <span class="pill">必背</span></h3>
+  <div class="grid g3">
+    <div class="card" style="border-color:#9DD3FF"><span class="tag t-sky">曹操陣營</span><br><b style="font-size:1.25rem">🦅 曹操</b>（字孟德）<br>北方勢力最強的領導人。<b>野心勃勃</b>，但<b>太過自信、輕敵</b>。</div>
+    <div class="card" style="border-color:#FFB3C8"><span class="tag t-pink">孫權陣營（東吳）</span><br><b style="font-size:1.25rem">👑 孫權</b>（字仲謀）吳國君主<br><b style="font-size:1.25rem">🎼 周瑜</b>（字公瑾）吳國大將，善於運籌帷幄<br><b style="font-size:1.25rem">🛡️ 黃蓋</b>（字公覆）吳國三代<b>老將</b>，演「苦肉計」</div>
+    <div class="card" style="border-color:#93E6C3"><span class="tag t-mint">劉備陣營（蜀漢）</span><br><b style="font-size:1.25rem">🌾 劉備</b>（字玄德）蜀漢君主<br><b style="font-size:1.25rem">🪶 諸葛亮</b>（字孔明）號「<b>臥龍</b>」，<b>精通天文</b>，算準東南風</div>
+  </div>
+  <div class="note">🐣 <b>龐統</b>（字士元）號「<b>鳳雛</b>」，是當時的名士，和諸葛亮齊名。他<b>假裝投靠曹操</b>，其實是暗中幫助孫劉聯軍，獻上「<b>連環計</b>」！</div>
+
+  <h3>🗺️ 故事流程圖：三個計策一環扣一環</h3>
+  <div class="card">
+    <p style="margin:0 0 8px"><span class="tag t-pink">前情提要</span>曹操率<b>二十多萬</b>大軍南下 → 孫劉組成<b>聯軍</b> → 曹軍<b>不擅水戰、出師不利</b> → 兩軍<b>隔江對峙</b></p>
+    <div class="flow">
+      <div class="step" style="--c:var(--sky)"><span class="no">1</span><span class="yw">定計：火攻</span><div class="bh">正面打像「以卵擊石」，周瑜和諸葛亮決定用<b>火攻</b></div></div>
+      <div class="arrow">➜</div>
+      <div class="step" style="--c:var(--pink)"><span class="no">2</span><span class="yw">苦肉計</span><div class="bh">黃蓋故意被打五十軍棍，再寫信<b>詐降</b>曹操</div></div>
+      <div class="arrow">➜</div>
+      <div class="step" style="--c:var(--grape)"><span class="no">3</span><span class="yw">連環計</span><div class="bh">龐統建議把戰船<b>用鐵鍊鎖在一起</b>，船不再顛簸</div></div>
+      <div class="arrow">➜</div>
+      <div class="step" style="--c:var(--orange)"><span class="no">4</span><span class="yw">借東風・火攻</span><div class="bh">諸葛亮算準<b>東南風</b>，黃蓋的火船衝入，連環船逃不掉</div></div>
+    </div>
+    <p style="margin:12px 0 0"><span class="tag t-sun">結局</span>曹操<b>倉皇</b>北逃 → 孫權<b>鞏固</b>江南、劉備占領<b>荊州</b> → 形成<mark>三足鼎立</mark></p>
+  </div>
+
+  <h3>⚖️ 戰情分析：優勢 VS 劣勢</h3>
+  <table class="tb" style="--tc:var(--sky)">
+    <tr><th>陣營</th><th>👍 優勢</th><th>👎 劣勢</th></tr>
+    <tr><td>曹操</td><td>勢力強大、士兵眾多、戰船很多</td><td>北方士兵<b>不擅水戰</b>、暈船生病；<b>誤信</b>黃蓋和龐統；太自信</td></tr>
+    <tr><td>孫劉聯軍</td><td>有盟軍、神機妙算的軍師、忠誠老將、暗中相助的名士、<b>不怕水戰</b>、風向將改吹<b>東南風</b></td><td><b>軍力薄弱</b>（敵眾我寡）</td></tr>
+  </table>
+
+  <h3>⚡ 一定要懂的「對比」</h3>
+  <div class="card">
+    <div class="vs">
+      <span class="box" style="background:var(--pink-lt);color:#C8285A">😰 周瑜 <b>憂心如焚</b></span>
+      <span>VS</span>
+      <span class="box" style="background:var(--mint-lt);color:#08805A">😌 諸葛亮 <b>氣定神閒</b></span>
+    </div>
+    <p style="margin:6px 0 0;text-align:center">作者用周瑜的「急」，<mark>凸顯</mark>諸葛亮的「穩」——因為諸葛亮<b>早就觀察到</b>近日會颳東南風！</p>
+  </div>
+
+  <h3>📌 考前小抄</h3>
+  <div class="grid g2">
+    <div class="card"><b>🌬️ 為什麼要「東南風」？</b><br>
+      曹軍的船在聯軍的<b>西北方</b>。<br>
+      火要往曹軍那邊燒，就要吹<b>東南風</b>；<br>
+      否則火會燒到<b>自己的船</b>。<br>
+      冬天通常吹西北風，所以曹操<b>不擔心</b>。</div>
+    <div class="card"><b>💥 曹操為什麼輸？</b><br>
+      ① 太自信、<b>輕敵</b>，不聽策士勸告<br>
+      ② 輕易相信黃蓋<b>詐降</b>（苦肉計）<br>
+      ③ 輕易相信龐統的<b>連環計</b><br>
+      ④ 對<b>風向</b>判斷太過自信</div>
+    <div class="card"><b>🔗 三個句型</b><br>
+      <span class="tag t-orange">選擇</span>與其……不如……<br>
+      <span class="tag t-mint">假設</span>即使……也……<br>
+      <span class="tag t-grape">並列</span>……，……也……</div>
+    <div class="card"><b>🎨 修辭</b><br>
+      <span class="tag t-sky">摹寫（視覺）</span>火光四射、煙霧瀰漫<br>
+      <span class="tag t-sun">譬喻（明喻）</span>波光如白日般明亮<br>
+      <span class="tag t-pink">引用（暗用）</span>萬事俱備，只欠東風<br>
+      <span class="tag t-grape">設問（激問）</span>連環船怎麼脫逃？<br>
+      <span class="tag t-mint">疊字</span>勃勃、悄悄、紛紛、緩緩</div>
+  </div>
+
+  <h3>🚀 開始闖關</h3>
+  <div class="mods">
+    <button class="mod" style="--c:var(--orange)" data-go="text"><span class="e">📜</span><b>課文精讀</b><small>分段重點＋語詞</small></button>
+    <button class="mod" style="--c:var(--mint)" data-go="words"><span class="e">🔤</span><b>生字語詞</b><small>翻翻卡＋小測驗</small></button>
+    <button class="mod" style="--c:var(--sky)" data-go="m1"><span class="e">🔍</span><b>① 閱讀理解</b><small>找證據！</small></button>
+    <button class="mod" style="--c:#F07A00" data-go="m2"><span class="e">🧩</span><b>② 成語情境</b><small>用在對的地方</small></button>
+    <button class="mod" style="--c:var(--grape)" data-go="m3"><span class="e">🩺</span><b>③ 語病句型</b><small>當句子醫生</small></button>
+    <button class="mod" style="--c:#0EA06A" data-go="m4"><span class="e">🎨</span><b>④ 修辭</b><small>畫面＋情緒</small></button>
+    <button class="mod" style="--c:var(--pink)" data-go="m5"><span class="e">✏️</span><b>⑤ 寫作</b><small>造句到短文</small></button>
+    <button class="mod" style="--c:var(--bad)" data-go="wrong"><span class="e">📕</span><b>錯題本</b><small>錯的再練一次</small></button>
+  </div>
+</section>
+
+<!-- ================= TEXT ================= -->
+<section class="panel" id="p-text" hidden style="--tc:var(--orange)">
+  <h2 class="ttl"><span class="em">📜</span>課文精讀</h2>
+  <p class="lead">打開課本對照著讀！每一段先自己想想「這段在說什麼」，再按「看重點」對答案。<b style="color:var(--pink)">粉紅色虛線的詞</b>點一下就會看到解釋！</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+    <button class="btn" style="--c:var(--orange)" id="allBh">🔓 全部展開重點</button>
+    <button class="btn ghost" style="--c:var(--orange)" id="hideBh">🙈 全部收起來（自我測驗）</button>
+  </div>
+  <div id="sentList"></div>
+
+  <h3>🧐 句型小教室</h3>
+  <table class="tb">
+    <tr><th>句型</th><th>課文例子</th><th>怎麼用</th></tr>
+    <tr><td>與其……不如……</td><td><b>與其</b>以寡擊眾，<b>不如</b>投降。</td><td><b>選擇複句</b>：「與其」後面放<b>不要</b>的，「不如」後面放<b>選擇</b>的。</td></tr>
+    <tr><td>即使……也……</td><td><b>即使</b>在船上操練<b>也</b>不會感到暈眩。</td><td><b>假設複句</b>：先假設一種情況，再說結果不會改變。</td></tr>
+    <tr><td>……也……</td><td>孫權鞏固了江南的統治，劉備<b>也</b>藉機占領荊州。</td><td><b>並列複句</b>：兩件事平行並排。</td></tr>
+    <tr><td>如……般</td><td>江面映照的波光<b>如</b>白日<b>般</b>明亮。</td><td>用<b>比喻</b>描寫事物。</td></tr>
+    <tr><td>……和……等……</td><td>裝滿了乾柴<b>和</b>油<b>等</b>易燃物。</td><td>列出<b>同一類</b>的東西。</td></tr>
+  </table>
+
+  <h3>📖 課文賞析重點</h3>
+  <div class="card">
+    <ul style="margin:0;padding-left:1.3em">
+      <li><b>前情提要</b>：先交代故事背景，讓讀者快速了解來龍去脈，方便閱讀。</li>
+      <li><b>苦肉計要「真打」</b>：黃蓋是吳國三代老將、功勞很大，當眾被打才能讓曹操<b>相信</b>他真的心生不滿。</li>
+      <li><b>曹操大喜</b>：當時流傳「臥龍、鳳雛，二者得一，可安天下」，所以曹操得到龐統非常開心，<b>不疑有他</b>。</li>
+      <li><b>策士的提醒</b>被曹操忽略 → 埋下失敗的伏筆。</li>
+      <li><b>以周瑜的憂心凸顯諸葛亮的從容</b>：諸葛亮精通天文，早就預測風向。</li>
+      <li>「連環計」現在指<b>計中有計、一個接一個</b>的計謀。</li>
+    </ul>
+  </div>
+  <div class="modnav"><button class="btn ghost" data-go="home">← 重點總覽</button><button class="btn" style="--c:var(--mint)" data-go="words">下一站：生字語詞 →</button></div>
+</section>
+
+<!-- ================= WORDS ================= -->
+<section class="panel" id="p-words" hidden style="--tc:var(--mint)">
+  <h2 class="ttl"><span class="em">🔤</span>生字語詞</h2>
+  <p class="lead">點卡片翻面 👉 看注音、部首、筆畫、造詞。先在心裡說出答案再翻喔！</p>
+  <div class="grid" id="flipGrid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))"></div>
+
+  <div class="note">🔊 <b>多音字「否」</b>：<b>ㄈㄡˇ</b>（否則、否定、否認）／<b>ㄆㄧˇ</b>（否極泰來：壞運到了盡頭，好運就來了）</div>
+
+  <h3>👀 形近字大考驗（最容易寫錯！）</h3>
+  <div class="card" id="lookAlike"></div>
+
+  <h3>🗡️ 本課四字語詞＆成語</h3>
+  <table class="tb" id="idiomTable"></table>
+
+  <h3>🏯 和三國有關的諺語</h3>
+  <div class="grid g3">
+    <div class="fact f2"><div class="ic">🧑‍🤝‍🧑</div><h4>三個臭皮匠，勝過一個諸葛亮</h4><p>人多智慧多，大家一起商量，就能想出好辦法。</p></div>
+    <div class="fact f1"><div class="ic">🤝</div><h4>周瑜打黃蓋，一個願打，一個願挨</h4><p>一方雖然吃虧，但事情是<b>雙方都願意</b>的。</p></div>
+    <div class="fact f5"><div class="ic">🌬️</div><h4>萬事俱備，只欠東風</h4><p>一切都準備好了，只差<b>最後一個關鍵條件</b>。</p></div>
+  </div>
+
+  <h3>📝 字詞小測驗 <span class="pill">9 題</span></h3>
+  <div class="score-bar" data-mod="w"><span>🔤 字詞</span><div class="pb"><i></i></div><span class="sc">0 / 0</span><button class="btn sm ghost" style="--c:var(--mint)" data-reset="w">↻ 重做</button></div>
+  <div id="qs-w"></div>
+  <div class="done-banner" id="done-w"></div>
+  <div class="modnav"><button class="btn ghost" data-go="text">← 課文精讀</button><button class="btn" style="--c:var(--sky)" data-go="m1">下一站：閱讀理解 →</button></div>
+</section>
+
+<!-- ================= M1 ================= -->
+<section class="panel" id="p-m1" hidden style="--tc:var(--sky)">
+  <h2 class="ttl"><span class="em">🔍</span>模組一｜閱讀理解</h2>
+  <p class="lead">口訣：<b style="color:var(--sky)">答案一定在文章裡，不在腦袋裡！</b>每題都要先回到課文找「證據句」。</p>
+  <div class="note">🪜 題目分三層：<span class="layer L1">第1層 找資訊</span><span class="layer L2">第2層 推論</span><span class="layer L3">第3層 評鑑</span><br>答完會看到 🔍 文中證據，記得翻課本對照！</div>
+  <div class="score-bar" data-mod="m1"><span>🔍 閱讀</span><div class="pb"><i></i></div><span class="sc">0 / 0</span><button class="btn sm ghost" style="--c:var(--sky)" data-reset="m1">↻ 重做</button></div>
+  <div id="qs-m1"></div>
+  <div class="done-banner" id="done-m1"></div>
+  <div class="modnav"><button class="btn ghost" data-go="words">← 生字語詞</button><button class="btn" style="--c:var(--orange)" data-go="m2">下一關：成語情境 →</button></div>
+</section>
+
+<!-- ================= M2 ================= -->
+<section class="panel" id="p-m2" hidden style="--tc:var(--orange)">
+  <h2 class="ttl"><span class="em">🧩</span>模組二｜成語情境判斷</h2>
+  <p class="lead">不只要知道意思，還要會<b style="color:var(--orange)">用在對的情境</b>。選之前先問自己：「情境裡的<b>關鍵線索</b>是什麼？」</p>
+  <div class="note">⚠️ <b>這幾組最容易搞混：</b><br>
+    <b>以寡擊眾</b>（人少去打人多，不一定輸）⟷ <b>以卵擊石</b>（自不量力，<u>一定失敗</u>）⟷ <b>寡不敵眾</b>（人少<u>打不過</u>人多）<br>
+    <b>憂心如焚</b>（非常焦急）⟷ <b>氣定神閒</b>（安詳從容）⟷ <b>勃然大怒</b>（非常生氣）<br>
+    <b>野心勃勃</b>（企圖心很大，常帶負面）⟷ <b>生氣勃勃</b>（充滿活力）</div>
+  <div class="score-bar" data-mod="m2"><span>🧩 成語</span><div class="pb"><i></i></div><span class="sc">0 / 0</span><button class="btn sm ghost" style="--c:var(--orange)" data-reset="m2">↻ 重做</button></div>
+  <div id="qs-m2"></div>
+  <div class="done-banner" id="done-m2"></div>
+  <div class="modnav"><button class="btn ghost" data-go="m1">← 閱讀理解</button><button class="btn" style="--c:var(--grape)" data-go="m3">下一關：語病句型 →</button></div>
+</section>
+
+<!-- ================= M3 ================= -->
+<section class="panel" id="p-m3" hidden style="--tc:var(--grape)">
+  <h2 class="ttl"><span class="em">🩺</span>模組三｜語病句型結構</h2>
+  <p class="lead">當個「句子醫生」：找出<b style="color:var(--grape)">多餘的字</b>、<b style="color:var(--grape)">缺少的主角</b>、<b style="color:var(--grape)">配錯的關聯詞</b>。</p>
+  <table class="tb" style="--tc:var(--grape)">
+    <tr><th>病名</th><th>怎麼看出來</th><th>例子</th></tr>
+    <tr><td>語意重複</td><td>兩個詞意思一樣</td><td>夜以繼日的<u>日夜</u>趕工</td></tr>
+    <tr><td>關聯詞誤用</td><td>前後連接詞配錯</td><td><u>與其</u>……<u>還是</u>……</td></tr>
+    <tr><td>成分殘缺</td><td>找不到「誰」做的</td><td><u>透過</u>連環計，<u>讓</u>船不再顛簸</td></tr>
+    <tr><td>搭配不當</td><td>動詞和名詞不搭</td><td><u>帶著</u>小船和<u>滿頭白髮</u></td></tr>
+  </table>
+  <div class="note"><b>本課三大句型：</b><br>
+    <span class="tag t-orange">選擇</span><b>與其</b>……<b>不如</b>……：<b>與其</b>一直擔心忘詞，<b>不如</b>現在多練習。<br>
+    <span class="tag t-mint">假設</span><b>即使</b>……<b>也</b>……：<b>即使</b>颳風下雨，<b>也</b>無法影響他出席的意願。<br>
+    <span class="tag t-grape">並列</span>……，……<b>也</b>……：太陽下山了，海風<b>也</b>漸漸涼了起來。</div>
+  <div class="score-bar" data-mod="m3"><span>🩺 語病</span><div class="pb"><i></i></div><span class="sc">0 / 0</span><button class="btn sm ghost" style="--c:var(--grape)" data-reset="m3">↻ 重做</button></div>
+  <div id="qs-m3"></div>
+  <div class="done-banner" id="done-m3"></div>
+  <div class="modnav"><button class="btn ghost" data-go="m2">← 成語情境</button><button class="btn" style="--c:var(--mint)" data-go="m4">下一關：修辭 →</button></div>
+</section>
+
+<!-- ================= M4 ================= -->
+<section class="panel" id="p-m4" hidden style="--tc:var(--mint)">
+  <h2 class="ttl"><span class="em">🎨</span>模組四｜修辭（畫面＋情緒）</h2>
+  <p class="lead">把文字變成<b style="color:var(--mint)">畫面</b>，再從畫面讀出<b style="color:var(--mint)">情緒</b>。</p>
+  <table class="tb" style="--tc:var(--mint)">
+    <tr><th>修辭</th><th>課文例句</th><th>效果</th></tr>
+    <tr><td>摹寫（視覺）</td><td>小船突然起火，火光四射；煙霧瀰漫江面十餘里</td><td>戰場畫面像電影一樣出現在眼前</td></tr>
+    <tr><td>譬喻（明喻）</td><td>江面映照的波光<b>如</b>白日<b>般</b>明亮</td><td>強調火勢<b>猛烈、盛大</b></td></tr>
+    <tr><td>引用（暗用）</td><td>「萬事俱備，只欠東風」</td><td>借用名句，沒說出處＝暗用</td></tr>
+    <tr><td>設問（激問）</td><td>萬一敵人使用火攻，我們的連環船怎麼脫逃？</td><td>有問無答，答案在<b>反面</b>：逃不掉！</td></tr>
+    <tr><td>疊字</td><td>野心勃勃、悄悄、紛紛、遠遠、緩緩</td><td>加強語氣，有節奏感</td></tr>
+  </table>
+  <div class="scaf">🪜 <b>修辭分析萬用句：</b>這句話用了【　　】修辭。<b>畫面</b>：我看到了＿＿。<b>情緒</b>：這讓我感覺＿＿。作者想強調的是＿＿。</div>
+  <div class="score-bar" data-mod="m4"><span>🎨 修辭</span><div class="pb"><i></i></div><span class="sc">0 / 0</span><button class="btn sm ghost" style="--c:var(--mint)" data-reset="m4">↻ 重做</button></div>
+  <div id="qs-m4"></div>
+  <div class="done-banner" id="done-m4"></div>
+  <div class="modnav"><button class="btn ghost" data-go="m3">← 語病句型</button><button class="btn" style="--c:var(--pink)" data-go="m5">下一關：寫作 →</button></div>
+</section>
+
+<!-- ================= M5 ================= -->
+<section class="panel" id="p-m5" hidden style="--tc:var(--pink)">
+  <h2 class="ttl"><span class="em">✏️</span>模組五｜寫作整合</h2>
+  <p class="lead">先自己寫，再按「看參考答案」比一比，最後誠實幫自己打勾 ✅</p>
+  <div class="grid g3">
+    <div class="fact f1"><div class="ic">👀</div><h4>① 加感覺（五感）</h4><p>✗ 我很緊張<br>✓ 我的手心冒汗，心臟咚咚咚的跳</p></div>
+    <div class="fact f2"><div class="ic">🎬</div><h4>② 加畫面</h4><p>✗ 船燒起來了<br>✓ 火光四射，江面亮得像白天一樣</p></div>
+    <div class="fact f3"><div class="ic">💗</div><h4>③ 加心情轉折</h4><p>一開始擔心 → 想出辦法 → 最後我發現……</p></div>
+  </div>
+  <div class="score-bar" data-mod="m5"><span>✏️ 寫作</span><div class="pb"><i></i></div><span class="sc">0 / 0</span><button class="btn sm ghost" style="--c:var(--pink)" data-reset="m5">↻ 重做</button></div>
+  <div id="qs-m5"></div>
+  <h3>📏 短文自我評分表</h3>
+  <table class="tb" style="--tc:var(--pink)">
+    <tr><th>向度</th><th>⭐⭐⭐ 優</th><th>⭐⭐ 良</th><th>⭐ 加油</th></tr>
+    <tr><td>內容</td><td>具體，有細節和感受</td><td>完整但平淡</td><td>空洞或離題</td></tr>
+    <tr><td>結構</td><td>困難→想辦法→結果→領悟，很清楚</td><td>結構尚可</td><td>想到哪寫到哪</td></tr>
+    <tr><td>語言</td><td>用詞精準，有修辭、用上本課語詞</td><td>通順但平淡</td><td>語病多、句子重複</td></tr>
+    <tr><td>書寫</td><td>整齊清楚</td><td>尚整齊</td><td>潦草</td></tr>
+  </table>
+  <div class="done-banner" id="done-m5"></div>
+  <div class="modnav"><button class="btn ghost" data-go="m4">← 修辭</button><button class="btn" style="--c:var(--bad)" data-go="wrong">去錯題本 →</button></div>
+</section>
+
+<!-- ================= WRONG ================= -->
+<section class="panel" id="p-wrong" hidden style="--tc:var(--bad)">
+  <h2 class="ttl"><span class="em">📕</span>錯題本</h2>
+  <p class="lead">答錯的題目會自動收進來。再答對一次，就會從錯題本畢業 🎓</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn ghost" style="--c:var(--bad)" id="clearAll">🧹 全部重新開始（清除所有作答）</button>
+  </div>
+  <div id="wrongList"></div>
+</section>
+
+</main>
+<footer>第九課 火燒連環船｜改寫自羅貫中《三國演義》｜自學複習用 ⛵🔥</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- storage (safe) ---------- */
+var KEY="huoshao-l9-v1";
+var store={ans:{},wrong:{}};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&p.ans)store=p;if(!store.wrong)store.wrong={};}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
+
+/* ---------- text data（各段關鍵句＋重點） ---------- */
+var SENTS=[
+ {c:"var(--pink)",tag:"前情提要：背景",html:'東漢末年，<span class="kw" data-m="野心勃勃：形容狂妄非分之心或遠大的企圖">野心勃勃</span>的曹操親自率領二十多萬大軍南下，<span class="kw" data-m="企圖：打算、想要做到">企圖</span>消滅劉備和孫權。……曹操的軍隊來自北方，不擅水戰，以致<span class="kw" data-m="出師不利：出兵征戰，遭遇困阻或行事受挫，不能順遂">出師不利</span>，只好退守長江以北，與孫劉聯軍<span class="kw" data-m="隔江對峙：隔著長江互相對抗、相持不下">隔江對峙</span>。',bh:"曹操勢力最強，率大軍南下想消滅劉備和孫權；孫劉組成聯軍。曹軍來自北方不會水戰，只好退到長江北邊，兩軍隔江對抗。",tip:"「前情提要」先交代背景，讓讀者快速了解故事。"},
+ {c:"var(--sky)",tag:"前情提要：定下火攻",html:'周瑜和諸葛亮認為：若是正面交戰，將如同<span class="kw" data-m="以卵擊石：拿蛋去打石頭，比喻自不量力或以弱攻強，結果必然失敗">以卵擊石</span>，於是決定採取「火攻」。但是要完成這項計畫，得要有人去曹營<span class="kw" data-m="詐降：假裝投降">詐降</span>。',bh:"聯軍兵少，正面打一定輸，所以決定用「火攻」。但需要有人假裝投降，混進曹營。老將黃蓋悄悄來找周瑜密談。",tip:"「兩人密談了一陣子……」→ 刪節號留下懸念，暗示他們在計畫「苦肉計」。"},
+ {c:"var(--grape)",tag:"第一段：苦肉計",html:'黃蓋主張敵我軍力<span class="kw" data-m="懸殊：相差很遠">懸殊</span>，與其<span class="kw" data-m="以寡擊眾：以少數薄弱的力量攻擊眾多強盛的對手">以寡擊眾</span>，不如投降。周瑜聽了<span class="kw" data-m="勃然大怒：非常生氣">勃然大怒</span>……黃蓋……卻被罰打五十下<span class="kw" data-m="軍棍：古代軍隊中的刑具">軍棍</span>。',bh:"會議上黃蓋故意說要投降，周瑜大怒要殺他，最後改打五十軍棍。黃蓋當晚就寫信給曹操，說會帶著一批<b>軍糧</b>來投奔。曹操<b>確認消息屬實</b>後，高興的接受了。",tip:"苦肉計＝故意讓自己受苦，取得敵人信任。要「真的打」，曹操才會相信！"},
+ {c:"var(--orange)",tag:"第二段：連環計",html:'士兵因為不習慣船上的<span class="kw" data-m="顛簸：起伏搖晃">顛簸</span>，紛紛生病，士氣低落。……名士龐統前來投效……<span class="kw" data-m="獻計：提供謀略、計策">獻計</span>說：「若能將戰船以數十<span class="kw" data-m="艘：計算船隻、艦艇的單位（量詞）">艘</span>排成一列，頭尾都以鐵鍊<span class="kw" data-m="鎖：用鎖關住">鎖</span>起來……即使在船上操練也不會感到暈眩。」',bh:"曹軍暈船生病、士氣低落。龐統來「投靠」，建議把戰船用鐵鍊頭尾鎖在一起、中間釘木板，船就不會搖晃。",tip:"句型「即使……也……」＝假設複句。曹操聽說是「鳳雛」龐統，大喜，不疑有他。"},
+ {c:"var(--mint)",tag:"第三段：策士的提醒",html:'曹操……於是依計行事，<span class="kw" data-m="夜以繼日：以夜晚接續白天，晝夜都不歇息。形容工作勤奮，日夜不停">夜以繼日</span>的趕工。……他的<span class="kw" data-m="策士：有計謀的人">策士</span>卻說：「這個計策雖好，不過萬一敵人使用火攻，我們的連環船怎麼脫逃？」',bh:"曹操覺得「即使<b>風大浪高</b>都不怕了」，日夜趕工把船連起來，果然不再顛簸。但策士提醒：萬一敵人火攻，連在一起的船逃不掉！",tip:"策士這句是「設問（激問）」：答案在反面——逃不掉！"},
+ {c:"var(--sky)",tag:"第四段：曹操的自信",html:'曹操得意的說：「我們的船在敵軍的西北方，若他們要用火攻，必須藉助東南風，<span class="kw" data-m="否則：不然，假如不這樣">否則</span>會燒到他們自己的船。現在是冬天，只吹西北風，不必擔心！」',bh:"曹操認為冬天只吹西北風，敵人不能用火攻，所以不聽策士的勸告。",tip:"「得意的說」→ 看出曹操<b>太過自信、輕敵</b>，這是他失敗的關鍵！"},
+ {c:"var(--pink)",tag:"第五段：只欠東風",html:'周瑜因為「<span class="kw" data-m="萬事俱備，只欠東風：一切都準備好了，只欠缺最後的關鍵條件">萬事俱備，只欠東風</span>」而<span class="kw" data-m="憂心如焚：內心憂慮得像火在燒，形容非常焦急">憂心如焚</span>。精通天文的諸葛亮，卻早已觀察到近日會颳起東南風，一副<span class="kw" data-m="氣定神閒：形容人的神態安詳閒適">氣定神閒</span>的樣子。',bh:"苦肉計、連環計都完成了，周瑜只擔心沒有東風。諸葛亮懂天文，早就知道會颳東南風，所以很從容。",tip:"用周瑜的「憂心」來<b>凸顯</b>諸葛亮的「從容」。「萬事俱備，只欠東風」是引用（暗用）。"},
+ {c:"var(--orange)",tag:"第六段：黃蓋詐降",html:'小船緩緩駛向曹軍，滿頭白髮的黃蓋將軍一招手，只見小船突然起火，火光四射，<span class="kw" data-m="江面：泛指江河的水面上">江面</span>映照的波光如白日般明亮。原來，小船上裝滿了乾柴和油等<span class="kw" data-m="易燃物：容易燒起來的東西">易燃物</span>。',bh:"傍晚，曹操在船頭等黃蓋投降。黃蓋帶著二十幾艘小船靠近，一招手，小船全部起火——原來船上裝的不是軍糧，而是乾柴和油！",tip:"視覺摹寫＋譬喻（如白日般明亮）→ 強調火勢猛烈。"},
+ {c:"var(--grape)",tag:"第七段：火燒連環船",html:'順著東南風，二十幾艘火船攻入曹軍，連環戰船無法逃脫。火勢<span class="kw" data-m="一發不可收拾：事情發生後，很難制止或處理">一發不可收拾</span>，煙霧<span class="kw" data-m="瀰漫：遍布、滿布">瀰漫</span>江面十餘里……曹操眼看<span class="kw" data-m="大勢已去：情勢已經無法挽回">大勢已去</span>，<span class="kw" data-m="倉皇：慌張匆忙的樣子">倉皇</span>上岸，率軍向北方逃去。',bh:"火船順風衝進曹軍，鎖在一起的船逃不掉，火越燒越大。曹軍驚慌逃竄，曹操只好慌忙上岸往北逃。",tip:"連環計「鎖住」船 → 火攻才能成功。一計扣一計！"},
+ {c:"#E0A800",tag:"第八段：結局",html:'赤壁一戰，讓孫權<span class="kw" data-m="鞏固：加強力量使其更加堅固牢靠">鞏固</span>了江南的統治，劉備也藉機占領<span class="kw" data-m="荊州：東漢的地方行政區，控制南北交通要道">荊州</span>大部分地區。此後，形成曹操、孫權及劉備<span class="kw" data-m="三足鼎立：三方勢力像鼎的三隻腳一樣相對而立，不相上下">三足鼎立</span>的局面。',bh:"赤壁之戰後，孫權穩住江南，劉備得到荊州，曹操、孫權、劉備三方勢力平衡，進入三國時代。",tip:"句型「……也……」＝並列複句。"}
+];
+
+var WORDS=[
+ {ch:"寡",zy:"ㄍㄨㄚˇ",bs:"宀",bh:"14",ci:"以寡擊眾、寡言、多寡",c:"var(--pink)",cl:"var(--pink-lt)"},
+ {ch:"勃",zy:"ㄅㄛˊ",bs:"力",bh:"9",ci:"勃然大怒、蓬勃、野心勃勃",c:"var(--sky)",cl:"var(--sky-lt)"},
+ {ch:"棍",zy:"ㄍㄨㄣˋ",bs:"木",bh:"12",ci:"軍棍、木棍、警棍",c:"var(--mint)",cl:"var(--mint-lt)"},
+ {ch:"糧",zy:"ㄌㄧㄤˊ",bs:"米",bh:"18",ci:"軍糧、糧食、乾糧",c:"var(--orange)",cl:"var(--orange-lt)"},
+ {ch:"懸",zy:"ㄒㄩㄢˊ",bs:"心",bh:"20",ci:"懸殊、懸疑、懸崖",c:"var(--grape)",cl:"var(--grape-lt)"},
+ {ch:"顛",zy:"ㄉㄧㄢ",bs:"頁",bh:"19",ci:"顛簸、顛倒、顛覆",c:"var(--pink)",cl:"var(--pink-lt)"},
+ {ch:"簸",zy:"ㄅㄛˇ",bs:"竹",bh:"19",ci:"顛簸、簸動",c:"var(--sky)",cl:"var(--sky-lt)"},
+ {ch:"艘",zy:"ㄙㄠ",bs:"舟",bh:"16",ci:"一艘船、數十艘",c:"var(--mint)",cl:"var(--mint-lt)"},
+ {ch:"鎖",zy:"ㄙㄨㄛˇ",bs:"金",bh:"18",ci:"封鎖、鎖匙、鎖鏈",c:"var(--orange)",cl:"var(--orange-lt)"},
+ {ch:"獻",zy:"ㄒㄧㄢˋ",bs:"犬",bh:"20",ci:"獻計、奉獻、貢獻",c:"var(--grape)",cl:"var(--grape-lt)"},
+ {ch:"策",zy:"ㄘㄜˋ",bs:"竹",bh:"12",ci:"策士、策略、計策",c:"var(--pink)",cl:"var(--pink-lt)"},
+ {ch:"否",zy:"ㄈㄡˇ／ㄆㄧˇ",bs:"口",bh:"7",ci:"否則、否定、否極泰來(ㄆㄧˇ)",c:"var(--sky)",cl:"var(--sky-lt)"},
+ {ch:"欠",zy:"ㄑㄧㄢˋ",bs:"欠",bh:"4",ci:"只欠東風、欠缺、呵欠",c:"var(--mint)",cl:"var(--mint-lt)"},
+ {ch:"江",zy:"ㄐㄧㄤ",bs:"水",bh:"6",ci:"江面、江山、江湖",c:"var(--orange)",cl:"var(--orange-lt)"},
+ {ch:"瀰",zy:"ㄇㄧˊ",bs:"水",bh:"20",ci:"瀰漫",c:"var(--grape)",cl:"var(--grape-lt)"},
+ {ch:"倉",zy:"ㄘㄤ",bs:"人",bh:"10",ci:"倉皇、倉庫、倉促",c:"var(--pink)",cl:"var(--pink-lt)"},
+ {ch:"鞏",zy:"ㄍㄨㄥˇ",bs:"革",bh:"15",ci:"鞏固",c:"var(--sky)",cl:"var(--sky-lt)"},
+ {ch:"固",zy:"ㄍㄨˋ",bs:"囗",bh:"8",ci:"鞏固、頑固、固定",c:"var(--mint)",cl:"var(--mint-lt)"},
+ {ch:"鼎",zy:"ㄉㄧㄥˇ",bs:"鼎",bh:"13",ci:"三足鼎立、鼎盛、人聲鼎沸",c:"var(--orange)",cl:"var(--orange-lt)"}
+];
+
+var LOOK=[
+ ["勃（蓬勃）","脖（脖子）"],
+ ["棍（木棍）","混（混亂）","昆（昆蟲）"],
+ ["糧（糧食）","量（測量）","💡 吃的東西要有「米」→ 糧"],
+ ["顛（顛簸）","巔（山巔）","💡 山的最高處才有「山」→ 巔"],
+ ["艘（一艘）","搜（搜索）","瘦（瘦小）"],
+ ["懸（懸殊）","縣（縣市）"],
+ ["鎖（封鎖）","瑣（瑣碎）"],
+ ["欠（欠缺）","吹（吹氣）"],
+ ["江（江面）","缸（水缸）","紅（紅包）"],
+ ["倉（倉皇）","艙（座艙）","蒼（蒼白）"],
+ ["固（鞏固）","個（個人）"],
+ ["瀰（瀰漫）","彌（彌補）","💡 煙霧、水氣遍布 → 有水的「瀰」"],
+ ["策（策略）","刺（刺鼻）"]
+];
+
+var IDIOMS=[
+ ["野心勃勃","形容狂妄非分之心或遠大的企圖"],
+ ["出師不利","出兵征戰遭遇困阻，事情不順利"],
+ ["以卵擊石","比喻自不量力或以弱攻強，結果必然失敗"],
+ ["以寡擊眾","以少數薄弱的力量攻擊眾多強盛的對手"],
+ ["勃然大怒","非常生氣"],
+ ["風大浪高","風很大，浪打得高；也比喻推動的力量和聲勢很大"],
+ ["夜以繼日","以夜晚接續白天，日夜不停的工作"],
+ ["萬事俱備，只欠東風","一切都準備好，只差最後的關鍵條件"],
+ ["憂心如焚","內心憂慮得像火在燒，非常焦急"],
+ ["氣定神閒","神態安詳、從容閒適"],
+ ["一發不可收拾","事情發生後，很難制止或處理"],
+ ["大勢已去","情勢已無法挽回"],
+ ["三足鼎立","三方勢力像鼎的三隻腳，相對而立、不相上下"],
+ ["寡不敵眾","人少的抵擋不過人多勢眾的"],
+ ["顛沛流離","生活困苦不安，四處流浪"],
+ ["借花獻佛","借用別人的東西來做人情"],
+ ["群策群力","聚合眾人的智慧和能力"]
+];
+
+/* ---------- questions ---------- */
+var Q=[
+/* ---- words ---- */
+{id:"w1",m:"w",q:"「與其以<b>寡</b>擊眾，不如投降」的「寡」是什麼意思？",o:["孤單一個人","數量少","寡婦","沒有力氣"],a:1,why:"寡＝數量少，和「眾」（數量多）相反。以寡擊眾＝人少去打人多。"},
+{id:"w2",m:"w",q:"「敵我軍力<b>懸殊</b>」的「懸殊」是什麼意思？",o:["掛得很高","相差很遠","非常特別","不分上下"],a:1,why:"懸殊＝相差很遠。聯軍兵少、曹軍兵多，兩邊差很多。「不分上下」剛好相反。"},
+{id:"w3",m:"w",q:"下列哪個詞語中的「否」讀音和其他三個<b>不同</b>？",o:["否則","否認","否極泰來","否定"],a:2,why:"否極泰來的「否」讀 <b>ㄆㄧˇ</b>，意思是「壞、惡」；其他都讀 ㄈㄡˇ。"},
+{id:"w4",m:"w",q:"「數十（　）戰船」，括號中的量詞應該填？",o:["棵","艘","座","架"],a:1,why:"「艘」是計算船隻、艦艇的單位。架用在飛機，座用在房屋建築。"},
+{id:"w5",m:"w",q:"「公車開在（　）簸的山路上，像要爬上山（　）。」括號依序應填？",o:["巔／顛","顛／巔","顛／顛","巔／巔"],a:1,why:"搖晃的「顛簸」用「顛」；山的最高處「山巔」要有「山」字頭。"},
+{id:"w6",m:"w",q:"下列哪一個語詞<b>沒有</b>錯字？",o:["三足頂立","奪下軍量","鞏固統治","煙霧迷漫"],a:2,why:"正確寫法：三足<b>鼎</b>立、軍<b>糧</b>、煙霧<b>瀰</b>漫。只有「鞏固」完全正確。"},
+{id:"w7",m:"w",q:"「曹操眼看大勢已去，<b>倉皇</b>上岸」的「倉皇」是什麼意思？",o:["慌張匆忙","非常生氣","光明正大","從容不迫"],a:0,why:"倉皇＝慌張匆忙。「從容不迫」意思剛好相反。"},
+{id:"w8",m:"w",q:"「獻」的部首是什麼？",o:["鬲","犬","虍","南"],a:1,why:"獻的部首是右邊的「犬」，共 20 畫。"},
+{id:"w9",m:"w",q:"「這次火攻計畫，<b>（　）</b>會燒到自己的船。」要表示「不然，假如不這樣」，括號應填？",o:["否則","即使","與其","於是"],a:0,why:"否則＝不然。原句：必須藉助東南風，否則會燒到他們自己的船。"},
+
+/* ---- M1 閱讀理解 ---- */
+{id:"r1",m:"m1",L:1,q:"曹操率領二十多萬大軍南下，目的是什麼？",o:["幫助漢獻帝打敗北方敵人","企圖消滅劉備和孫權","去江南找龐統","搶奪長江上的船隻"],a:1,ev:"野心勃勃的曹操親自率領二十多萬大軍南下，企圖消滅劉備和孫權。",why:"答案就在前情提要第一句，直接找就找得到！"},
+{id:"r2",m:"m1",L:1,q:"曹軍一開始「出師不利」，主要原因是什麼？",o:["士兵人數太少","沒有足夠的軍糧","軍隊來自北方，不擅長水戰","被諸葛亮的計策打敗"],a:2,ev:"曹操的軍隊來自北方，不擅水戰，以致出師不利",why:"「以致」前面就是原因：來自北方、不擅水戰。A 錯，曹軍人數很多。"},
+{id:"r3",m:"m1",L:1,q:"在作戰會議上，黃蓋說了什麼，讓周瑜勃然大怒？",o:["應該馬上用火攻","與其以寡擊眾，不如投降","應該請龐統來幫忙","曹操的船已經鎖在一起了"],a:1,ev:"黃蓋主張敵我軍力懸殊，與其以寡擊眾，不如投降。周瑜聽了勃然大怒",why:"黃蓋「故意」主張投降，惹周瑜生氣，這是苦肉計的第一步。"},
+{id:"r4",m:"m1",L:1,q:"下列哪一項<b>不是</b>龐統「連環計」的內容？",o:["數十艘戰船排成一列","頭尾都用鐵鍊鎖起來","船和船之間釘上寬木板","在每艘船上裝滿乾柴和油"],a:3,ev:"若能將戰船以數十艘排成一列，頭尾都以鐵鍊鎖起來，船和船之間釘上寬木板",why:"裝滿乾柴和油的是<b>黃蓋的小船</b>，不是連環計的內容。小心張冠李戴！"},
+{id:"r5",m:"m1",L:1,q:"請排出故事的先後順序：<br>甲、龐統獻上連環計　乙、黃蓋被罰打五十下軍棍<br>丙、周瑜和諸葛亮決定採取火攻　丁、二十幾艘火船攻入曹軍",o:["丙→乙→甲→丁","乙→丙→甲→丁","丙→甲→乙→丁","甲→丙→乙→丁"],a:0,ev:"決定採取「火攻」……被罰打五十下軍棍……龐統獻計……二十幾艘火船攻入曹軍",why:"先定計（火攻）→ 苦肉計（黃蓋挨打）→ 連環計（龐統）→ 火燒連環船。"},
+{id:"r6",m:"m1",L:2,q:"周瑜為什麼要「真的」打黃蓋五十下軍棍？",o:["因為黃蓋真的想投降，周瑜很生氣","讓曹操相信黃蓋心中不滿，真的會來投降","為了處罰黃蓋偷吃軍糧","因為其他將軍要求要打"],a:1,ev:"曹操在確認黃蓋被責打的消息屬實之後，高興的接受了。",why:"連結兩個線索：「被責打的黃蓋心中不滿」＋曹操「確認消息屬實」才接受 → 真打才能騙過曹操。"},
+{id:"r7",m:"m1",L:2,q:"策士擔心敵人火攻，曹操為什麼一點也不擔心？",o:["他認為冬天只吹西北風，敵人用火攻會燒到自己","他已經派人把守江面","他相信黃蓋會幫他打敗聯軍","他的船都有防火的木板"],a:0,ev:"我們的船在敵軍的西北方，若他們要用火攻，必須藉助東南風……現在是冬天，只吹西北風，不必擔心！",why:"曹操算過風向：只有東南風才能燒到他，而冬天吹西北風。他太相信自己的判斷了。"},
+{id:"r8",m:"m1",L:2,q:"周瑜因為「只欠東風」而憂心如焚，諸葛亮卻氣定神閒，最主要的原因是什麼？",o:["諸葛亮不關心這場戰爭","諸葛亮精通天文，早就觀察到近日會颳東南風","諸葛亮已經準備好要逃走","諸葛亮知道曹操會投降"],a:1,ev:"精通天文的諸葛亮，卻早已觀察到近日會颳起東南風，一副氣定神閒的樣子。",why:"「精通天文」＋「早已觀察到」→ 心裡有把握，所以不緊張。"},
+{id:"r9",m:"m1",L:2,q:"為什麼火勢會「一發不可收拾」？哪一個說明<b>最完整</b>？",o:["因為曹操的士兵都在睡覺","因為天氣很乾燥","小船裝滿易燃物，又順著東南風，而且連環船鎖在一起逃不掉","因為黃蓋的頭髮是白色的"],a:2,ev:"小船上裝滿了乾柴和油等易燃物。順著東南風，二十幾艘火船攻入曹軍，連環戰船無法逃脫。",why:"要整合三個原因：①易燃物 ②東南風 ③連環船逃不掉。這就是「一計扣一計」！"},
+{id:"r10",m:"m1",L:2,q:"根據全文，龐統是真心投靠曹操嗎？",o:["是，因為他幫曹兵解決了暈船的問題","是，因為曹操很欣賞他","不是，他的連環計讓船鎖在一起，火攻時逃不掉，其實是在幫聯軍","不是，因為他後來被曹操趕走"],a:2,ev:"順著東南風，二十幾艘火船攻入曹軍，連環戰船無法逃脫。",why:"從結果往回推：連環計表面上解決暈船，實際上讓船逃不掉 → 龐統是在幫孫劉聯軍。D 文中沒有寫，不能腦補。"},
+{id:"r11",m:"m1",L:3,q:"作者寫周瑜「憂心如焚」，又寫諸葛亮「氣定神閒」，這樣安排主要的作用是什麼？",o:["說明周瑜比諸葛亮聰明","用對比凸顯諸葛亮的從容與智慧","說明兩人感情不好","表示聯軍快要輸了"],a:1,ev:"周瑜因為「萬事俱備，只欠東風」而憂心如焚。精通天文的諸葛亮，卻……一副氣定神閒的樣子。",why:"把兩個人放在一起比，「急」對「穩」，更顯出諸葛亮胸有成竹、神機妙算。"},
+{id:"r12",m:"m1",L:3,q:"從全文來看，曹操在赤壁之戰失敗，最主要的原因是什麼？",o:["他的兵太少","他過於自信、輕敵，不聽策士的提醒","他的軍隊沒有船","他生病了不能指揮"],a:1,ev:"曹操得意的說：「……現在是冬天，只吹西北風，不必擔心！」",why:"「得意的說」「不必擔心」→ 太自信。他輕易相信黃蓋和龐統，又不聽勸，才會失敗。"},
+{id:"r13",m:"m1",L:3,q:"這篇故事最想告訴我們什麼道理？",o:["人多一定會打贏","遇到強敵就應該趕快投降","善用計謀、掌握時機，弱也能勝強；驕傲輕敵容易失敗","打仗時一定要有很多船"],a:2,ev:"敘述孫劉聯軍運用計謀大敗曹操，進而三分天下的故事。",why:"聯軍兵少卻贏了，靠的是計謀和天時；曹操兵多卻輸了，因為輕敵。這就是主旨。"},
+{id:"r14",m:"m1",L:3,t:"open",q:"你認為赤壁之戰輸贏的「關鍵」在誰？如果他做了不同的決定，結果可能會怎樣？請寫出你的想法和文中證據。",tip:"答題鷹架：我認為關鍵在＿＿。因為文中提到「＿＿」。如果他＿＿，結果可能＿＿。",sample:"我認為關鍵在<b>曹操</b>。因為文中提到他<b>相信了黃蓋的詐降</b>，也採用了<b>龐統的連環計</b>，策士提醒他小心火攻，他卻得意的說「只吹西北風，不必擔心」。如果他<b>聽進策士的擔憂</b>，對計策產生懷疑，不把船鎖在一起，火攻就不容易成功，打勝仗的可能就是曹操了。<br><br>💡 也可以回答「諸葛亮」：因為他算準東南風，如果沒有東風，火攻就會燒到自己。只要<b>有文中證據</b>都是好答案！"},
+
+/* ---- M2 成語 ---- */
+{id:"i1",m:"m2",ctx:"園遊會的攤位布置好了，食材也準備好了，就差老師把零錢箱送過來，大家就能開始賣東西。",q:"這個情境最適合用哪個成語或俗語？",o:["一發不可收拾","萬事俱備，只欠東風","大勢已去","出師不利"],a:1,why:"線索：「都準備好了，就差最後一樣」→ 萬事俱備，只欠東風。"},
+{id:"i2",m:"m2",ctx:"已經晚上十點了，哥哥還沒回家，手機也打不通，媽媽在客廳走來走去，坐立難安。",q:"媽媽的心情最適合用哪個成語形容？",o:["氣定神閒","勃然大怒","憂心如焚","野心勃勃"],a:2,why:"線索：「坐立難安、走來走去」→ 非常焦急 → 憂心如焚。勃然大怒是生氣，不是擔心。"},
+{id:"i3",m:"m2",ctx:"考試前大家都緊張的翻著課本，小美卻從容的喝著水、微笑著，因為她早就準備好了。",q:"小美的樣子最適合用哪個成語？",o:["氣定神閒","憂心如焚","倉皇失措","顛沛流離"],a:0,why:"線索：「從容、早就準備好」→ 就像諸葛亮一樣「氣定神閒」。"},
+{id:"i4",m:"m2",ctx:"班長選舉進入最後計票，三位候選人的票數一直很接近，誰也沒有領先太多。",q:"這個情境最適合用哪個成語？",o:["群策群力","寡不敵眾","三足鼎立","以卵擊石"],a:2,why:"線索：「三方」＋「不相上下」→ 三足鼎立。"},
+{id:"i5",m:"m2",q:"下列哪一句的成語用得<b>最恰當</b>？",o:["只有三個人的小隊，靠著默契以寡擊眾，打敗了十人隊伍。","弟弟只是個小學生，卻以卵擊石的考了一百分。","他野心勃勃的幫奶奶提菜回家。","大家氣定神閒的逃離火災現場。"],a:0,why:"以寡擊眾＝人少攻打人多 ✔。B「以卵擊石」是一定失敗，不能配「考一百分」；C「野心勃勃」不適合形容幫忙；D 逃離火災應該是「倉皇」。"},
+{id:"i6",m:"m2",ctx:"一開始只是兩個同學在吵架，後來旁邊的人也加入，最後整個班吵成一團，老師怎麼勸都停不下來。",q:"這個情境最適合用哪個成語？",o:["夜以繼日","一發不可收拾","萬事俱備","氣定神閒"],a:1,why:"線索：「越來越嚴重、停不下來」→ 一發不可收拾。"},
+{id:"i7",m:"m2",ctx:"為了在颱風來之前把橋修好，工人們白天做、晚上也不休息，輪班不停的趕工。",q:"空格最適合填哪個成語？「工人們＿＿＿＿的趕工。」",o:["顛沛流離","夜以繼日","大勢已去","借花獻佛"],a:1,why:"線索：「白天、晚上都不休息」→ 夜以繼日（曹操也是這樣趕工連環船的）。"},
+{id:"i8",m:"m2",ctx:"教室布置比賽，全班一起出點子，有人畫圖、有人剪紙、有人貼海報，最後得了第一名。",q:"這個情境最適合用哪個成語？",o:["群策群力","寡不敵眾","以卵擊石","野心勃勃"],a:0,why:"線索：「全班一起出點子、分工合作」→ 群策群力（聚合眾人的智慧和能力）。"},
+{id:"i9",m:"m2",ctx:"小華把朋友送他的一盒餅乾，拿去送給老師當教師節禮物。",q:"小華的行為最適合用哪個成語？",o:["勃然大怒","借花獻佛","出師不利","三足鼎立"],a:1,why:"線索：「用別人給的東西去送人」→ 借花獻佛。"},
+{id:"i10",m:"m2",q:"下列哪一句的成語用法<b>錯誤</b>？",o:["雖然寡不敵眾，士兵們仍然堅守陣地。","戰亂讓許多人顛沛流離，失去了家園。","他第一次參加比賽就出師不利，在初賽被淘汰。","聽到自己得獎的好消息，他勃然大怒。"],a:3,why:"「勃然大怒」是非常生氣，聽到得獎的好消息應該是「欣喜若狂、喜出望外」。"},
+{id:"i11",m:"m2",ctx:"科展題目卡關了，小明一個人想不出辦法。後來他找了兩個同學一起討論，很快就想出好點子。",q:"這個情境最能說明哪一句俗語？",o:["周瑜打黃蓋，一個願打，一個願挨","三個臭皮匠，勝過一個諸葛亮","萬事俱備，只欠東風","以卵擊石"],a:1,why:"線索：「大家一起討論，想出好辦法」→ 人多智慧多：三個臭皮匠，勝過一個諸葛亮。"},
+{id:"i12",m:"m2",ctx:"哥哥每天幫弟弟寫功課，媽媽想阻止，弟弟卻說：「是哥哥自己要幫我的！」哥哥也說：「我願意啊！」",q:"這個情境最適合用哪一句俗語？",o:["三個臭皮匠，勝過一個諸葛亮","萬事俱備，只欠東風","周瑜打黃蓋，一個願打，一個願挨","大勢已去"],a:2,why:"線索：「一方吃虧，但兩個人都願意」→ 周瑜打黃蓋，一個願打，一個願挨。"},
+
+/* ---- M3 語病 ---- */
+{id:"g1",m:"m3",q:"下列哪一句<b>沒有</b>語病？",o:["與其坐著擔心，還是趕快去練習。","即使風大浪高，連環船也不會顛簸。","透過龐統的連環計，讓曹軍的船不再搖晃。","曹操夜以繼日的日夜趕工。"],a:1,why:"B 用「即使……也……」✔。A「與其」要配「不如」；C 缺主詞（誰讓船不搖晃？）；D「夜以繼日」和「日夜」重複。"},
+{id:"g2",m:"m3",q:"下列哪一句有「<b>語意重複</b>」的毛病？",o:["周瑜聽了勃然大怒，非常生氣的下令處死黃蓋。","黃蓋帶著二十幾艘小船前來投降。","諸葛亮早已觀察到近日會颳起東南風。","煙霧瀰漫江面十餘里。"],a:0,why:"「勃然大怒」就是「非常生氣」，再加一次就重複了。刪掉「非常生氣的」即可。"},
+{id:"g3",m:"m3",q:"「（　）在船上操練，士兵（　）不會感到暈眩。」括號中最適合填入？",o:["與其……不如","即使……也","雖然……而且","因為……但是"],a:1,why:"先假設一種情況，再說結果不變 → 假設複句「即使……也……」。"},
+{id:"g4",m:"m3",q:"「（　）正面和曹軍硬拚，（　）想辦法用火攻。」括號中最適合填入？",o:["與其……不如","即使……也","不但……而且","雖然……還是"],a:0,why:"比較兩個做法，捨棄前面、選擇後面 → 選擇複句「與其……不如……」。"},
+{id:"g5",m:"m3",q:"下列哪一句有「<b>搭配不當</b>」的毛病？",o:["黃蓋帶著二十幾艘小船和滿頭白髮前來投降。","小船上裝滿了乾柴和油等易燃物。","孫權鞏固了江南的統治。","曹軍的士氣十分低落。"],a:0,why:"「帶著」可以配「小船」，但不能配「滿頭白髮」。應改為：<b>滿頭白髮的</b>黃蓋帶著二十幾艘小船前來投降。"},
+{id:"g6",m:"m3",q:"「赤壁一戰，讓孫權鞏固了江南的統治，劉備<b>也</b>藉機占領荊州。」這是哪一種複句？",o:["選擇複句","假設複句","並列複句","轉折複句"],a:2,why:"用「也」連接兩件平行的事（孫權怎樣、劉備怎樣）→ 並列複句。"},
+{id:"g7",m:"m3",t:"open",ctx:"透過這次的赤壁之戰，使曹操失去了統一天下的機會。",q:"這句話有什麼問題？請說出病名，並改寫成正確的句子。",sample:"<b>病名：成分殘缺（缺主詞）。</b>「透過……使……」找不到主角。<br>✅ 改法一：<b>這次的赤壁之戰</b>，使曹操失去了統一天下的機會。（刪「透過」）<br>✅ 改法二：透過這次的赤壁之戰，<b>曹操</b>失去了統一天下的機會。（刪「使」）"},
+{id:"g8",m:"m3",t:"open",ctx:"雖然曹操的兵力很強大，而且還是在赤壁打了敗仗。",q:"這句話有什麼問題？請說出病名，並改寫成正確的句子。",sample:"<b>病名：關聯詞誤用。</b>「雖然」是轉折，要配「但是／可是／卻」，不能配「而且」。<br>✅ 改寫：<b>雖然</b>曹操的兵力很強大，<b>但是</b>他還是在赤壁打了敗仗。"},
+{id:"g9",m:"m3",t:"open",ctx:"與其整天玩手機，還是出去運動比較好。",q:"這句話的關聯詞用得對嗎？請說明並改寫。",sample:"<b>不對。</b>「與其」要搭配「<b>不如</b>」，表示比較後選擇後面那個。<br>✅ 改寫：<b>與其</b>整天玩手機，<b>不如</b>出去運動。"},
+
+/* ---- M4 修辭 ---- */
+{id:"h1",m:"m4",ctx:"江面映照的波光如白日般明亮。",yw:1,q:"這句話主要用了哪一種修辭？",o:["譬喻（明喻）","擬人","設問","引用"],a:0,why:"把江面的波光比成「白天」，喻詞是「如」→ 明喻。強調火勢非常猛烈、盛大。"},
+{id:"h2",m:"m4",ctx:"這個計策雖好，不過萬一敵人使用火攻，我們的連環船怎麼脫逃？",yw:1,q:"這句話用了哪一種修辭？策士真正想說的是什麼？",o:["誇飾，想說火很大","設問（激問），想說連環船根本逃不掉","譬喻，把船比成鐵鍊","擬人，把船當成人"],a:1,why:"有問無答，答案在問題的<b>反面</b>：「怎麼脫逃？」→ 逃不掉！這是激問。"},
+{id:"h3",m:"m4",ctx:"周瑜因為「萬事俱備，只欠東風」而憂心如焚。",yw:1,q:"「萬事俱備，只欠東風」用了哪一種修辭？",o:["引用（暗用）","引用（明用）","映襯","類疊"],a:0,why:"這句話出自《三國演義》，但文中<b>沒有說出處</b> → 暗用。如果寫「《三國演義》說……」才是明用。"},
+{id:"h4",m:"m4",q:"下列哪一組全部都是本課的「<b>疊字</b>」？",o:["勃勃、悄悄、紛紛","火光、江面、白日","顛簸、瀰漫、鞏固","夜以繼日、氣定神閒"],a:0,why:"疊字＝同一個字連續重複：勃勃、悄悄、紛紛、遠遠、緩緩。顛簸、瀰漫是不同字組成的詞。"},
+{id:"h5",m:"m4",q:"「火勢一發不可收拾，煙霧瀰漫江面十餘里，燒得曹軍驚慌不已，四處逃竄。」這段主要用了哪一種摹寫？",o:["聽覺摹寫","視覺摹寫","嗅覺摹寫","味覺摹寫"],a:1,why:"火勢、煙霧、士兵逃竄，都是「眼睛看到的」畫面 → 視覺摹寫。"},
+{id:"h6",m:"m4",t:"open",ctx:"小船突然起火，火光四射，江面映照的波光如白日般明亮。",q:"請用「修辭分析萬用句」說說這句話：畫面是什麼？帶給你什麼感覺？",sample:"這句話用了【<b>視覺摹寫＋譬喻</b>】修辭。<br><b>畫面：</b>我看到傍晚的江面上，一艘艘小船突然冒出熊熊大火，火光把整條江照得像白天一樣亮。<br><b>情緒：</b>這讓我感覺又震撼又緊張，好像戰爭在一瞬間爆發。<br><b>作者想強調：</b>火勢<b>非常猛烈、盛大</b>，曹軍完全措手不及。"},
+{id:"h7",m:"m4",t:"open",ctx:"例句：江面映照的波光<b>如</b>白日<b>般</b>明亮。",q:"請仿照例句「＿＿如＿＿般＿＿」，寫出一個譬喻句。",sample:"✅ 葉面殘留的露珠<b>如</b>寶石<b>般</b>閃耀。<br>✅ 妹妹的笑容<b>如</b>陽光<b>般</b>溫暖。<br>✅ 夜空綻放的煙火<b>如</b>花朵<b>般</b>燦爛。<br>💡 重點：兩樣東西要有<b>相似的地方</b>（亮、暖、美……）。"},
+
+/* ---- M5 寫作 ---- */
+{id:"x1",m:"m5",t:"open",q:"情境：演說比賽快到了，弟弟擔心上臺會忘詞，非常緊張。請用「<b>與其……不如……</b>」寫一句哥哥會對弟弟說的話。",tip:"「與其」後面放<b>不要做的事</b>，「不如」後面放<b>比較好的選擇</b>。",sample:"✅ <b>與其</b>一直擔心上臺會忘詞，<b>不如</b>現在我陪你多練習幾次，熟能生巧就不會緊張了。<br>✅ <b>與其</b>擔心忘詞，<b>不如</b>多練習，背得滾瓜爛熟就不用怕了。"},
+{id:"x2",m:"m5",t:"open",q:"請用「<b>即使……也……</b>」（假設複句）造一個句子。",tip:"例：即使颳風下雨，也無法影響他出席的意願。",sample:"✅ <b>即使</b>遇到再大的困難，我<b>也</b>不會輕易放棄。<br>✅ <b>即使</b>天氣很冷，爺爺<b>也</b>每天早上去公園散步。"},
+{id:"x3",m:"m5",t:"open",q:"仿寫短句：「小船上裝滿了<b>乾柴和油等易燃物</b>。」（描述某處有哪些同類的東西）",tip:"格式：＿＿裝滿了／放滿了＿＿和＿＿等＿＿。",sample:"✅ 樹洞裡藏滿了<b>果實和種子等食物</b>。<br>✅ 書包裡放滿了<b>課本和作業簿等文具用品</b>。<br>✅ 冰箱裡塞滿了<b>蘋果和香蕉等水果</b>。"},
+{id:"x4",m:"m5",t:"open",q:"請用本課語詞「<b>憂心如焚</b>」和「<b>氣定神閒</b>」寫兩句話，讓兩個人物形成對比。",tip:"像周瑜和諸葛亮一樣：一個很急、一個很穩。",sample:"✅ 公車快開了，媽媽<b>憂心如焚</b>的一直看手錶；爸爸卻<b>氣定神閒</b>的說：「別急，下一班五分鐘後就到。」"},
+{id:"x5",m:"m5",t:"open",big:1,q:"短文寫作（150～250 字）：以「<b>我用好方法解決了困難</b>」為題。",tip:"① 開頭說明遇到什麼<b>困難</b>（人少、時間不夠、能力不足……）② 中間寫你怎麼<b>觀察、想辦法</b>（可以找人合作）③ 結尾寫<b>結果和領悟</b>。試著用上本課語詞（萬事俱備、群策群力、氣定神閒……）和一種修辭。",sample:"上學期的班際大隊接力，我們班的跑步高手最少，大家都覺得這場比賽像<b>以卵擊石</b>，輸定了。班長卻說：「與其垂頭喪氣，不如想想辦法！」於是我們<b>群策群力</b>，先觀察每個人的優點：起跑快的放第一棒，耐力好的跑彎道，再利用下課時間<b>夜以繼日</b>的練習交棒。比賽那天，<b>萬事俱備</b>，只等槍聲響起。接力棒在我們手中<b>像</b>一陣風<b>般</b>傳遞，竟然拿到第二名！全班高興得跳起來，我的心臟還咚咚咚的跳個不停。這次經驗讓我明白：就算條件不如別人，只要<b>仔細觀察、用對方法、團結合作</b>，也能突破困境。<br><br>🔎 <b>這篇用了：</b>本課語詞（以卵擊石、群策群力、夜以繼日、萬事俱備）、句型「與其……不如……」、譬喻（像一陣風般）、聽覺摹寫（咚咚咚）、心情轉折（擔心→努力→開心→領悟）。"}
+];
+
+var MODS={w:"🔤 字詞",m1:"🔍 閱讀理解",m2:"🧩 成語情境",m3:"🩺 語病句型",m4:"🎨 修辭",m5:"✏️ 寫作"};
+var LT=["A","B","C","D"];
+var LAYER={1:'<span class="layer L1">第1層 找資訊</span>',2:'<span class="layer L2">第2層 推論</span>',3:'<span class="layer L3">第3層 評鑑</span>'};
+
+/* ---------- helpers ---------- */
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+var toastT;
+function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("show");},1800);}
+var CHEER=["太棒了！🎉","答對囉！⭐","好厲害！👏","完全正確！🌈","你是閱讀小偵探！🔍"];
+var OOPS=["沒關係，看看解析 💪","差一點點！再想想 🤔","收進錯題本，等等再挑戰 📕"];
+
+/* ---------- tabs ---------- */
+function go(tab){
+  $$(".tab").forEach(function(b){b.classList.toggle("on",b.dataset.tab===tab);});
+  $$(".panel").forEach(function(p){p.hidden=(p.id!=="p-"+tab);});
+  if(tab==="wrong")renderWrong();
+  window.scrollTo(0,0);
+  try{history.replaceState(null,"","#"+tab);}catch(e){}
+}
+$$(".tab").forEach(function(b){b.addEventListener("click",function(){go(b.dataset.tab);});});
+document.addEventListener("click",function(e){var g=e.target.closest("[data-go]");if(g)go(g.dataset.go);});
+
+/* ---------- text panel ---------- */
+(function(){
+  var box=$("#sentList");
+  SENTS.forEach(function(s,i){
+    var d=el("div","sent");d.style.setProperty("--c",s.c);
+    d.innerHTML='<div class="hd"><span class="num">'+(i+1)+'</span><span class="tag" style="background:'+s.c+';color:#fff">'+s.tag+'</span></div>'+
+      '<div class="yw">'+s.html+'</div><div class="bub"></div>'+
+      '<button class="btn sm" style="--c:'+s.c+'">👀 看重點</button>'+
+      '<div class="bh-box"><b>段落重點：</b>'+s.bh+'<br><span style="color:var(--ink2)">💡 '+s.tip+'</span></div>';
+    box.appendChild(d);
+    var bub=$(".bub",d);
+    $$(".kw",d).forEach(function(k){k.addEventListener("click",function(){
+      var on=k.classList.contains("on");$$(".kw",d).forEach(function(x){x.classList.remove("on");});
+      if(on){bub.classList.remove("show");}else{k.classList.add("on");bub.textContent="📌 "+k.dataset.m;bub.classList.add("show");}
+    });});
+    $("button",d).addEventListener("click",function(){var b=$(".bh-box",d);b.classList.toggle("show");this.textContent=b.classList.contains("show")?"🙈 收起重點":"👀 看重點";});
+  });
+  $("#allBh").addEventListener("click",function(){$$(".sent").forEach(function(d){$(".bh-box",d).classList.add("show");$("button",d).textContent="🙈 收起重點";});});
+  $("#hideBh").addEventListener("click",function(){$$(".sent").forEach(function(d){$(".bh-box",d).classList.remove("show");$("button",d).textContent="👀 看重點";$(".bub",d).classList.remove("show");});});
+})();
+
+/* ---------- words panel ---------- */
+(function(){
+  var g=$("#flipGrid");
+  WORDS.forEach(function(w){
+    var f=el("div","flip");f.style.setProperty("--c",w.c);f.style.setProperty("--cl",w.cl);f.tabIndex=0;f.setAttribute("role","button");
+    f.innerHTML='<div class="in"><div class="fa"><div class="ch">'+w.ch+'</div><div class="zy">點我翻面 🔄</div></div>'+
+      '<div class="fbk"><div><b style="font-size:1.6rem;font-family:var(--f-display)">'+w.ch+'</b>　'+w.zy+'</div><div>部首：<b>'+w.bs+'</b>　共 <b>'+w.bh+'</b> 畫</div><div>造詞：'+w.ci+'</div></div></div>';
+    function flip(){f.classList.toggle("on");}
+    f.addEventListener("click",flip);f.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();flip();}});
+    g.appendChild(f);
+  });
+  var la=$("#lookAlike");
+  LOOK.forEach(function(row){
+    var r=el("div","cmp");r.style.margin="6px 0";
+    row.forEach(function(x){
+      if(x.indexOf("💡")===0){var s=el("span","",x);s.style.background="var(--sun-lt)";s.style.borderColor="var(--sun)";r.appendChild(s);return;}
+      var m=x.match(/^(.)(（.*）)$/);r.appendChild(el("span","",m?"<b>"+m[1]+"</b>"+m[2]:x));
+    });
+    la.appendChild(r);
+  });
+  var it=$("#idiomTable");it.innerHTML="<tr><th>語詞</th><th>意思</th></tr>"+IDIOMS.map(function(x){return "<tr><td>"+x[0]+"</td><td>"+x[1]+"</td></tr>";}).join("");
+})();
+
+/* ---------- quiz engine ---------- */
+function qNum(q){var list=Q.filter(function(x){return x.m===q.m;});return list.indexOf(q)+1;}
+
+function buildQ(q,opt){
+  opt=opt||{};
+  var d=el("div","q");d.dataset.id=q.id;
+  var head='<div class="qh"><span class="qn">'+(opt.label||qNum(q))+'</span><div class="qt">'+(q.L?LAYER[q.L]+"<br>":"")+(opt.fromMod?'<span class="tag t-grape">'+MODS[q.m]+'</span><br>':"")+q.q+'</div></div>';
+  var ctx=q.ctx?'<div class="ctx'+(q.yw?' yw2':'')+'">'+(q.yw?'':'📍 ')+q.ctx+'</div>':"";
+  if(q.t==="open"){
+    d.innerHTML=head+ctx+(q.tip?'<div class="scaf">💡 '+q.tip+'</div>':"")+
+      '<textarea placeholder="在這裡寫下你的答案……" '+(q.big?'style="min-height:220px"':'')+'></textarea>'+
+      '<div style="margin-top:10px"><button class="btn sm" style="--c:var(--tc)" data-act="show">🔑 看參考答案</button></div>'+
+      '<div class="ans"><h5>📗 參考答案</h5>'+q.sample+'<div class="self"><span style="font-weight:900">跟參考答案比一比：</span><button class="btn sm" style="--c:var(--ok)" data-act="good">👍 我寫得不錯</button><button class="btn sm" style="--c:var(--bad)" data-act="again">💪 我要再練一次</button></div></div>';
+    var ta=$("textarea",d);
+    try{var dr=localStorage.getItem(KEY+"-draft-"+q.id);if(dr)ta.value=dr;}catch(e){}
+    ta.addEventListener("input",function(){try{localStorage.setItem(KEY+"-draft-"+q.id,ta.value);}catch(e){}});
+    $('[data-act="show"]',d).addEventListener("click",function(){$(".ans",d).classList.toggle("show");});
+    $('[data-act="good"]',d).addEventListener("click",function(){record(q,1);paintOpen(d,q);toast(CHEER[Math.floor(Math.random()*CHEER.length)]);if(opt.onDone)opt.onDone();});
+    $('[data-act="again"]',d).addEventListener("click",function(){record(q,0);paintOpen(d,q);toast("已收進錯題本 📕");if(opt.onDone)opt.onDone();});
+    if(store.ans[q.id]!=null&&!opt.fresh){$(".ans",d).classList.add("show");paintOpen(d,q);}
+    return d;
+  }
+  var os='<div class="opts">'+q.o.map(function(t,i){return '<button class="opt" data-i="'+i+'"><span class="lt">'+LT[i]+'</span><span>'+t+'</span></button>';}).join("")+'</div><div class="fb"></div>';
+  d.innerHTML=head+ctx+os;
+  $$(".opt",d).forEach(function(b){b.addEventListener("click",function(){
+    var i=+b.dataset.i;record(q,i===q.a?1:0,i);paintMC(d,q,i);
+    toast(i===q.a?CHEER[Math.floor(Math.random()*CHEER.length)]:OOPS[Math.floor(Math.random()*OOPS.length)]);
+    if(opt.onDone)opt.onDone();
+  });});
+  if(store.ans[q.id]!=null&&!opt.fresh){paintMC(d,q,store.ans[q.id].pick);}
+  return d;
+}
+function paintMC(d,q,pick){
+  $$(".opt",d).forEach(function(b){var i=+b.dataset.i;b.disabled=true;b.classList.remove("right","wrong");if(i===q.a)b.classList.add("right");else if(i===pick)b.classList.add("wrong");});
+  var fb=$(".fb",d);var ok=pick===q.a;
+  fb.className="fb show "+(ok?"ok":"no");
+  fb.innerHTML=(ok?"✅ <b>答對了！</b>":"❌ <b>正確答案是 "+LT[q.a]+"</b>")+"<br>"+q.why+(q.ev?'<span class="ev">「'+q.ev+'」</span>':"");
+}
+function paintOpen(d,q){
+  var r=store.ans[q.id];if(!r)return;
+  $$(".self .btn",d).forEach(function(b){b.style.opacity=".45";});
+  var b=$(r.ok?'[data-act="good"]':'[data-act="again"]',d);if(b)b.style.opacity="1";
+}
+function record(q,ok,pick){
+  store.ans[q.id]={ok:!!ok,pick:pick==null?-1:pick};
+  if(ok)delete store.wrong[q.id];else store.wrong[q.id]=1;
+  save();updateScores();
+}
+
+function renderMod(m){
+  var box=$("#qs-"+m);if(!box)return;box.innerHTML="";
+  Q.filter(function(q){return q.m===m;}).forEach(function(q){box.appendChild(buildQ(q));});
+  updateScores();
+}
+function updateScores(){
+  var tot=0,cor=0;
+  Object.keys(MODS).forEach(function(m){
+    var qs=Q.filter(function(q){return q.m===m;});
+    var ans=qs.filter(function(q){return store.ans[q.id]!=null;});
+    var c=ans.filter(function(q){return store.ans[q.id].ok;}).length;
+    tot+=ans.length;cor+=c;
+    var bar=$('.score-bar[data-mod="'+m+'"]');
+    if(bar){$(".sc",bar).textContent="答對 "+c+" / 已答 "+ans.length+"（共 "+qs.length+" 題）";$(".pb i",bar).style.width=(ans.length/qs.length*100)+"%";}
+    var dn=$("#done-"+m);
+    if(dn){
+      if(ans.length===qs.length){var pct=Math.round(c/qs.length*100);
+        dn.innerHTML=(pct>=90?"🏆 超級厲害！":pct>=70?"🌟 很不錯喔！":"💪 繼續加油！")+" 本關答對率 "+pct+"%"+(pct<100?"<br><small>答錯的題目已收進 📕 錯題本</small>":" 🎉");
+        dn.classList.add("show");}
+      else dn.classList.remove("show");
+    }
+  });
+  $("#ovScore").textContent=cor+" / "+tot;
+}
+$$("[data-reset]").forEach(function(b){b.addEventListener("click",function(){
+  var m=b.dataset.reset;
+  Q.filter(function(q){return q.m===m;}).forEach(function(q){delete store.ans[q.id];});
+  save();renderMod(m);toast("重新開始！加油 💪");
+});});
+
+/* ---------- wrong book ---------- */
+function renderWrong(){
+  var box=$("#wrongList");box.innerHTML="";
+  var ids=Object.keys(store.wrong);
+  var list=Q.filter(function(q){return ids.indexOf(q.id)>=0;});
+  if(!list.length){box.innerHTML='<div class="empty"><div class="e">🎈</div>錯題本是空的！<br>去各關卡挑戰看看吧～</div>';return;}
+  var p=el("p","lead","目前有 <b style='color:var(--bad)'>"+list.length+"</b> 題要再練習：");box.appendChild(p);
+  list.forEach(function(q,i){
+    var d=buildQ(q,{label:i+1,fromMod:1,fresh:1,onDone:function(){
+      var m=q.m;var mb=$("#qs-"+m);if(mb)renderMod(m);
+      if(store.ans[q.id]&&store.ans[q.id].ok)setTimeout(function(){toast("從錯題本畢業 🎓");},900);
+    }});
+    d.style.setProperty("--tc","var(--bad)");
+    box.appendChild(d);
+  });
+}
+$("#clearAll").addEventListener("click",function(){
+  if(!confirm("確定要清除所有作答紀錄嗎？"))return;
+  store={ans:{},wrong:{}};save();
+  try{Object.keys(localStorage).forEach(function(k){if(k.indexOf(KEY+"-draft-")===0)localStorage.removeItem(k);});}catch(e){}
+  Object.keys(MODS).forEach(renderMod);renderWrong();toast("全部重新開始！🌱");
+});
+
+/* ---------- init ---------- */
+Object.keys(MODS).forEach(renderMod);
+var h=(location.hash||"").replace("#","");
+if(h&&$("#p-"+h))go(h);
+})();
+</script>
+</body>
+</html>
