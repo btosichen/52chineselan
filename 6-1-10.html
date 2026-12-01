@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>第十課 戲術｜自學寶典</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#FFFBEF; --paper:#FFFFFF; --line:#FFE3B3;
+  --ink:#2B2A4C; --ink2:#4E4C70; --ink3:#8A88A8;
+  --pink:#FF5C8A; --pink-lt:#FFE4EC;
+  --orange:#FF8A1F; --orange-lt:#FFEEDB;
+  --sun:#FFC83D; --sun-lt:#FFF6D6;
+  --mint:#14B87A; --mint-lt:#DDF8EC;
+  --sky:#1F9BFF; --sky-lt:#DFF1FF;
+  --grape:#9A5CF0; --grape-lt:#F0E6FF;
+  --ok:#12A866; --ok-lt:#DCF7E9; --bad:#F2405E; --bad-lt:#FFE3E8;
+  --f-display:'LXGW WenKai TC','Kaiti TC','BiauKai','DFKai-SB','Noto Serif TC',serif;
+  --f-body:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;
+  --r:20px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);background-image:radial-gradient(#FFE6A8 1.4px,transparent 1.4px);background-size:26px 26px;color:var(--ink);font-family:var(--f-body);font-size:19px;line-height:1.85}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:4px solid var(--sky);outline-offset:2px}
+
+/* ===== header ===== */
+.top{position:sticky;top:0;z-index:50;background:linear-gradient(100deg,#FF5C8A 0%,#FF8A1F 35%,#FFC83D 62%,#14B87A 82%,#1F9BFF 100%);box-shadow:0 4px 20px rgba(255,92,138,.3);color:#fff}
+.top-in{max-width:960px;margin:0 auto;padding:10px 16px 0;display:flex;align-items:center;gap:12px}
+.logo{flex:none;width:58px;height:58px;border-radius:18px;background:#fff;display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.15);animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-4px) rotate(3deg)}}
+.top h1{margin:0;font-family:var(--f-display);font-size:1.6rem;letter-spacing:.08em;line-height:1.2;text-shadow:0 2px 5px rgba(0,0,0,.2)}
+.top .sub{font-size:.85rem;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.2)}
+.overall{margin-left:auto;text-align:center;background:rgba(255,255,255,.95);color:var(--pink);border-radius:16px;padding:4px 12px;font-size:.75rem;font-weight:700;line-height:1.3;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.overall b{display:block;font-size:1.3rem;color:var(--ink);white-space:nowrap}
+.tabs{max-width:960px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 12px 0;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:0;background:rgba(255,255,255,.28);padding:9px 15px;border-radius:16px 16px 0 0;font-weight:900;font-size:1rem;color:#fff;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.2);transition:.15s}
+.tab:hover{background:rgba(255,255,255,.45)}
+.tab.on{background:var(--bg);color:var(--tc);text-shadow:none}
+
+main{max-width:960px;margin:0 auto;padding:22px 16px 90px}
+.panel[hidden]{display:none}
+h2.ttl{font-family:var(--f-display);font-size:2rem;margin:6px 0 4px;color:var(--tc);display:flex;align-items:center;gap:10px}
+h2.ttl .em{font-size:2.2rem}
+.lead{color:var(--ink2);margin:0 0 18px;font-size:1.05rem}
+h3{font-size:1.3rem;margin:26px 0 12px;display:flex;align-items:center;gap:8px}
+h3 .pill{font-size:.8rem;padding:2px 12px;border-radius:99px;color:#fff;background:var(--tc)}
+
+.card{background:var(--paper);border-radius:var(--r);padding:18px 20px;margin:14px 0;box-shadow:0 4px 0 var(--line),0 6px 18px rgba(255,138,31,.10);border:3px solid var(--line)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.tag{display:inline-block;padding:1px 10px;border-radius:99px;font-size:.82rem;font-weight:700;margin-right:4px}
+.t-pink{background:var(--pink-lt);color:#C8285A}.t-orange{background:var(--orange-lt);color:#C25A00}.t-mint{background:var(--mint-lt);color:#08805A}.t-sky{background:var(--sky-lt);color:#0B6BC2}.t-grape{background:var(--grape-lt);color:#6B30C2}.t-sun{background:var(--sun-lt);color:#9A6A00}
+mark{background:linear-gradient(transparent 55%,#FFE27A 55%);color:inherit;padding:0 2px}
+.big{font-size:1.15rem}
+.note{background:var(--sun-lt);border:3px dashed var(--sun);border-radius:16px;padding:12px 16px;margin:12px 0}
+.note b{color:#B07800}
+
+/* info cards on home */
+.fact{border-radius:var(--r);padding:16px 18px;color:var(--ink);border:3px solid}
+.fact .ic{font-size:2rem;line-height:1}
+.fact h4{margin:4px 0 6px;font-size:1.15rem}
+.fact p{margin:0}
+.f1{background:var(--pink-lt);border-color:#FFB3C8}.f2{background:var(--sky-lt);border-color:#9DD3FF}.f3{background:var(--mint-lt);border-color:#93E6C3}.f4{background:var(--grape-lt);border-color:#CFB2FA}.f5{background:var(--orange-lt);border-color:#FFC58F}.f6{background:var(--sun-lt);border-color:#FFE08A}
+
+/* flow */
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.step{flex:1 1 160px;background:#fff;border:3px solid var(--c);border-radius:18px;padding:10px 12px;position:relative}
+.step .no{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;font-weight:900;margin-right:6px}
+.step .yw{font-family:var(--f-display);font-size:1.15rem;font-weight:700;color:var(--c)}
+.step .bh{font-size:.92rem;color:var(--ink2)}
+.arrow{align-self:center;font-size:1.6rem;color:var(--orange)}
+.vs{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;font-family:var(--f-display);font-size:1.6rem;margin:6px 0}
+.vs .box{padding:10px 20px;border-radius:18px;font-weight:700}
+
+/* text */
+.sent{background:#fff;border-radius:var(--r);border:3px solid var(--line);padding:16px 18px;margin:14px 0;box-shadow:0 4px 0 var(--line)}
+.sent .hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.sent .num{width:34px;height:34px;border-radius:50%;background:var(--c,var(--orange));color:#fff;display:grid;place-items:center;font-weight:900}
+.yw{font-family:var(--f-display);font-size:1.65rem;line-height:2;letter-spacing:.06em}
+.kw{border-bottom:3px dotted var(--pink);cursor:pointer;color:#C8285A;font-weight:700;border-radius:4px;padding:0 1px}
+.kw:hover,.kw.on{background:var(--pink-lt)}
+.bub{display:none;background:var(--pink-lt);border-radius:14px;padding:8px 14px;margin:6px 0;font-size:1rem}
+.bub.show{display:block}
+.bh-box{display:none;background:var(--sky-lt);border-left:6px solid var(--sky);border-radius:12px;padding:10px 14px;margin-top:8px}
+.bh-box.show{display:block}
+.btn{border:0;border-radius:14px;padding:8px 16px;font-weight:900;font-size:1rem;background:var(--c,var(--sky));color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.15);transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.btn.ghost{background:#fff;color:var(--c,var(--sky));border:3px solid var(--c,var(--sky));box-shadow:none}
+.btn.sm{padding:4px 12px;font-size:.9rem}
+
+/* word cards */
+.flip{perspective:900px;height:178px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .fa,.flip .fbk{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:3px solid}
+.flip .fa{background:#fff;border-color:var(--c)}
+.flip .fa .ch{font-family:var(--f-display);font-size:3.2rem;line-height:1.1;color:var(--c);font-weight:700}
+.flip .fa .zy{font-size:.85rem;color:var(--ink3)}
+.flip .fbk{background:var(--cl);border-color:var(--c);transform:rotateY(180deg);font-size:1.05rem;line-height:1.7}
+.flip .fbk b{color:var(--c)}
+.cmp{display:flex;flex-wrap:wrap;gap:8px}
+.cmp span{background:#fff;border:2px solid var(--line);border-radius:12px;padding:4px 10px;font-size:1rem}
+.cmp span b{font-family:var(--f-display);font-size:1.3rem;color:var(--orange)}
+table.tb{width:100%;border-collapse:separate;border-spacing:0;border-radius:16px;overflow:hidden;border:3px solid var(--line);background:#fff;font-size:1rem}
+.tb th{background:var(--tc);color:#fff;padding:8px 10px;text-align:left}
+.tb td{padding:8px 10px;border-top:2px solid #FFF0D2;vertical-align:top}
+.tb td:first-child{font-weight:900;white-space:nowrap;color:var(--tc)}
+
+/* quiz */
+.score-bar{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid var(--tc);border-radius:18px;padding:10px 16px;margin:8px 0 6px;flex-wrap:wrap}
+.score-bar .pb{flex:1 1 180px;height:16px;background:#F2F2F2;border-radius:99px;overflow:hidden}
+.score-bar .pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sun),var(--tc));border-radius:99px;transition:width .4s}
+.score-bar .sc{font-weight:900;color:var(--tc);font-size:1.1rem}
+.q{background:#fff;border:3px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:16px 0;box-shadow:0 4px 0 var(--line)}
+.q .qh{display:flex;gap:10px;align-items:flex-start}
+.q .qn{flex:none;min-width:40px;height:40px;border-radius:14px;background:var(--tc);color:#fff;font-weight:900;display:grid;place-items:center;font-size:1.05rem}
+.q .qt{font-weight:700;font-size:1.12rem}
+.q .ctx{background:var(--sun-lt);border-radius:14px;padding:10px 14px;margin:10px 0 4px;font-size:1.05rem}
+.q .ctx.yw2{font-family:var(--f-display);font-size:1.3rem}
+.opts{display:grid;gap:10px;margin-top:12px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#FFFDF6;border:3px solid #F0E2C4;border-radius:16px;padding:10px 14px;font-size:1.05rem;transition:.12s}
+.opt:hover:not([disabled]){border-color:var(--tc);background:#fff;transform:translateX(3px)}
+.opt .lt{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid var(--tc);color:var(--tc);font-weight:900;display:grid;place-items:center;font-size:.9rem}
+.opt[disabled]{cursor:default}
+.opt.right{background:var(--ok-lt);border-color:var(--ok)}
+.opt.right .lt{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{background:var(--bad-lt);border-color:var(--bad)}
+.opt.wrong .lt{background:var(--bad);border-color:var(--bad);color:#fff}
+.fb{display:none;margin-top:12px;border-radius:16px;padding:12px 16px;font-size:1rem}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-lt);border:3px solid #8FE0B8}
+.fb.no{background:var(--bad-lt);border:3px solid #FFB0BF}
+.fb .ev{display:block;margin-top:6px;background:#fff;border-radius:10px;padding:6px 10px;font-family:var(--f-display);font-size:1.1rem}
+.fb .ev::before{content:"🔍 文中證據：";font-family:var(--f-body);font-size:.85rem;font-weight:900;color:var(--sky)}
+textarea{width:100%;min-height:96px;border:3px solid #F0E2C4;border-radius:16px;padding:10px 14px;font:inherit;font-size:1.05rem;resize:vertical;background:#FFFDF6;margin-top:10px}
+textarea:focus{outline:none;border-color:var(--tc)}
+.ans{display:none;margin-top:12px;background:var(--mint-lt);border:3px solid #93E6C3;border-radius:16px;padding:12px 16px;font-size:1rem}
+.ans.show{display:block}
+.ans h5{margin:0 0 4px;font-size:1rem;color:#08805A}
+.self{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.scaf{background:#fff;border:3px dashed var(--grape);border-radius:16px;padding:10px 16px;font-size:1rem;margin:10px 0}
+.layer{display:inline-block;font-size:.8rem;font-weight:900;padding:1px 10px;border-radius:99px;margin-left:6px;vertical-align:middle}
+.L1{background:var(--sky-lt);color:#0B6BC2}.L2{background:var(--orange-lt);color:#C25A00}.L3{background:var(--grape-lt);color:#6B30C2}
+.done-banner{display:none;text-align:center;font-size:1.3rem;font-weight:900;background:linear-gradient(90deg,var(--sun-lt),var(--pink-lt),var(--sky-lt));border-radius:20px;padding:16px;margin:20px 0;border:3px solid var(--sun)}
+.done-banner.show{display:block;animation:pop .5s}
+@keyframes pop{0%{transform:scale(.8);opacity:0}100%{transform:scale(1);opacity:1}}
+.modnav{display:flex;justify-content:space-between;gap:10px;margin-top:26px;flex-wrap:wrap}
+
+/* home module buttons */
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.mod{border:0;border-radius:20px;padding:14px;text-align:left;color:#fff;background:var(--c);box-shadow:0 5px 0 rgba(0,0,0,.15);transition:transform .12s}
+.mod:hover{transform:translateY(-3px)}
+.mod .e{font-size:2rem;display:block}
+.mod b{font-size:1.1rem;display:block}
+.mod small{opacity:.95;font-weight:700}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:#fff;border:3px solid var(--pink);border-radius:20px;padding:10px 22px;font-weight:900;box-shadow:0 8px 24px rgba(0,0,0,.15);transition:transform .35s;z-index:99;font-size:1.05rem}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.empty{text-align:center;color:var(--ink3);padding:30px}
+.empty .e{font-size:3rem}
+footer{text-align:center;color:var(--ink3);font-size:.85rem;padding:20px}
+@media (max-width:600px){
+  body{font-size:18px}
+  .top h1{font-size:1.25rem}.logo{width:48px;height:48px}
+  .yw{font-size:1.4rem}
+  h2.ttl{font-size:1.6rem}
+  .arrow{display:none}
+}
+@media print{.top,.modnav,.btn{display:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="logo" aria-hidden="true">
+      <!-- 可愛小桶子吉祥物 -->
+      <svg width="46" height="46" viewBox="0 0 64 64">
+        <ellipse cx="32" cy="14" rx="20" ry="6" fill="#FFF6D6" stroke="#FF8A1F" stroke-width="3"/>
+        <circle cx="24" cy="10" r="2.4" fill="#fff" stroke="#E8D9A8"/><circle cx="31" cy="8" r="2.4" fill="#fff" stroke="#E8D9A8"/><circle cx="38" cy="10" r="2.4" fill="#fff" stroke="#E8D9A8"/><circle cx="34" cy="12" r="2.2" fill="#fff" stroke="#E8D9A8"/>
+        <path d="M12 14 L17 54 Q32 60 47 54 L52 14" fill="#FFB347" stroke="#FF8A1F" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M14 26 Q32 31 50 26" fill="none" stroke="#E06A00" stroke-width="2.5"/>
+        <path d="M16 44 Q32 49 48 44" fill="none" stroke="#E06A00" stroke-width="2.5"/>
+        <circle cx="25" cy="35" r="3.2" fill="#2B2A4C"/><circle cx="39" cy="35" r="3.2" fill="#2B2A4C"/>
+        <circle cx="26" cy="34" r="1" fill="#fff"/><circle cx="40" cy="34" r="1" fill="#fff"/>
+        <ellipse cx="20" cy="40" rx="3" ry="2" fill="#FF5C8A" opacity=".6"/><ellipse cx="44" cy="40" rx="3" ry="2" fill="#FF5C8A" opacity=".6"/>
+        <path d="M28 40 Q32 44 36 40" fill="none" stroke="#2B2A4C" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M54 6 l2 4 4 1 -4 2 -2 4 -2 -4 -4 -2 4 -1z" fill="#FFC83D"/>
+      </svg>
+    </div>
+    <div>
+      <h1>第十課・戲術</h1>
+      <div class="sub">🪄 空桶變白米的魔術｜六上國語 自學寶典</div>
+    </div>
+    <div class="overall">⭐ 答對<b id="ovScore">0 / 0</b></div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="分頁">
+    <button class="tab on" data-tab="home" style="--tc:var(--pink)">🏠 重點總覽</button>
+    <button class="tab" data-tab="text" style="--tc:var(--orange)">📜 課文精讀</button>
+    <button class="tab" data-tab="words" style="--tc:var(--mint)">🔤 生字語詞</button>
+    <button class="tab" data-tab="m1" style="--tc:var(--sky)">🔍 閱讀理解</button>
+    <button class="tab" data-tab="m2" style="--tc:var(--orange)">🧩 成語情境</button>
+    <button class="tab" data-tab="m3" style="--tc:var(--grape)">🩺 語病句型</button>
+    <button class="tab" data-tab="m4" style="--tc:var(--mint)">🎨 修辭</button>
+    <button class="tab" data-tab="m5" style="--tc:var(--pink)">✏️ 寫作</button>
+    <button class="tab" data-tab="wrong" style="--tc:var(--bad)">📕 錯題本</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- ================= HOME ================= -->
+<section class="panel" id="p-home" style="--tc:var(--pink)">
+  <h2 class="ttl"><span class="em">🎪</span>重點總覽</h2>
+  <p class="lead">先花 5 分鐘看完這一頁，再去做題目，效果最好喔！</p>
+
+  <div class="grid g3">
+    <div class="fact f1"><div class="ic">✍️</div><h4>作者</h4><p><b>蒲松齡</b>，清朝人，生在山東的小村子。讀書很多、愛聽神怪故事，可惜考試<mark>屢次落榜</mark>，只好在農村教書，把想法都寫進小說裡。</p></div>
+    <div class="fact f2"><div class="ic">📚</div><h4>出處</h4><p>選自《<b>聊齋志異</b>》〈戲術〉之一。書裡多是奇聞異事、神怪妖鬼的故事。</p></div>
+    <div class="fact f3"><div class="ic">🧾</div><h4>文體</h4><p><b>記敘文本</b>（<mark>文言文</mark>短篇小說）。用<b>第三人稱</b>（旁觀者）來寫。</p></div>
+    <div class="fact f4"><div class="ic">💡</div><h4>大意</h4><p>記錄一場魔術表演，感受魔術的<b>趣味與神奇</b>。</p></div>
+    <div class="fact f5"><div class="ic">🎯</div><h4>主旨</h4><p>街頭表演者從<b>無底的空桶</b>變出能堆滿兩張蓆子的白米，再全部收回，讓人驚嘆「<b>奇在多也</b>」。</p></div>
+    <div class="fact f6"><div class="ic">⭐</div><h4>寫作特色</h4><p>原文<b>不到一百字</b>，卻把人物、道具、地點、過程、心得交代得<mark>鉅細靡遺</mark>。</p></div>
+  </div>
+
+  <h3>🗺️ 課文結構圖 <span class="pill">必背</span></h3>
+  <div class="card">
+    <p style="margin:0 0 8px"><span class="tag t-pink">背景</span>人：<b>桶戲者</b>　道具：<b>無底中空的桶、升、兩張蓆子、白米</b>　地點：<b>街上</b></p>
+    <div class="flow">
+      <div class="step" style="--c:var(--sky)"><span class="no">1</span><span class="yw">二席置街上</span><div class="bh">鋪好兩張蓆子</div></div>
+      <div class="arrow">➜</div>
+      <div class="step" style="--c:var(--mint)"><span class="no">2</span><span class="yw">持一升入桶中，旋出</span><div class="bh">升放進桶，很快拿出，滿滿白米！</div></div>
+      <div class="arrow">➜</div>
+      <div class="step" style="--c:var(--orange)"><span class="no">3</span><span class="yw">又取又傾，兩席皆滿</span><div class="bh">一直倒，兩張蓆子都堆滿</div></div>
+      <div class="arrow">➜</div>
+      <div class="step" style="--c:var(--grape)"><span class="no">4</span><span class="yw">一一量入，猶空桶</span><div class="bh">米全收回，桶子還是空的</div></div>
+    </div>
+    <p style="margin:12px 0 0"><span class="tag t-sun">觀後心得</span><span class="yw" style="font-size:1.3rem">奇在多也！</span>　→ 用「<b>抒發感受</b>」來結尾</p>
+  </div>
+
+  <h3>⚡ 一定要懂的「對比」</h3>
+  <div class="card">
+    <div class="vs">
+      <span class="box" style="background:var(--sun-lt);color:#B07800">🍚 兩席皆<b>滿</b></span>
+      <span>VS</span>
+      <span class="box" style="background:var(--sky-lt);color:#0B6BC2">🪣 猶<b>空</b>桶</span>
+    </div>
+    <p style="margin:6px 0 0;text-align:center">「<b>滿</b>」和「<b>空</b>」形成<mark>強烈對比（映襯）</mark>，讓人更覺得神奇！<br>小小、沒有底的桶子 ⟷ 多到堆滿兩張蓆子的米 ＝ 「奇在<b>多</b>」</p>
+  </div>
+
+  <h3>📌 考前小抄</h3>
+  <div class="grid g2">
+    <div class="card"><b>🔑 文言字義</b><br>
+      <span class="tag t-pink">畢</span>結束　<span class="tag t-pink">猶</span>依然<br>
+      <span class="tag t-pink">旋出</span>很快拿出　<span class="tag t-pink">頃刻</span>極短時間<br>
+      <span class="tag t-pink">傾注</span>全部倒出　<span class="tag t-pink">亦</span>也<br>
+      <span class="tag t-pink">之</span>（舉之）＝桶子　<span class="tag t-pink">也</span>（奇在多也）＝感嘆語氣</div>
+    <div class="card"><b>🧠 三大學習重點</b><br>
+      ① 欣賞古文<b>簡潔明快</b>的寫法<br>
+      ② 學會用「<b>抒發感受</b>」當結尾<br>
+      ③ 學習作者<b>敏銳觀察</b>身邊事物的態度</div>
+    <div class="card"><b>🔗 三個句型</b><br>
+      <span class="tag t-orange">轉折</span>固然……但……<br>
+      <span class="tag t-mint">並列</span>既……亦……<br>
+      <span class="tag t-grape">遞進</span>除了……更……</div>
+    <div class="card"><b>🎨 修辭</b><br>
+      <span class="tag t-sky">摹寫（視覺）</span>把看到的動作寫出來<br>
+      <span class="tag t-sun">映襯</span>滿 ⟷ 空<br>
+      <span class="tag t-grape">類疊</span>又取又傾、一一、空蕩蕩</div>
+  </div>
+
+  <h3>🚀 開始闖關</h3>
+  <div class="mods">
+    <button class="mod" style="--c:var(--orange)" data-go="text"><span class="e">📜</span><b>課文精讀</b><small>原文＋白話對照</small></button>
+    <button class="mod" style="--c:var(--mint)" data-go="words"><span class="e">🔤</span><b>生字語詞</b><small>翻翻卡＋小測驗</small></button>
+    <button class="mod" style="--c:var(--sky)" data-go="m1"><span class="e">🔍</span><b>① 閱讀理解</b><small>找證據！</small></button>
+    <button class="mod" style="--c:#F07A00" data-go="m2"><span class="e">🧩</span><b>② 成語情境</b><small>用在對的地方</small></button>
+    <button class="mod" style="--c:var(--grape)" data-go="m3"><span class="e">🩺</span><b>③ 語病句型</b><small>當句子醫生</small></button>
+    <button class="mod" style="--c:#0EA06A" data-go="m4"><span class="e">🎨</span><b>④ 修辭</b><small>畫面＋情緒</small></button>
+    <button class="mod" style="--c:var(--pink)" data-go="m5"><span class="e">✏️</span><b>⑤ 寫作</b><small>造句到短文</small></button>
+    <button class="mod" style="--c:var(--bad)" data-go="wrong"><span class="e">📕</span><b>錯題本</b><small>錯的再練一次</small></button>
+  </div>
+</section>
+
+<!-- ================= TEXT ================= -->
+<section class="panel" id="p-text" hidden style="--tc:var(--orange)">
+  <h2 class="ttl"><span class="em">📜</span>課文精讀</h2>
+  <p class="lead">先自己讀原文、猜猜意思，再按「看白話」對答案。<b style="color:var(--pink)">粉紅色虛線的字</b>點一下就會看到解釋！</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+    <button class="btn" style="--c:var(--orange)" id="allBh">🔓 全部展開白話</button>
+    <button class="btn ghost" style="--c:var(--orange)" id="hideBh">🙈 全部收起來（自我測驗）</button>
+  </div>
+  <div id="sentList"></div>
+
+  <h3>🧐 「之」「也」「者」在這課的意思</h3>
+  <table class="tb">
+    <tr><th>字</th><th>課文例子</th><th>意思</th></tr>
+    <tr><td>者</td><td>有桶<b>戲者</b></td><td>代詞，指「……的人」→ 表演桶子戲法的<b>人</b></td></tr>
+    <tr><td>之</td><td>畢而舉<b>之</b></td><td>代詞，指<b>桶子</b></td></tr>
+    <tr><td>也</td><td>奇在多<b>也</b>！</td><td>助詞，表示<b>感嘆</b>的語氣（＝哇！）</td></tr>
+    <tr><td>亦</td><td><b>亦</b>如俗戲</td><td>也、也是</td></tr>
+  </table>
+
+  <h3>📖 課文賞析（白話文段落）重點</h3>
+  <div class="card">
+    <p>這是一場魔術<b>紀實</b>。作者只用<mark>不到百字的篇幅</mark>，就清楚交代<b>人物、道具、場地、過程與心得</b>，<mark>鉅細靡遺</mark>，更教人<mark>嘖嘖稱奇</mark>。</p>
+    <ul style="margin:0;padding-left:1.3em">
+      <li><b>首先</b>：「有桶戲者」點明主角登場；「桶可容升、無底、中空」<b>陳述</b>道具。</li>
+      <li><b>接著</b>：好戲正式<b>開鑼</b>！「旋出、即有」既寫出白米瞬間出現的<b>神奇</b>，亦展現手法的<b>俐落</b>。</li>
+      <li>「頃刻兩席皆滿」：點出動作<b>快速流暢</b>，「滿」字讓人<b>詫異</b>，又和「空」字形成<b>強烈對比</b>。</li>
+      <li><b>最後</b>：用「奇在多也」讚嘆——桶子和一般桶戲一樣，但「<b>多</b>」才顯出它<b>與眾不同</b>。</li>
+      <li>全文情節<b>變幻莫測</b>、節奏緊湊，描繪得<b>活靈活現</b>，讓人<b>屏氣凝神、目不轉睛</b>。</li>
+    </ul>
+  </div>
+  <div class="modnav"><button class="btn ghost" data-go="home">← 重點總覽</button><button class="btn" style="--c:var(--mint)" data-go="words">下一站：生字語詞 →</button></div>
+</section>
+
+<!-- ================= WORDS ================= -->
+<section class="panel" id="p-words" hidden style="--tc:var(--mint)">
+  <h2 class="ttl"><span class="em">🔤</span>生字語詞</h2>
+  <p class="lead">點卡片翻面 👉 看部首、筆畫、造詞。先在心裡說出答案再翻喔！</p>
+  <div class="grid" id="flipGrid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))"></div>
+
+  <h3>👀 形近字大考驗（最容易寫錯！）</h3>
+  <div class="card" id="lookAlike"></div>
+
+  <h3>🎭 和「表演」有關的四字語詞</h3>
+  <table class="tb" id="idiomTable"></table>
+
+  <h3>📝 字詞小測驗 <span class="pill">8 題</span></h3>
+  <div class="score-bar" data-mod="w"><span>🔤 字詞</span><div class="pb"><i></i></div><span class="sc">0 / 0</span><button class="btn sm ghost" style="--c:var(--mint)" data-reset="w">↻ 重做</button></div>
+  <div id="qs-w"></div>
+  <div class="done-banner" id="done-w"></div>
+  <div class="modnav"><button class="btn ghost" data-go="text">← 課文精讀</button><button class="btn" style="--c:var(--sky)" data-go="m1">下一站：閱讀理解 →</button></div>
+</section>
+
+<!-- ================= M1 ================= -->
+<section class="panel" id="p-m1" hidden style="--tc:var(--sky)">
+  <h2 class="ttl"><span class="em">🔍</span>模組一｜閱讀理解</h2>
+  <p class="lead">口訣：<b style="color:var(--sky)">答案一定在文章裡，不在腦袋裡！</b>每題都要先回到課文找「證據句」。</p>
+  <div class="note">🪜 題目分三層：<span class="layer L1">第1層 找資訊</span><span class="layer L2">第2層 推論</span><span class="layer L3">第3層 評鑑</span><br>答完會看到 🔍 文中證據，記得對照課文！</div>
+  <div class="score-bar" data-mod="m1"><span>🔍 閱讀</span><div class="pb"><i></i></div><span class="sc">0 / 0</span><button class="btn sm ghost" style="--c:var(--sky)" data-reset="m1">↻ 重做</button></div>
+  <div id="qs-m1"></div>
+  <div class="done-banner" id="done-m1"></div>
+  <div class="modnav"><button class="btn ghost" data-go="words">← 生字語詞</button><button class="btn" style="--c:var(--orange)" data-go="m2">下一關：成語情境 →</button></div>
+</section>
+
+<!-- ================= M2 ================= -->
+<section class="panel" id="p-m2" hidden style="--tc:var(--orange)">
+  <h2 class="ttl"><span class="em">🧩</span>模組二｜成語情境判斷</h2>
+  <p class="lead">不只要知道意思，還要會<b style="color:var(--orange)">用在對的情境</b>。選之前先問自己：「情境裡的<b>關鍵線索</b>是什麼？」</p>
+  <div class="score-bar" data-mod="m2"><span>🧩 成語</span><div class="pb"><i></i></div><span class="sc">0 / 0</span><button class="btn sm ghost" style="--c:var(--orange)" data-reset="m2">↻ 重做</button></div>
+  <div id="qs-m2"></div>
+  <div class="done-banner" id="done-m2"></div>
+  <div class="modnav"><button class="btn ghost" data-go="m1">← 閱讀理解</button><button class="btn" style="--c:var(--grape)" data-go="m3">下一關：語病句型 →</button></div>
+</section>
+
+<!-- ================= M3 ================= -->
+<section class="panel" id="p-m3" hidden style="--tc:var(--grape)">
+  <h2 class="ttl"><span class="em">🩺</span>模組三｜語病句型結構</h2>
+  <p class="lead">當個「句子醫生」：找出<b style="color:var(--grape)">多餘的字</b>、<b style="color:var(--grape)">缺少的主角</b>、<b style="color:var(--grape)">配錯的關聯詞</b>。</p>
+  <table class="tb" style="--tc:var(--grape)">
+    <tr><th>病名</th><th>怎麼看出來</th><th>例子</th></tr>
+    <tr><td>語意重複</td><td>兩個詞意思一樣</td><td>頃刻之間<u>一下子</u>就滿了</td></tr>
+    <tr><td>關聯詞誤用</td><td>前後連接詞配錯</td><td><u>雖然</u>……<u>而且</u>……</td></tr>
+    <tr><td>成分殘缺</td><td>找不到「誰」做的</td><td><u>透過</u>表演，<u>讓</u>我們……</td></tr>
+    <tr><td>搭配不當</td><td>動詞和名詞不搭</td><td><u>勾起</u>熱烈的<u>掌聲</u></td></tr>
+  </table>
+  <div class="note"><b>本課三大句型：</b><br>
+    <span class="tag t-orange">轉折</span><b>固然</b>……<b>但</b>……（前後意思相反）：比賽<b>固然</b>重要，<b>但</b>過程中的成長才最有價值。<br>
+    <span class="tag t-mint">並列</span><b>既</b>……<b>亦</b>……（兩件事並排）：勤洗手<b>既</b>能保護自己，<b>亦</b>能減少病菌傳播。<br>
+    <span class="tag t-grape">遞進</span><b>除了</b>……<b>更</b>……（後面更進一步）：<b>除了</b>上課專心，平時<b>更</b>要認真複習。</div>
+  <div class="score-bar" data-mod="m3"><span>🩺 語病</span><div class="pb"><i></i></div><span class="sc">0 / 0</span><button class="btn sm ghost" style="--c:var(--grape)" data-reset="m3">↻ 重做</button></div>
+  <div id="qs-m3"></div>
+  <div class="done-banner" id="done-m3"></div>
+  <div class="modnav"><button class="btn ghost" data-go="m2">← 成語情境</button><button class="btn" style="--c:var(--mint)" data-go="m4">下一關：修辭 →</button></div>
+</section>
+
+<!-- ================= M4 ================= -->
+<section class="panel" id="p-m4" hidden style="--tc:var(--mint)">
+  <h2 class="ttl"><span class="em">🎨</span>模組四｜修辭（畫面＋情緒）</h2>
+  <p class="lead">把文字變成<b style="color:var(--mint)">畫面</b>，再從畫面讀出<b style="color:var(--mint)">情緒</b>。</p>
+  <table class="tb" style="--tc:var(--mint)">
+    <tr><th>修辭</th><th>課文例句</th><th>效果</th></tr>
+    <tr><td>摹寫（視覺）</td><td>持一升入桶中，旋出，即有白米滿升</td><td>動作像影片一樣出現在眼前</td></tr>
+    <tr><td>映襯</td><td>頃刻兩席皆<b>滿</b> ⟷ 猶<b>空</b>桶</td><td>「滿」「空」對比，更顯神奇</td></tr>
+    <tr><td>類疊</td><td><b>又</b>取<b>又</b>傾、<b>一一</b>量入、空<b>蕩蕩</b></td><td>節奏輕快，動作反覆不停</td></tr>
+  </table>
+  <div class="scaf">🪜 <b>修辭分析萬用句：</b>這句話用了【　　】修辭。<b>畫面</b>：我看到了＿＿。<b>情緒</b>：這讓我感覺＿＿。作者想強調的是＿＿。</div>
+  <div class="score-bar" data-mod="m4"><span>🎨 修辭</span><div class="pb"><i></i></div><span class="sc">0 / 0</span><button class="btn sm ghost" style="--c:var(--mint)" data-reset="m4">↻ 重做</button></div>
+  <div id="qs-m4"></div>
+  <div class="done-banner" id="done-m4"></div>
+  <div class="modnav"><button class="btn ghost" data-go="m3">← 語病句型</button><button class="btn" style="--c:var(--pink)" data-go="m5">下一關：寫作 →</button></div>
+</section>
+
+<!-- ================= M5 ================= -->
+<section class="panel" id="p-m5" hidden style="--tc:var(--pink)">
+  <h2 class="ttl"><span class="em">✏️</span>模組五｜寫作整合</h2>
+  <p class="lead">先自己寫，再按「看參考答案」比一比，最後誠實幫自己打勾 ✅</p>
+  <div class="grid g3">
+    <div class="fact f1"><div class="ic">👀</div><h4>① 加感覺（五感）</h4><p>✗ 我很驚訝<br>✓ 我張大嘴巴，眼睛眨都不敢眨</p></div>
+    <div class="fact f2"><div class="ic">🎬</div><h4>② 加畫面</h4><p>✗ 他變出很多米<br>✓ 白米嘩啦啦倒在蓆子上，堆成兩座小山</p></div>
+    <div class="fact f3"><div class="ic">💗</div><h4>③ 加心情轉折</h4><p>一開始好奇 → 後來驚呆 → 最後我發現……</p></div>
+  </div>
+  <div class="score-bar" data-mod="m5"><span>✏️ 寫作</span><div class="pb"><i></i></div><span class="sc">0 / 0</span><button class="btn sm ghost" style="--c:var(--pink)" data-reset="m5">↻ 重做</button></div>
+  <div id="qs-m5"></div>
+  <h3>📏 短文自我評分表</h3>
+  <table class="tb" style="--tc:var(--pink)">
+    <tr><th>向度</th><th>⭐⭐⭐ 優</th><th>⭐⭐ 良</th><th>⭐ 加油</th></tr>
+    <tr><td>內容</td><td>具體，有細節和感受</td><td>完整但平淡</td><td>空洞或離題</td></tr>
+    <tr><td>結構</td><td>背景→過程→心得，很清楚</td><td>結構尚可</td><td>想到哪寫到哪</td></tr>
+    <tr><td>語言</td><td>用詞精準，有修辭</td><td>通順但平淡</td><td>語病多、句子重複</td></tr>
+    <tr><td>書寫</td><td>整齊清楚</td><td>尚整齊</td><td>潦草</td></tr>
+  </table>
+  <div class="done-banner" id="done-m5"></div>
+  <div class="modnav"><button class="btn ghost" data-go="m4">← 修辭</button><button class="btn" style="--c:var(--bad)" data-go="wrong">去錯題本 →</button></div>
+</section>
+
+<!-- ================= WRONG ================= -->
+<section class="panel" id="p-wrong" hidden style="--tc:var(--bad)">
+  <h2 class="ttl"><span class="em">📕</span>錯題本</h2>
+  <p class="lead">答錯的題目會自動收進來。再答對一次，就會從錯題本畢業 🎓</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn ghost" style="--c:var(--bad)" id="clearAll">🧹 全部重新開始（清除所有作答）</button>
+  </div>
+  <div id="wrongList"></div>
+</section>
+
+</main>
+<footer>第十課 戲術｜選自《聊齋志異》蒲松齡｜自學複習用 🪣🍚</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- storage (safe) ---------- */
+var KEY="xishu-l10-v1";
+var store={ans:{},wrong:{}};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&p.ans)store=p;if(!store.wrong)store.wrong={};}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
+
+/* ---------- text data ---------- */
+var SENTS=[
+ {c:"var(--pink)",tag:"背景：人物＋道具",html:'有<span class="kw" data-m="桶戲者：表演桶子戲法的人。「者」＝……的人">桶戲者</span>，桶<span class="kw" data-m="可容升：能裝進一個升。升＝方形的量米工具">可容升</span>，無底，中空，<span class="kw" data-m="亦如俗戲：就像民間的戲法。亦＝也">亦如俗戲</span>。',bh:"有個表演桶子戲法的人，他的桶子能裝進一個升，這桶子沒有底，中間是空的，就像民間戲法用的桶子一般。",tip:"開頭先交代「誰」和「道具」，讓讀者對魔術有大概的了解。"},
+ {c:"var(--sky)",tag:"地點",html:'戲人以二<span class="kw" data-m="席：用草莖、竹片編成的墊子，同「蓆」">席</span><span class="kw" data-m="置：擺放">置</span>街上，',bh:"表演者先把兩張蓆子放在街上，",tip:"地點＝街上（街頭表演）。"},
+ {c:"var(--mint)",tag:"過程①：變出米",html:'持一升入桶中，<span class="kw" data-m="旋出：很快拿出（不是旋轉喔！）">旋出</span>，即有白米滿升。',bh:"拿一個升放進桶內，又很快拿出來，升裡就有滿滿的白米。",tip:"「旋出、即有」→ 白米瞬間出現，手法俐落！"},
+ {c:"var(--orange)",tag:"過程②：堆滿兩席",html:'<span class="kw" data-m="傾注：全部倒出來">傾注</span>席上，又取又傾，<span class="kw" data-m="頃刻：極短時間（注意：頃≠傾）">頃刻</span>兩席<span class="kw" data-m="皆：都">皆</span>滿。',bh:"他把白米倒在蓆子上，重複的舀取、傾倒，一下子，兩張蓆子就堆滿白米。",tip:"「又取又傾」寫出快速流暢；「皆滿」強調米非常多！"},
+ {c:"var(--grape)",tag:"過程③：全部收回",html:'然後<span class="kw" data-m="一一量入：一一舀回桶子內">一一量入</span>，<span class="kw" data-m="畢：結束">畢</span>而<span class="kw" data-m="舉之：高舉桶子。之＝桶子">舉之</span>，<span class="kw" data-m="猶：依然、仍然">猶</span>空桶。',bh:"然後，他把米一一舀回桶內，結束時高舉桶子，仍是原本那個空蕩蕩的桶子。",tip:"「空」和前面的「滿」形成強烈對比！"},
+ {c:"#E0A800",tag:"觀後心得（抒發感受）",html:'奇在多<span class="kw" data-m="也：表示感嘆的語氣，像「哇！」">也</span>！',bh:"能在無底的桶中，變出那麼多白米，真是奇妙哇！",tip:"用「抒發感受」結尾。最神奇的是：米的數量「多」！"}
+];
+
+var WORDS=[
+ {ch:"亦",zy:"ㄧˋ",bs:"亠",bh:"6",ci:"亦然、人云亦云",c:"var(--pink)",cl:"var(--pink-lt)"},
+ {ch:"傾",zy:"ㄑㄧㄥ",bs:"人",bh:"13",ci:"傾注、傾聽、傾訴",c:"var(--sky)",cl:"var(--sky-lt)"},
+ {ch:"頃",zy:"ㄑㄧㄥˇ",bs:"頁",bh:"11",ci:"頃刻、公頃",c:"var(--mint)",cl:"var(--mint-lt)"},
+ {ch:"猶",zy:"ㄧㄡˊ",bs:"犬",bh:"12",ci:"猶豫、猶如、過猶不及",c:"var(--orange)",cl:"var(--orange-lt)"},
+ {ch:"墊",zy:"ㄉㄧㄢˋ",bs:"土",bh:"14",ci:"墊板、杯墊、墊底",c:"var(--grape)",cl:"var(--grape-lt)"},
+ {ch:"舀",zy:"ㄧㄠˇ",bs:"臼",bh:"10",ci:"舀湯、舀水",c:"var(--pink)",cl:"var(--pink-lt)"},
+ {ch:"複",zy:"ㄈㄨˋ",bs:"衣",bh:"14",ci:"重複、複習、複雜",c:"var(--sky)",cl:"var(--sky-lt)"},
+ {ch:"蕩",zy:"ㄉㄤˋ",bs:"艸",bh:"16",ci:"空蕩蕩、坦蕩、闖蕩",c:"var(--mint)",cl:"var(--mint-lt)"},
+ {ch:"篇",zy:"ㄆㄧㄢ",bs:"竹",bh:"15",ci:"篇幅、篇章、詩篇",c:"var(--orange)",cl:"var(--orange-lt)"},
+ {ch:"勾",zy:"ㄍㄡ",bs:"勹",bh:"4",ci:"勾起、勾勒、勾結",c:"var(--grape)",cl:"var(--grape-lt)"},
+ {ch:"鉅",zy:"ㄐㄩˋ",bs:"金",bh:"13",ci:"鉅細靡遺、艱鉅",c:"var(--pink)",cl:"var(--pink-lt)"},
+ {ch:"靡",zy:"ㄇㄧˇ",bs:"非",bh:"19",ci:"鉅細靡遺、風靡、奢靡",c:"var(--sky)",cl:"var(--sky-lt)"},
+ {ch:"嘖",zy:"ㄗㄜˊ",bs:"口",bh:"14",ci:"嘖嘖稱奇",c:"var(--mint)",cl:"var(--mint-lt)"},
+ {ch:"述",zy:"ㄕㄨˋ",bs:"辵",bh:"9",ci:"陳述、敘述、描述",c:"var(--orange)",cl:"var(--orange-lt)"},
+ {ch:"鑼",zy:"ㄌㄨㄛˊ",bs:"金",bh:"27",ci:"開鑼、鑼鼓、銅鑼",c:"var(--grape)",cl:"var(--grape-lt)"},
+ {ch:"俐",zy:"ㄌㄧˋ",bs:"人",bh:"9",ci:"俐落、伶俐",c:"var(--pink)",cl:"var(--pink-lt)"},
+ {ch:"詫",zy:"ㄔㄚˋ",bs:"言",bh:"13",ci:"詫異、驚詫",c:"var(--sky)",cl:"var(--sky-lt)"},
+ {ch:"莫",zy:"ㄇㄛˋ",bs:"艸",bh:"11",ci:"變幻莫測、莫非、約莫",c:"var(--mint)",cl:"var(--mint-lt)"}
+];
+
+var LOOK=[
+ ["傾（傾注、傾聽）","頃（頃刻、公頃）","💡 跟「倒」有關用人字旁「傾」；跟「時間、面積」有關用「頃」"],
+ ["舀（舀湯）","滔（滔滔）","蹈（舞蹈）","稻（稻穗）"],
+ ["鉅（鉅細靡遺）","距（距離）"],
+ ["靡（鉅細靡遺）","糜（肉糜）","麼（什麼）"],
+ ["複（重複、複習）","復（復活）","腹（腹部）","覆（覆蓋）"],
+ ["蕩（空蕩蕩）","盪（搖盪）"],
+ ["篇（篇幅）","編（編班）","偏（偏心）","翩（翩翩起舞）"],
+ ["勾（勾起）","句（句點）"],
+ ["莫（變幻莫測）","漠（沙漠）","膜（膜拜）","摸（摸彩）","模（模範）"],
+ ["亦（亦然）","赤（赤膊）"]
+];
+
+var IDIOMS=[
+ ["嘖嘖稱奇","咂嘴作聲，表示驚奇、讚嘆"],
+ ["鉅細靡遺","重要的、不重要的都不遺漏，形容非常仔細"],
+ ["變幻莫測","變化多端，不可預測"],
+ ["活靈活現","形容生動逼真"],
+ ["屏氣凝神","屏住呼吸，集中精神，專心一意"],
+ ["目不轉睛","眼睛動也不動，形容凝神注視"],
+ ["與眾不同","獨具風格，和一般的不一樣"],
+ ["出神入化","技藝高超絕妙到了極點"],
+ ["引人入勝","引領人進入美妙的境地（很吸引人）"],
+ ["精采絕倫","出色美妙，沒有可以比得上的"],
+ ["拍案叫絕","拍桌驚嘆，形容非常讚賞"],
+ ["好戲開鑼","鑼一響表示戲要開演了 → 比喻事情正式開始"]
+];
+
+/* ---------- questions ---------- */
+/* type mc: a = index of correct option. open: sample */
+var Q=[
+/* ---- words ---- */
+{id:"w1",m:"w",q:"「畢而舉之」的「畢」是什麼意思？",o:["全部","齊一","放好","結束"],a:3,why:"畢＝結束（畢業＝學業結束）。表演結束時把桶子高高舉起。"},
+{id:"w2",m:"w",q:"「旋出，即有白米滿升」的「旋出」是什麼意思？",o:["繞了一圈後出來","很快拿出","一邊旋轉一邊拿出","又出現了"],a:1,why:"「旋」在這裡是「很快、立刻」，不是旋轉！旋出＝很快拿出來。"},
+{id:"w3",m:"w",q:"「猶空桶」的「猶」，和下列哪個詞的「猶」意思最接近？",o:["猶豫不決","依然如故","猶如仙境","猶太民族"],a:1,why:"猶＝依然、仍然。「依然如故」的「依然」就是猶的意思。「猶如」是「好像」，意思不同喔。"},
+{id:"w4",m:"w",q:"「畢而舉之」的「之」指的是什麼？",o:["白米","蓆子","桶子","表演者"],a:2,why:"表演結束，高高舉起的是「桶子」，讓大家看它還是空的。"},
+{id:"w5",m:"w",q:"「好戲正式開鑼」的「開鑼」是什麼意思？",o:["鑼剛做好，敲出第一聲","敲鑼聲響徹雲霄","表示即將開始演出","古代官員出巡敲鑼開路"],a:2,why:"以前戲劇開演前會敲鑼打鼓吸引觀眾，所以「開鑼」＝表演要開始了。"},
+{id:"w6",m:"w",q:"「這份報告（　）細（　）遺，列出了所有資料。」括號應填？",o:["距／糜","鉅／靡","巨／迷","鉅／糜"],a:1,why:"鉅細靡遺：鉅（金字旁）＝大，靡＝沒有。大小事都沒有遺漏。"},
+{id:"w7",m:"w",q:"「（　）刻之間，表演者就把米（　）注在蓆子上。」括號依序應填？",o:["傾／頃","頃／傾","頃／頃","傾／傾"],a:1,why:"時間用「頃」（頃刻）；倒出來用人字旁的「傾」（傾注）。"},
+{id:"w8",m:"w",q:"「蕩」的部首和下列哪一個字相同？",o:["莫","舀","場","江"],a:0,why:"蕩的部首是「艸」（草字頭），莫也是艸部。舀是臼部，場是土部，江是水部。"},
+
+/* ---- M1 閱讀理解 ---- */
+{id:"r1",m:"m1",L:1,q:"這場魔術表演的地點在哪裡？",o:["戲院的舞臺上","街上","米店門口","廟口的廣場"],a:1,ev:"戲人以二席置街上",why:"文中明白寫出把兩張蓆子放在「街上」，是一場街頭表演。"},
+{id:"r2",m:"m1",L:1,q:"下列哪一樣「不是」這場桶戲用到的道具？",o:["無底中空的桶子","一個升","兩張蓆子","一塊遮住桶子的布"],a:3,ev:"桶可容升，無底，中空……以二席置街上，持一升入桶中",why:"道具有：桶子、升、兩張蓆子（加上白米）。文中沒有提到布。小心不要自己腦補！"},
+{id:"r3",m:"m1",L:1,q:"「桶可容升」的意思是什麼？",o:["桶子可以慢慢升高","桶子可以裝進一個升","桶子能容納很多人","桶子裡已經裝滿一升米"],a:1,ev:"桶可容升",why:"容＝裝得下；升＝方形量米工具。桶子的大小剛好能放進一個升。"},
+{id:"r4",m:"m1",L:1,q:"請排出表演的先後順序：<br>甲、畢而舉之，猶空桶　乙、一一量入<br>丙、持一升入桶中，旋出　丁、傾注席上，又取又傾",o:["丙→丁→乙→甲","丁→丙→甲→乙","丙→乙→丁→甲","乙→丙→丁→甲"],a:0,ev:"持一升入桶中，旋出……傾注席上，又取又傾……然後一一量入，畢而舉之，猶空桶",why:"先變出米（丙）→倒在蓆子上（丁）→再舀回去（乙）→舉起空桶（甲）。看到「然後」「畢」就知道是後面的步驟。"},
+{id:"r5",m:"m1",L:1,q:"關於作者與出處，下列何者正確？",o:["作者是唐朝的蒲松齡","選自《水滸傳》","作者是清朝人，作品是《聊齋志異》","作者考試一次就考上，當了大官"],a:2,ev:"本文選自聊齋志異（作者蒲松齡，清朝人）",why:"蒲松齡是清朝山東人，考試屢次落榜，在農村教書，寫下《聊齋志異》。"},
+{id:"r6",m:"m1",L:2,q:"作者說「奇在多也」，根據文章，這場魔術「奇」在哪裡？",o:["桶子的花紋非常漂亮","桶子不大又沒有底，卻變出能堆滿兩張蓆子的米","表演者的動作很慢，大家都看得很清楚","白米會自己跳回桶子裡"],a:1,ev:"桶可容升，無底，中空……頃刻兩席皆滿",why:"要連結兩個地方：桶子「小、無底」＋米「多到堆滿兩席」。差距這麼大，所以奇！"},
+{id:"r7",m:"m1",L:2,q:"「頃刻兩席皆滿」中的「皆滿」，主要是想強調什麼？",o:["蓆子太小了","白米的數量非常多","表演花了很長的時間","圍觀的人非常多"],a:1,ev:"頃刻兩席皆滿",why:"兩張蓆子「都」堆滿＝米非常多，正好呼應結尾的「奇在多也」。"},
+{id:"r8",m:"m1",L:2,q:"文章開頭「有桶戲者，桶可容升，無底，中空，亦如俗戲」還沒開始表演，作者為什麼要先寫這句？",o:["為了湊字數","先介紹人物和道具，讓讀者對這場魔術有大概的了解","想說明表演者很窮","想批評民間戲法很無聊"],a:1,ev:"有桶戲者，桶可容升，無底，中空，亦如俗戲",why:"記敘文常先交代「背景」：誰？用什麼？讀者先知道桶子是空的，後面才會覺得神奇。"},
+{id:"r9",m:"m1",L:2,q:"表演結束時，表演者為什麼要「舉之」（把桶子高高舉起）？",o:["讓觀眾看清楚桶子還是空的，證明米真的收回去了","因為桶子太重拿不住","要向觀眾收錢","準備把桶子丟掉"],a:0,ev:"畢而舉之，猶空桶",why:"舉高給大家看→「猶空桶」，證明沒有作弊，讓魔術更令人驚訝。"},
+{id:"r10",m:"m1",L:3,q:"關於本文的寫法，哪一個說法最正確？",o:["用「我」的角度寫成日記","是一篇很長的白話文小說","用不到百字的文言文，清楚交代人物、道具、地點、過程與心得","主要在介紹表演者的家世背景"],a:2,ev:"作者僅以不到百字的篇幅……清楚交代人物、道具、場地、過程與心得，鉅細靡遺",why:"本文是文言文短篇，第三人稱，文字精簡卻很完整。"},
+{id:"r11",m:"m1",L:3,q:"本文的結尾「奇在多也！」屬於哪一種結尾方式？",o:["提出問題讓讀者思考","抒發自己的感受","呼籲大家去學魔術","交代表演者後來去了哪裡"],a:1,ev:"奇在多也！",why:"作者在最後說出自己的感受（好奇妙哇！），這就是「抒發感受」的結尾法。"},
+{id:"r12",m:"m1",L:3,q:"如果要幫本文換一個新標題，哪一個最適合？",o:["蒲松齡的一生","如何種出好吃的白米","街頭神奇的空桶變米術","熱鬧的夜市小吃"],a:2,ev:"記錄一場魔術表演，感受魔術的趣味與神奇",why:"標題要抓住主旨：街頭＋空桶＋變出白米＋神奇。其他選項都偏離主題。"},
+
+/* ---- M2 成語 ---- */
+{id:"i1",m:"m2",ctx:"魔術師把手帕輕輕一甩，竟然變出一隻雪白的鴿子，圍觀的人忍不住「哇——」的發出讚嘆聲。",q:"這個情境最適合用哪個成語？",o:["愛莫能助","嘖嘖稱奇","亦步亦趨","放蕩不羈"],a:1,why:"線索：「發出讚嘆聲」→ 嘖嘖稱奇（咂嘴作聲，表示驚奇讚嘆）。"},
+{id:"i2",m:"m2",ctx:"小偵探把案發現場每個小地方都記在筆記本上，連地上的一根頭髮、窗戶上的一個指紋都沒有漏掉。",q:"這個情境最適合用哪個成語？",o:["目不轉睛","變幻莫測","鉅細靡遺","與眾不同"],a:2,why:"線索：「都沒有漏掉」→ 鉅細靡遺。「目不轉睛」只是一直盯著看，沒有「完整記錄」的意思，是最容易選錯的陷阱。"},
+{id:"i3",m:"m2",ctx:"山上的天氣早上還是大太陽，中午突然下起大雨，傍晚又起了濃霧，登山客完全猜不到下一刻會怎樣。",q:"這個情境最適合用哪個成語？",o:["變幻莫測","活靈活現","屏氣凝神","引人入勝"],a:0,why:"線索：「一直變、猜不到」→ 變幻莫測（變化多端，不可預測）。"},
+{id:"i4",m:"m2",ctx:"比賽只剩最後三秒，球在空中劃出一道弧線，全場觀眾都停住呼吸，專心的等著球落下。",q:"空格最適合填哪個成語？「全場觀眾都＿＿＿＿。」",o:["拍案叫絕","屏氣凝神","鉅細靡遺","活靈活現"],a:1,why:"線索：「停住呼吸、專心」→ 屏氣凝神。「拍案叫絕」是看完之後拍桌讚好，時間點不對。"},
+{id:"i5",m:"m2",ctx:"哥哥的穿衣風格很特別，總是自己搭配顏色，和班上其他同學都不一樣。",q:"這個情境最適合用哪個成語？",o:["與眾不同","過猶不及","出神入化","嘖嘖稱奇"],a:0,why:"線索：「和其他人都不一樣」→ 與眾不同。"},
+{id:"i6",m:"m2",q:"下列哪一句的成語用得「最恰當」？",o:["他畫的小貓活靈活現，好像隨時會從紙上跳出來。","這部電影太無聊了，大家看得目不轉睛。","老師講解得鉅細靡遺，所以大家都聽不懂。","弟弟考試粗心寫錯，真是出神入化。"],a:0,why:"活靈活現＝生動逼真 ✔。B 無聊卻目不轉睛，前後矛盾；C 講得很仔細應該更懂；D 出神入化是稱讚技藝高超，不能用在粗心。"},
+{id:"i7",m:"m2",q:"下列哪一句的成語用法「錯誤」？",o:["她屏氣凝神的把線穿過針孔。","他閉上眼睛，目不轉睛的聆聽歌聲。","弟弟目不轉睛的盯著螢幕上的比賽。","聽到驚人的消息，大家都十分詫異。"],a:1,why:"「目不轉睛」是眼睛盯著看，閉上眼睛怎麼「目不轉睛」？應改成「屏氣凝神的聆聽」。"},
+{id:"i8",m:"m2",ctx:"同學請小明幫忙修電腦，但小明自己也完全不會，只能抱歉的說：「我很想幫你，可是我真的不會……」",q:"小明的情況最適合用哪個成語？",o:["過猶不及","亦步亦趨","愛莫能助","放蕩不羈"],a:2,why:"愛莫能助＝心裡想幫忙卻沒有能力。「莫」是本課生字喔！"},
+{id:"i9",m:"m2",ctx:"運動對身體很好，可是阿華每天跑十公里，跑到膝蓋受傷，反而好幾個月都不能運動。",q:"這個情境說明了哪一個道理？",o:["亦步亦趨","過猶不及","鉅細靡遺","變幻莫測"],a:1,why:"過猶不及＝做得太過頭和做得不夠一樣不好。「猶」＝如同，也是本課生字。"},
+
+/* ---- M3 語病 ---- */
+{id:"g1",m:"m3",q:"下列哪一句「沒有」語病？",o:["魔術師固然動作很快，而且觀眾都看不出破綻。","透過這場表演，讓我們感到非常驚奇。","魔術固然有趣，但作者只用不到百字就寫得清清楚楚，更令人佩服。","他又取又倒，重複做了好幾次反覆的動作。"],a:2,why:"A「固然」要配「但」，不能配「而且」（關聯詞誤用）；B「透過……讓我們」找不到主詞（成分殘缺）；D「重複」和「反覆」意思一樣（語意重複）。"},
+{id:"g2",m:"m3",q:"下列哪一句有「語意重複」的毛病？",o:["頃刻之間，一下子兩張蓆子就堆滿了白米。","表演者把米一一舀回桶子裡。","作者用精簡的文字記錄這場魔術。","觀眾看得屏氣凝神。"],a:0,why:"「頃刻」就是「極短時間」，再加「一下子」就重複了。刪掉其中一個即可。"},
+{id:"g3",m:"m3",q:"「戴口罩（　）能保護自己，（　）能減少病菌傳播。」括號中最適合填入？",o:["固然……但","雖然……而且","既……亦","因為……所以"],a:2,why:"兩件事是「並排」的好處 → 並列複句「既……亦……」。"},
+{id:"g4",m:"m3",q:"「要練好魔術，（　）要手腳俐落，（　）要每天反覆練習。」括號中最適合填入？",o:["除了……更","雖然……但是","既然……就","不但……卻"],a:0,why:"後面比前面更進一層（更重要）→ 遞進複句「除了……更……」。D「不但」要配「而且」，不能配「卻」。"},
+{id:"g5",m:"m3",q:"下列哪一句有「搭配不當」的毛病？",o:["這本日記勾起了媽媽兒時的回憶。","精采的表演勾起了觀眾熱烈的掌聲。","這篇文章勾起了我對家鄉的思念。","奇妙的魔術勾起了大家的好奇心。"],a:1,why:"「勾起」要搭配回憶、思念、好奇心這類「心裡的感覺」。掌聲應該說「贏得／引來熱烈的掌聲」。"},
+{id:"g6",m:"m3",t:"open",ctx:"經過這次觀賞魔術表演，使我明白了練習的重要。",q:"這句話有什麼問題？請說出病名，並改寫成正確的句子。",sample:"<b>病名：成分殘缺（缺主詞）。</b>「經過……使我……」找不到是「誰」讓我明白。<br>✅ 改法一：經過這次觀賞魔術表演，<b>我</b>明白了練習的重要。（刪「使」）<br>✅ 改法二：這次觀賞魔術表演，使我明白了練習的重要。（刪「經過」）"},
+{id:"g7",m:"m3",t:"open",ctx:"雖然這個魔術很難學，而且我還是想試試看。",q:"這句話有什麼問題？請說出病名，並改寫成正確的句子。",sample:"<b>病名：關聯詞誤用。</b>「雖然」是轉折，要配「但是／可是／卻」，不能配「而且」。<br>✅ 改寫：<b>雖然</b>這個魔術很難學，<b>但是</b>我還是想試試看。"},
+{id:"g8",m:"m3",t:"open",ctx:"魔術表演固然很精采，但是我也很喜歡看。",q:"這句話的關聯詞用得對嗎？請說明並改寫。",sample:"<b>不對。</b>「固然……但……」是轉折複句，前後意思要<b>相反或相對</b>；「很精采」和「很喜歡看」意思是順著的，不是相反。<br>✅ 改寫：魔術表演<b>固然</b>很精采，<b>但</b>台下的辛苦練習更值得佩服。<br>✅ 或改成並列：魔術表演<b>既</b>精采有趣，<b>亦</b>能讓人學到觀察力。"},
+
+/* ---- M4 修辭 ---- */
+{id:"h1",m:"m4",ctx:"持一升入桶中，旋出，即有白米滿升。",yw:1,q:"這句話主要用了哪一種修辭？",o:["摹寫（視覺）","擬人","誇飾","設問"],a:0,why:"把眼睛「看到」的動作一步一步寫出來 → 視覺摹寫。讀者好像親眼看到表演一樣。"},
+{id:"h2",m:"m4",ctx:"頃刻兩席皆滿。……畢而舉之，猶空桶。",yw:1,q:"「滿」和「空」放在一起，用了哪一種修辭？",o:["譬喻","映襯","排比","類疊"],a:1,why:"把相反的兩件事（滿／空）放在一起對照 → 映襯，讓「神奇」的感覺更強烈。"},
+{id:"h3",m:"m4",ctx:"又取又傾、一一量入、空蕩蕩的桶子",q:"這些詞語共同用了哪一種修辭？",o:["映襯","設問","類疊","擬人"],a:2,why:"「又…又…」重複同一個字（類字），「一一」「蕩蕩」重複相連的字（疊字）→ 都屬於類疊，讀起來有節奏感。"},
+{id:"h4",m:"m4",q:"下列哪一句使用了「映襯」？",o:["小小的桶子，卻變出多得堆滿兩張蓆子的白米。","白米像雪花一樣潔白。","桶子張開大嘴，把白米全部吞了回去。","白米多得可以堆成一座山。"],a:0,why:"「小小的」⟷「多得堆滿」相反對照 → 映襯 ✔。B 是譬喻，C 是擬人，D 是誇飾。"},
+{id:"h5",m:"m4",t:"open",ctx:"旋出，即有白米滿升。",q:"請用「修辭分析萬用句」說說這句話：畫面是什麼？帶給你什麼感覺？",sample:"這句話用了【<b>視覺摹寫</b>】修辭。<br><b>畫面：</b>我看到表演者手一伸進桶子，「咻」一下就拿出來，升裡竟然已經裝滿白米。<br><b>情緒：</b>這讓我感覺又驚訝又好奇——明明是空桶，米從哪裡來？<br><b>作者想強調：</b>表演者手法<b>又快又俐落</b>，白米是<b>瞬間</b>出現的，非常神奇。"},
+{id:"h6",m:"m4",t:"open",ctx:"例句：<b>小小的</b>桶子，<b>卻</b>變出<b>滿滿的</b>白米。",q:"請仿照例句的「映襯」寫法，寫出一句新的句子。（格式：＿＿的＿＿，卻＿＿）",sample:"✅ <b>瘦瘦小小的</b>螞蟻，<b>卻</b>能搬動比自己重好幾倍的餅乾屑。<br>✅ <b>短短的</b>一句話，<b>卻</b>讓我溫暖了一整天。<br>💡 重點：前後要有「相反」的感覺（小⟷大、短⟷長、弱⟷強）。"},
+
+/* ---- M5 寫作 ---- */
+{id:"x1",m:"m5",t:"open",q:"請用「<b>固然……但……</b>」（轉折複句）造一個句子。",tip:"前後意思要相反或相對喔！",sample:"✅ 魔術表演<b>固然</b>好看，<b>但</b>魔術師背後的辛苦練習更令人佩服。<br>✅ 考一百分<b>固然</b>開心，<b>但</b>學到真正的知識才最重要。"},
+{id:"x2",m:"m5",t:"open",q:"請用「<b>既……亦……</b>」（並列複句）造一個句子。",tip:"兩件事要是平行、並排的。",sample:"✅ 多讀課外書<b>既</b>能增加知識，<b>亦</b>能讓寫作更生動。<br>✅ 這位魔術師的表演<b>既</b>有趣，<b>亦</b>充滿驚喜。"},
+{id:"x3",m:"m5",t:"open",q:"仿寫短語：「<b>空蕩蕩</b>的桶子」（用疊字形容物品），請寫出兩個。",tip:"例：烏溜溜的頭髮",sample:"✅ 亮晶晶的星星　✅ 軟綿綿的棉被　✅ 熱騰騰的包子　✅ 圓滾滾的肚子"},
+{id:"x4",m:"m5",t:"open",q:"仿寫短句：「<b>好戲正式開鑼</b>。」（描寫事物在某個時間開始的狀態）",tip:"例：電影正式開拍。",sample:"✅ 運動會正式開跑。　✅ 新學期正式開學。　✅ 園遊會正式開張。"},
+{id:"x5",m:"m5",t:"open",big:1,q:"短文寫作（150～250 字）：以「<b>一場讓我嘖嘖稱奇的表演</b>」為題。",tip:"① 開頭交代背景（時間、地點、誰在表演）② 中間用五感寫出表演過程（最好用上映襯或摹寫）③ 結尾<b>抒發感受</b>，寫出你的領悟。",sample:"星期六下午，公園裡圍了一大群人。我擠進去一看，原來是一位街頭魔術師正在表演。他手上只拿著一頂<b>空空的帽子</b>，翻過來給大家看，裡面什麼也沒有。接著，他用魔術棒輕輕一敲，竟從帽子裡拉出一條長長的彩帶，紅的、黃的、藍的，像彩虹一樣越拉越長，最後還「啪」的飛出一隻雪白的鴿子！四周響起一片「哇——」的驚呼，我也忍不住<b>嘖嘖稱奇</b>。<b>小小的帽子，怎麼能藏下這麼多東西呢？</b>回家的路上，我一直想著這個問題。我想，魔術師俐落的手法背後，一定有無數次的練習。這場表演不只讓我大開眼界，也讓我明白：再神奇的本領，都是用努力換來的。<br><br>🔎 <b>這篇用了：</b>視覺摹寫（彩帶顏色）、聽覺（啪、哇）、譬喻（像彩虹）、映襯（小小的帽子⟷這麼多東西）、設問、抒發感受結尾。"}
+];
+
+var MODS={w:"🔤 字詞",m1:"🔍 閱讀理解",m2:"🧩 成語情境",m3:"🩺 語病句型",m4:"🎨 修辭",m5:"✏️ 寫作"};
+var LT=["A","B","C","D"];
+var LAYER={1:'<span class="layer L1">第1層 找資訊</span>',2:'<span class="layer L2">第2層 推論</span>',3:'<span class="layer L3">第3層 評鑑</span>'};
+
+/* ---------- helpers ---------- */
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+var toastT;
+function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("show");},1800);}
+var CHEER=["太棒了！🎉","答對囉！⭐","好厲害！👏","完全正確！🌈","你是閱讀小偵探！🔍"];
+var OOPS=["沒關係，看看解析 💪","差一點點！再想想 🤔","收進錯題本，等等再挑戰 📕"];
+
+/* ---------- tabs ---------- */
+function go(tab){
+  $$(".tab").forEach(function(b){b.classList.toggle("on",b.dataset.tab===tab);});
+  $$(".panel").forEach(function(p){p.hidden=(p.id!=="p-"+tab);});
+  if(tab==="wrong")renderWrong();
+  window.scrollTo(0,0);
+  try{history.replaceState(null,"","#"+tab);}catch(e){}
+}
+$$(".tab").forEach(function(b){b.addEventListener("click",function(){go(b.dataset.tab);});});
+document.addEventListener("click",function(e){var g=e.target.closest("[data-go]");if(g)go(g.dataset.go);});
+
+/* ---------- text panel ---------- */
+(function(){
+  var box=$("#sentList");
+  SENTS.forEach(function(s,i){
+    var d=el("div","sent");d.style.setProperty("--c",s.c);
+    d.innerHTML='<div class="hd"><span class="num">'+(i+1)+'</span><span class="tag" style="background:'+s.c+';color:#fff">'+s.tag+'</span></div>'+
+      '<div class="yw">'+s.html+'</div><div class="bub"></div>'+
+      '<button class="btn sm" style="--c:'+s.c+'">👀 看白話</button>'+
+      '<div class="bh-box"><b>白話：</b>'+s.bh+'<br><span style="color:var(--ink2)">💡 '+s.tip+'</span></div>';
+    box.appendChild(d);
+    var bub=$(".bub",d);
+    $$(".kw",d).forEach(function(k){k.addEventListener("click",function(){
+      var on=k.classList.contains("on");$$(".kw",d).forEach(function(x){x.classList.remove("on");});
+      if(on){bub.classList.remove("show");}else{k.classList.add("on");bub.textContent="📌 "+k.dataset.m;bub.classList.add("show");}
+    });});
+    $("button",d).addEventListener("click",function(){var b=$(".bh-box",d);b.classList.toggle("show");this.textContent=b.classList.contains("show")?"🙈 收起白話":"👀 看白話";});
+  });
+  $("#allBh").addEventListener("click",function(){$$(".sent").forEach(function(d){$(".bh-box",d).classList.add("show");$("button",d).textContent="🙈 收起白話";});});
+  $("#hideBh").addEventListener("click",function(){$$(".sent").forEach(function(d){$(".bh-box",d).classList.remove("show");$("button",d).textContent="👀 看白話";$(".bub",d).classList.remove("show");});});
+})();
+
+/* ---------- words panel ---------- */
+(function(){
+  var g=$("#flipGrid");
+  WORDS.forEach(function(w){
+    var f=el("div","flip");f.style.setProperty("--c",w.c);f.style.setProperty("--cl",w.cl);f.tabIndex=0;f.setAttribute("role","button");
+    f.innerHTML='<div class="in"><div class="fa"><div class="ch">'+w.ch+'</div><div class="zy">點我翻面 🔄</div></div>'+
+      '<div class="fbk"><div><b style="font-size:1.6rem;font-family:var(--f-display)">'+w.ch+'</b>　'+w.zy+'</div><div>部首：<b>'+w.bs+'</b>　共 <b>'+w.bh+'</b> 畫</div><div>造詞：'+w.ci+'</div></div></div>';
+    function flip(){f.classList.toggle("on");}
+    f.addEventListener("click",flip);f.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();flip();}});
+    g.appendChild(f);
+  });
+  var la=$("#lookAlike");
+  LOOK.forEach(function(row){
+    var r=el("div","cmp");r.style.margin="6px 0";
+    row.forEach(function(x){
+      if(x.indexOf("💡")===0){var s=el("span","",x);s.style.background="var(--sun-lt)";s.style.borderColor="var(--sun)";r.appendChild(s);return;}
+      var m=x.match(/^(.)(（.*）)$/);r.appendChild(el("span","",m?"<b>"+m[1]+"</b>"+m[2]:x));
+    });
+    la.appendChild(r);
+  });
+  var it=$("#idiomTable");it.innerHTML="<tr><th>語詞</th><th>意思</th></tr>"+IDIOMS.map(function(x){return "<tr><td>"+x[0]+"</td><td>"+x[1]+"</td></tr>";}).join("");
+})();
+
+/* ---------- quiz engine ---------- */
+function qNum(q){var list=Q.filter(function(x){return x.m===q.m;});return list.indexOf(q)+1;}
+
+function buildQ(q,opt){
+  opt=opt||{};
+  var d=el("div","q");d.dataset.id=q.id;
+  var head='<div class="qh"><span class="qn">'+(opt.label||qNum(q))+'</span><div class="qt">'+(q.L?LAYER[q.L]+"<br>":"")+(opt.fromMod?'<span class="tag t-grape">'+MODS[q.m]+'</span><br>':"")+q.q+'</div></div>';
+  var ctx=q.ctx?'<div class="ctx'+(q.yw?' yw2':'')+'">'+(q.yw?'':'📍 ')+q.ctx+'</div>':"";
+  if(q.t==="open"){
+    d.innerHTML=head+ctx+(q.tip?'<div class="scaf">💡 '+q.tip+'</div>':"")+
+      '<textarea placeholder="在這裡寫下你的答案……" '+(q.big?'style="min-height:220px"':'')+'></textarea>'+
+      '<div style="margin-top:10px"><button class="btn sm" style="--c:var(--tc)" data-act="show">🔑 看參考答案</button></div>'+
+      '<div class="ans"><h5>📗 參考答案</h5>'+q.sample+'<div class="self"><span style="font-weight:900">跟參考答案比一比：</span><button class="btn sm" style="--c:var(--ok)" data-act="good">👍 我寫得不錯</button><button class="btn sm" style="--c:var(--bad)" data-act="again">💪 我要再練一次</button></div></div>';
+    var ta=$("textarea",d);
+    try{var dr=localStorage.getItem(KEY+"-draft-"+q.id);if(dr)ta.value=dr;}catch(e){}
+    ta.addEventListener("input",function(){try{localStorage.setItem(KEY+"-draft-"+q.id,ta.value);}catch(e){}});
+    $('[data-act="show"]',d).addEventListener("click",function(){$(".ans",d).classList.toggle("show");});
+    $('[data-act="good"]',d).addEventListener("click",function(){record(q,1);paintOpen(d,q);toast(CHEER[Math.floor(Math.random()*CHEER.length)]);if(opt.onDone)opt.onDone();});
+    $('[data-act="again"]',d).addEventListener("click",function(){record(q,0);paintOpen(d,q);toast("已收進錯題本 📕");if(opt.onDone)opt.onDone();});
+    if(store.ans[q.id]!=null&&!opt.fresh){$(".ans",d).classList.add("show");paintOpen(d,q);}
+    return d;
+  }
+  var os='<div class="opts">'+q.o.map(function(t,i){return '<button class="opt" data-i="'+i+'"><span class="lt">'+LT[i]+'</span><span>'+t+'</span></button>';}).join("")+'</div><div class="fb"></div>';
+  d.innerHTML=head+ctx+os;
+  $$(".opt",d).forEach(function(b){b.addEventListener("click",function(){
+    var i=+b.dataset.i;record(q,i===q.a?1:0,i);paintMC(d,q,i);
+    toast(i===q.a?CHEER[Math.floor(Math.random()*CHEER.length)]:OOPS[Math.floor(Math.random()*OOPS.length)]);
+    if(opt.onDone)opt.onDone();
+  });});
+  if(store.ans[q.id]!=null&&!opt.fresh){paintMC(d,q,store.ans[q.id].pick);}
+  return d;
+}
+function paintMC(d,q,pick){
+  $$(".opt",d).forEach(function(b){var i=+b.dataset.i;b.disabled=true;b.classList.remove("right","wrong");if(i===q.a)b.classList.add("right");else if(i===pick)b.classList.add("wrong");});
+  var fb=$(".fb",d);var ok=pick===q.a;
+  fb.className="fb show "+(ok?"ok":"no");
+  fb.innerHTML=(ok?"✅ <b>答對了！</b>":"❌ <b>正確答案是 "+LT[q.a]+"</b>")+"<br>"+q.why+(q.ev?'<span class="ev">「'+q.ev+'」</span>':"");
+}
+function paintOpen(d,q){
+  var r=store.ans[q.id];if(!r)return;
+  $$(".self .btn",d).forEach(function(b){b.style.opacity=".45";});
+  var b=$(r.ok?'[data-act="good"]':'[data-act="again"]',d);if(b)b.style.opacity="1";
+}
+function record(q,ok,pick){
+  store.ans[q.id]={ok:!!ok,pick:pick==null?-1:pick};
+  if(ok)delete store.wrong[q.id];else store.wrong[q.id]=1;
+  save();updateScores();
+}
+
+function renderMod(m){
+  var box=$("#qs-"+m);if(!box)return;box.innerHTML="";
+  Q.filter(function(q){return q.m===m;}).forEach(function(q){box.appendChild(buildQ(q));});
+  updateScores();
+}
+function updateScores(){
+  var tot=0,cor=0;
+  Object.keys(MODS).forEach(function(m){
+    var qs=Q.filter(function(q){return q.m===m;});
+    var ans=qs.filter(function(q){return store.ans[q.id]!=null;});
+    var c=ans.filter(function(q){return store.ans[q.id].ok;}).length;
+    tot+=ans.length;cor+=c;
+    var bar=$('.score-bar[data-mod="'+m+'"]');
+    if(bar){$(".sc",bar).textContent="答對 "+c+" / 已答 "+ans.length+"（共 "+qs.length+" 題）";$(".pb i",bar).style.width=(ans.length/qs.length*100)+"%";}
+    var dn=$("#done-"+m);
+    if(dn){
+      if(ans.length===qs.length){var pct=Math.round(c/qs.length*100);
+        dn.innerHTML=(pct>=90?"🏆 超級厲害！":pct>=70?"🌟 很不錯喔！":"💪 繼續加油！")+" 本關答對率 "+pct+"%"+(pct<100?"<br><small>答錯的題目已收進 📕 錯題本</small>":" 🎉");
+        dn.classList.add("show");}
+      else dn.classList.remove("show");
+    }
+  });
+  $("#ovScore").textContent=cor+" / "+tot;
+}
+$$("[data-reset]").forEach(function(b){b.addEventListener("click",function(){
+  var m=b.dataset.reset;
+  Q.filter(function(q){return q.m===m;}).forEach(function(q){delete store.ans[q.id];});
+  save();renderMod(m);toast("重新開始！加油 💪");
+});});
+
+/* ---------- wrong book ---------- */
+function renderWrong(){
+  var box=$("#wrongList");box.innerHTML="";
+  var ids=Object.keys(store.wrong);
+  var list=Q.filter(function(q){return ids.indexOf(q.id)>=0;});
+  if(!list.length){box.innerHTML='<div class="empty"><div class="e">🎈</div>錯題本是空的！<br>去各關卡挑戰看看吧～</div>';return;}
+  var p=el("p","lead","目前有 <b style='color:var(--bad)'>"+list.length+"</b> 題要再練習：");box.appendChild(p);
+  list.forEach(function(q,i){
+    var d=buildQ(q,{label:i+1,fromMod:1,fresh:1,onDone:function(){
+      var m=q.m;var mb=$("#qs-"+m);if(mb)renderMod(m);
+      if(store.ans[q.id]&&store.ans[q.id].ok)setTimeout(function(){toast("從錯題本畢業 🎓");},900);
+    }});
+    d.style.setProperty("--tc","var(--bad)");
+    box.appendChild(d);
+  });
+}
+$("#clearAll").addEventListener("click",function(){
+  if(!confirm("確定要清除所有作答紀錄嗎？"))return;
+  store={ans:{},wrong:{}};save();
+  try{Object.keys(localStorage).forEach(function(k){if(k.indexOf(KEY+"-draft-")===0)localStorage.removeItem(k);});}catch(e){}
+  Object.keys(MODS).forEach(renderMod);renderWrong();toast("全部重新開始！🌱");
+});
+
+/* ---------- init ---------- */
+Object.keys(MODS).forEach(renderMod);
+var h=(location.hash||"").replace("#","");
+if(h&&$("#p-"+h))go(h);
+})();
+</script>
+</body>
+</html>
