@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第十一課 紀念照｜自學寶典</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#FF5C8A; --orange:#FF8A1F; --yellow:#FFD23F; --mint:#12B5A5; --sky:#3A86FF;
+  --grape:#8A4DF0; --lime:#6DBE1E; --red:#F0435A; --bad:#F0435A; --good:#17B26A;
+  --ink:#2B2D42; --soft:#5C6178; --bg:#FFF8E8; --card:#FFFFFF;
+  --f-display:"LXGW WenKai TC","Noto Sans TC",sans-serif;
+  --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:20px}
+body{margin:0;font-family:var(--f-body);color:var(--ink);line-height:1.75;
+  background-color:var(--bg);
+  background-image:radial-gradient(#FFD9A8 1.6px,transparent 1.6px),radial-gradient(#FFC2D4 1.6px,transparent 1.6px);
+  background-size:36px 36px;background-position:0 0,18px 18px;}
+h1,h2,h3,h4{font-family:var(--f-display);margin:.2em 0 .5em;line-height:1.35}
+b,strong{color:#D6336C}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px 80px}
+
+/* ===== Header ===== */
+header{background:linear-gradient(120deg,#FF7AA2,#FFB347 55%,#FFE066);padding:22px 16px 26px;border-bottom:6px solid #fff;box-shadow:0 6px 0 #FFC94D}
+.hd{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{width:96px;height:96px;flex:none;filter:drop-shadow(0 4px 0 rgba(0,0,0,.12));animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+.hd-text{flex:1;min-width:240px;color:#fff;text-shadow:0 2px 0 rgba(180,60,40,.35)}
+.hd-text .kicker{display:inline-block;background:#fff;color:var(--pink);text-shadow:none;border-radius:99px;padding:2px 14px;font-weight:900;font-size:.8rem}
+.hd-text h1{font-size:2.3rem;margin:.15em 0 0}
+.hd-text p{margin:0;font-weight:700}
+.scorebox{background:#fff;border-radius:22px;padding:10px 18px;text-align:center;box-shadow:0 5px 0 #FFB020;min-width:150px}
+.scorebox .n{font-family:var(--f-display);font-size:1.9rem;color:var(--orange);font-weight:700;line-height:1.1}
+.scorebox .l{font-size:.75rem;color:var(--soft);font-weight:700}
+
+/* ===== Tabs ===== */
+nav{position:sticky;top:0;z-index:20;background:rgba(255,248,232,.94);backdrop-filter:blur(6px);border-bottom:3px dashed #FFD28A}
+.tabs{max-width:1040px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scrollbar-width:thin}
+.tab{flex:none;border:3px solid var(--tc);background:#fff;color:var(--tc);font-family:var(--f-body);font-weight:900;font-size:.9rem;border-radius:99px;padding:6px 16px;cursor:pointer;transition:.15s}
+.tab:hover{transform:translateY(-2px)}
+.tab.on{background:var(--tc);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+
+section.page{display:none;padding-top:22px;animation:pop .35s ease}
+section.page.on{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ===== Cards ===== */
+.card{background:var(--card);border-radius:26px;padding:22px 24px;margin:0 0 22px;border:4px solid var(--c,#FFD28A);box-shadow:0 7px 0 var(--c,#FFD28A)}
+.card h2{font-size:1.55rem;color:var(--c,var(--orange));display:flex;align-items:center;gap:10px}
+.card h3{font-size:1.25rem;color:var(--c,var(--orange))}
+.ico{font-size:1.6rem;width:52px;height:52px;flex:none;display:inline-grid;place-items:center;background:var(--c);border-radius:18px;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.lead{font-size:1.08rem}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.chip{display:inline-block;border-radius:99px;padding:1px 12px;font-size:.78rem;font-weight:900;color:#fff;background:var(--cc,var(--sky));margin-right:6px;vertical-align:middle}
+.note{background:#FFF4CC;border-left:8px solid var(--yellow);border-radius:14px;padding:12px 16px;margin:12px 0}
+.tip{background:#E5F8F5;border-left:8px solid var(--mint);border-radius:14px;padding:12px 16px;margin:12px 0}
+.warn{background:#FFE6EC;border-left:8px solid var(--pink);border-radius:14px;padding:12px 16px;margin:12px 0}
+.mini{background:#F7F7FF;border-radius:18px;padding:14px 16px;border:3px solid #E3E5FF}
+.mini h4{margin:0 0 4px;font-size:1.1rem}
+ul.clean{padding-left:1.2em;margin:.3em 0}
+ul.clean li{margin:.25em 0}
+
+/* home module buttons */
+.mod{border:4px solid var(--c);background:#fff;border-radius:24px;padding:16px 12px;cursor:pointer;text-align:center;font-family:var(--f-body);box-shadow:0 6px 0 var(--c);transition:.15s;color:var(--ink)}
+.mod:hover{transform:translateY(-4px)}
+.mod .e{font-size:2.3rem;display:block}
+.mod .t{font-weight:900;font-size:1.05rem;color:var(--c)}
+.mod .s{font-size:.78rem;color:var(--soft)}
+
+/* timeline */
+.timeline{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.tl{flex:1;min-width:190px;border-radius:22px;padding:14px 16px;color:#fff;position:relative}
+.tl .tag{background:#fff;color:var(--ink);border-radius:99px;padding:0 12px;font-weight:900;font-size:.8rem;display:inline-block}
+.tl h4{margin:.3em 0;font-size:1.15rem;color:#fff}
+.tl p{margin:0;font-size:.92rem}
+.arrow{align-self:center;font-size:1.8rem;color:var(--orange);font-weight:900}
+
+/* people */
+.person{border-radius:22px;padding:14px;background:#fff;border:3px solid var(--c);text-align:center}
+.person .face{font-size:2.6rem}
+.person .nm{font-family:var(--f-display);font-weight:700;font-size:1.2rem;color:var(--c)}
+.person .tr{display:inline-block;background:var(--c);color:#fff;border-radius:99px;padding:0 12px;font-weight:900;font-size:.85rem;margin:4px 0}
+.person .ev{font-size:.85rem;color:var(--soft);text-align:left;margin-top:6px}
+
+/* paragraphs */
+.para{display:flex;gap:14px;padding:14px 0;border-bottom:2px dashed #FFE1B0}
+.para:last-child{border-bottom:none}
+.pn{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:1.3rem;color:#fff;background:var(--c)}
+.pbody{flex:1}
+.quote{font-family:var(--f-display);font-size:1.12rem;background:#FFF0F5;border-radius:12px;padding:4px 12px;display:inline-block;margin:4px 0;color:#A61E4D}
+
+/* word cards */
+.flip{perspective:800px;cursor:pointer;height:210px}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face1,.face2{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;border:4px solid var(--c);box-shadow:0 5px 0 var(--c)}
+.face1{background:#fff}
+.face1 .big{font-family:var(--f-display);font-size:4rem;line-height:1;color:var(--c);font-weight:700}
+.face1 .zy{font-size:1.05rem;font-weight:900;color:var(--soft);margin-top:6px}
+.face1 .hint{font-size:.7rem;color:#aaa}
+.face2{background:var(--c);color:#fff;transform:rotateY(180deg);font-size:.92rem;text-align:left;align-items:flex-start;justify-content:flex-start;overflow:auto}
+.face2 b{color:#fff;background:rgba(255,255,255,.25);border-radius:6px;padding:0 4px}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:.95rem;border-radius:16px;overflow:hidden}
+th{background:var(--c,var(--orange));color:#fff;padding:8px 10px;text-align:left}
+td{padding:8px 10px;border-bottom:2px solid #FFF0D6;background:#fff;vertical-align:top}
+tr:nth-child(even) td{background:#FFFBF2}
+
+/* quiz */
+.qtop{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:6px}
+.prog{flex:1;min-width:200px;height:20px;background:#F0F0F7;border-radius:99px;overflow:hidden;border:3px solid #fff;box-shadow:inset 0 2px 4px rgba(0,0,0,.08)}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--yellow),var(--orange),var(--pink));transition:width .4s}
+.qstat{font-weight:900;color:var(--soft)}
+.q{background:#fff;border-radius:22px;padding:18px 20px;margin:16px 0;border:3px solid #ECEBFA;box-shadow:0 5px 0 #ECEBFA}
+.q.ok{border-color:#9BE3C0;box-shadow:0 5px 0 #9BE3C0}
+.q.ng{border-color:#FFB3C0;box-shadow:0 5px 0 #FFB3C0}
+.q .qn{font-weight:900;color:var(--sky)}
+.q .stem{font-size:1.08rem;font-weight:700;margin:6px 0 10px}
+.q .ctx{background:#F3F8FF;border-radius:14px;padding:10px 14px;margin:6px 0 10px;font-family:var(--f-display);font-size:1.06rem}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.opt{text-align:left;border:3px solid #E2E4F3;background:#FBFBFF;border-radius:16px;padding:10px 14px;font-size:1rem;font-family:var(--f-body);cursor:pointer;color:var(--ink);transition:.12s;line-height:1.5}
+.opt:hover:not(:disabled){border-color:var(--sky);background:#EEF5FF;transform:translateY(-2px)}
+.opt .k{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#E2E4F3;font-weight:900;margin-right:8px;font-size:.85rem}
+.opt.right{border-color:var(--good);background:#E3F9EE}
+.opt.right .k{background:var(--good);color:#fff}
+.opt.wrong{border-color:var(--bad);background:#FFE8EC}
+.opt.wrong .k{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.exp{display:none;margin-top:12px;border-radius:16px;padding:12px 16px;background:#FFFBEA;border:3px dashed var(--yellow)}
+.exp.show{display:block;animation:pop .3s}
+.exp .verdict{font-weight:900;font-size:1.1rem}
+.exp .ev{display:block;margin-top:6px;color:#8A5A00}
+.btn{border:none;border-radius:99px;padding:9px 20px;font-weight:900;font-family:var(--f-body);font-size:.95rem;cursor:pointer;color:#fff;background:var(--bc,var(--sky));box-shadow:0 4px 0 rgba(0,0,0,.15);transition:.12s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:#fff;color:var(--bc,var(--sky));border:3px solid var(--bc,var(--sky))}
+.reveal{margin-top:10px}
+.ans{display:none;margin-top:10px;background:#E9FBF5;border-radius:14px;padding:10px 14px;border:3px solid #9BE3C0}
+.ans.show{display:block;animation:pop .3s}
+.lvl{display:inline-block;border-radius:99px;padding:0 12px;font-size:.78rem;font-weight:900;color:#fff;margin-left:6px}
+textarea,input[type=text]{width:100%;border:3px solid #E2E4F3;border-radius:14px;padding:10px 12px;font-size:1rem;font-family:var(--f-display);background:#FFFDF7;color:var(--ink)}
+textarea:focus,input[type=text]:focus{outline:none;border-color:var(--orange)}
+.counter{font-size:.85rem;color:var(--soft);text-align:right;font-weight:700}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+.check input{width:24px;height:24px;flex:none;margin-top:4px;accent-color:var(--mint)}
+.scaffold{font-family:var(--f-display);background:#F6F0FF;border:3px dashed var(--grape);border-radius:16px;padding:12px 16px;font-size:1.05rem}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:10px 22px;border-radius:99px;font-weight:900;transition:.3s;z-index:99}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.empty{text-align:center;padding:30px;color:var(--soft)}
+.empty .e{font-size:3rem}
+footer{text-align:center;color:var(--soft);font-size:.8rem;padding:10px}
+@media (max-width:600px){html{font-size:18px}.hd-text h1{font-size:1.8rem}.logo{width:76px;height:76px}.card{padding:18px 16px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd">
+    <!-- cute camera mascot -->
+    <svg class="logo" viewBox="0 0 120 120" aria-label="可愛相機小咔嚓">
+      <circle cx="60" cy="60" r="56" fill="#fff"/>
+      <rect x="44" y="24" width="30" height="14" rx="6" fill="#FF5C8A"/>
+      <rect x="18" y="34" width="84" height="60" rx="18" fill="#3A86FF"/>
+      <rect x="18" y="34" width="84" height="16" rx="8" fill="#5FA0FF"/>
+      <circle cx="60" cy="66" r="22" fill="#fff"/>
+      <circle cx="60" cy="66" r="16" fill="#FFD23F"/>
+      <circle cx="54" cy="63" r="3.2" fill="#2B2D42"/><circle cx="66" cy="63" r="3.2" fill="#2B2D42"/>
+      <circle cx="55" cy="62" r="1.1" fill="#fff"/><circle cx="67" cy="62" r="1.1" fill="#fff"/>
+      <path d="M54 70 Q60 76 66 70" stroke="#2B2D42" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <ellipse cx="48" cy="70" rx="3.5" ry="2.2" fill="#FF8FB1"/><ellipse cx="72" cy="70" rx="3.5" ry="2.2" fill="#FF8FB1"/>
+      <circle cx="90" cy="44" r="5" fill="#FFD23F"/>
+      <path d="M100 14 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#FFB020"/>
+      <path d="M16 20 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#FF5C8A"/>
+    </svg>
+    <div class="hd-text">
+      <span class="kicker">六上 國語・第十一課</span>
+      <h1>📸 紀念照｜自學寶典</h1>
+      <p>向田邦子 著・張秋明 譯｜重點整理 ＋ 五大模組練習</p>
+    </div>
+    <div class="scorebox">
+      <div class="n"><span id="starN">0</span> ⭐</div>
+      <div class="l">答對題數 / 共 <span id="totalN">0</span> 題</div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-tab="home" style="--tc:var(--pink)">🏠 重點總覽</button>
+    <button class="tab" data-tab="text" style="--tc:var(--orange)">📜 課文精讀</button>
+    <button class="tab" data-tab="words" style="--tc:var(--mint)">🔤 生字語詞</button>
+    <button class="tab" data-tab="m1" style="--tc:var(--sky)">🔍 閱讀理解</button>
+    <button class="tab" data-tab="m2" style="--tc:var(--orange)">🧩 成語情境</button>
+    <button class="tab" data-tab="m3" style="--tc:var(--grape)">🩺 語病句型</button>
+    <button class="tab" data-tab="m4" style="--tc:var(--lime)">🎨 修辭</button>
+    <button class="tab" data-tab="m5" style="--tc:var(--pink)">✏️ 寫作</button>
+    <button class="tab" data-tab="wrong" style="--tc:var(--bad)">📕 錯題本</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ================= HOME ================= -->
+<section class="page on" id="home">
+  <div class="card" style="--c:var(--pink)">
+    <h2><span class="ico">🎯</span>一句話記住這課</h2>
+    <p class="lead" style="font-family:var(--f-display);font-size:1.35rem;margin:0">作者看著一張<b>小學五年級的全家紀念照</b>，想起拍照那天的熱鬧混亂，也想起<b>家人</b>和<b>故鄉鹿兒島</b>。</p>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="mini"><h4>📌 大意</h4>透過紀念照，追憶<b>童年、家人與故鄉</b>。</div>
+      <div class="mini"><h4>💗 主旨（作者的心情）</h4>對童年和家人的<b>懷念</b>，以及濃濃的<b>思鄉之情</b>。</div>
+    </div>
+  </div>
+
+  <div class="card" style="--c:var(--orange)">
+    <h2><span class="ico">🚀</span>今天要闖的關卡</h2>
+    <div class="grid g4">
+      <button class="mod" style="--c:var(--orange)" data-go="text"><span class="e">📜</span><span class="t">課文精讀</span><br><span class="s">13 段一次看懂</span></button>
+      <button class="mod" style="--c:var(--mint)" data-go="words"><span class="e">🔤</span><span class="t">生字語詞</span><br><span class="s">翻翻字卡</span></button>
+      <button class="mod" style="--c:var(--sky)" data-go="m1"><span class="e">🔍</span><span class="t">閱讀理解</span><br><span class="s">從文中找證據</span></button>
+      <button class="mod" style="--c:#F07A00" data-go="m2"><span class="e">🧩</span><span class="t">成語情境</span><br><span class="s">用在對的地方</span></button>
+      <button class="mod" style="--c:var(--grape)" data-go="m3"><span class="e">🩺</span><span class="t">語病句型</span><br><span class="s">句子小醫生</span></button>
+      <button class="mod" style="--c:var(--lime)" data-go="m4"><span class="e">🎨</span><span class="t">修辭</span><br><span class="s">畫面＋情緒</span></button>
+      <button class="mod" style="--c:var(--pink)" data-go="m5"><span class="e">✏️</span><span class="t">寫作</span><br><span class="s">一張照片的故事</span></button>
+      <button class="mod" style="--c:var(--bad)" data-go="wrong"><span class="e">📕</span><span class="t">錯題本</span><br><span class="s">錯的再挑戰</span></button>
+    </div>
+  </div>
+
+  <div class="card" style="--c:var(--sky)">
+    <h2><span class="ico">🧭</span>文章結構：倒敘法</h2>
+    <p>先寫<b>現在</b>手上的照片 → 再倒回去寫<b>過去</b>拍照那天 → 最後又回到<b>現在</b>。</p>
+    <div class="timeline">
+      <div class="tl" style="background:var(--pink)"><span class="tag">現在｜第 1 段</span><h4>開始</h4><p>現在拍照會勾肩搭背；從前不能笑。手邊有張全家神情嚴肅的紀念照。</p></div>
+      <div class="arrow">➜</div>
+      <div class="tl" style="background:var(--orange)"><span class="tag">過去｜第 2～12 段</span><h4>回憶拍照那天</h4><p>①興奮又擔心青春痘、被父親罵 ②到庭院排位置 ③攝影師好滑稽 ④全家一團亂，鎂光燈一閃結束。</p></div>
+      <div class="arrow">➜</div>
+      <div class="tl" style="background:var(--mint)"><span class="tag">現在｜第 13 段</span><h4>感想</h4><p>再看泛黃相片，發現弟弟在忍笑；彷彿看見櫻島、聞到橘子和枇杷香 → 思鄉。</p></div>
+    </div>
+    <div class="note">⭐ <b>首尾呼應</b>：最後一段「再看這張泛黃的相片」呼應第一段「手邊就有一張……紀念照」。好處：結構<b>完整</b>、<b>強化主題</b>、<b>加深印象</b>。</div>
+  </div>
+
+  <div class="card" style="--c:var(--grape)">
+    <h2><span class="ico">👨‍👩‍👧‍👦</span>人物性格：從「說的話＋做的事」推出來</h2>
+    <div class="grid g3">
+      <div class="person" style="--c:#E8590C"><div class="face">👨</div><div class="nm">父親</div><span class="tr">嚴肅・易怒・愛面子</span><div class="ev">罵作者「又不是要拍你的鼻子！」；嘴上說「我什麼時候生氣了」其實<b>怒火沖天</b>；喊「不可以亂笑！」</div></div>
+      <div class="person" style="--c:#D6336C"><div class="face">👩</div><div class="nm">母親</div><span class="tr">慈愛・溫柔・體貼</span><div class="ev">央求父親別生氣，怕影響孩子表情；答應<b>瞞著父親</b>請師傅修掉青春痘。</div></div>
+      <div class="person" style="--c:#7048E8"><div class="face">👧</div><div class="nm">作者（我）</div><span class="tr">期待・愛美・細心</span><div class="ev">興奮到睡不著、一直擦鞋、摸外出服；擔心青春痘；覺得場景好笑、強忍笑意。</div></div>
+      <div class="person" style="--c:#1C7ED6"><div class="face">👦</div><div class="nm">弟弟</div><span class="tr">開朗・愛笑・天真</span><div class="ev">「一向愛笑」，終於忍不住大笑；照片裡握緊小拳頭強忍笑意。</div></div>
+      <div class="person" style="--c:#F08C00"><div class="face">👧</div><div class="nm">五歲妹妹</div><span class="tr">活潑・精力充沛</span><div class="ev">興奮的跑來跑去，從石階跌下來，擦傷膝蓋哇哇哭叫。</div></div>
+      <div class="person" style="--c:#0CA678"><div class="face">👵</div><div class="nm">祖母</div><span class="tr">節儉・惜物</span><div class="ev">擤過鼻涕的草紙不丟，收回袖子裡風乾後再摺疊使用。</div></div>
+    </div>
+    <div class="tip">🎩 <b>照相師傅</b>：頭蓋外紅裡黑的布、鼻尖冒汗鑽進鑽出、高舉「好像煎蛋用的銀色東西」（鎂光燈）→ 在作者眼中<b>滑稽有趣</b>。</div>
+  </div>
+
+  <div class="card" style="--c:var(--mint)">
+    <h2><span class="ico">📒</span>作者小檔案</h2>
+    <div class="grid g2">
+      <div>
+        <ul class="clean">
+          <li><b>向田邦子</b>（1929～1981），日本知名<b>電視劇作家</b>。</li>
+          <li>1976 年因病無法寫劇本，轉而投入<b>散文</b>創作，風格<b>細膩寫實</b>。</li>
+          <li>代表作：《父親的道歉信》《女兒的道歉信》《回憶・撲克牌》。</li>
+          <li>本課節錄自《<b>父親的道歉信</b>》，譯者張秋明。</li>
+        </ul>
+      </div>
+      <div class="warn">⚠️ <b>考試陷阱</b>：日本設立「向田邦子賞」，是為了紀念她對<b>劇本</b>的貢獻，<u>不是</u>散文喔！</div>
+    </div>
+  </div>
+
+  <div class="card" style="--c:var(--yellow)">
+    <h2><span class="ico">✅</span>考前必背清單（勾起來）</h2>
+    <div class="check" id="mustList"></div>
+  </div>
+</section>
+
+<!-- ================= TEXT ================= -->
+<section class="page" id="text">
+  <div class="card" style="--c:var(--orange)">
+    <h2><span class="ico">📜</span>課文精讀：一段一段看懂</h2>
+    <p>每段都有：<span class="chip" style="--cc:var(--pink)">現在</span>或<span class="chip" style="--cc:var(--orange)">回憶</span>標籤、段落重點、<span class="quote" style="font-size:.9rem">關鍵句</span>，以及要注意的地方。</p>
+    <div class="tip">💡 自學方法：先讀課本那一段 → 再看這裡的重點 → 用自己的話說一遍。</div>
+  </div>
+  <div class="card" style="--c:#FFB347" id="paraBox"></div>
+  <div class="card" style="--c:var(--sky)">
+    <h3>🧩 意義段（把 13 段分成 6 塊）</h3>
+    <table style="--c:var(--sky)">
+      <tr><th>意義段</th><th>自然段</th><th>重點</th></tr>
+      <tr><td>一</td><td>1</td><td>從前拍照不能笑，全家七人神情嚴肅一字排開。</td></tr>
+      <tr><td>二</td><td>2～4</td><td>拍照前興奮又擔心青春痘，被父親罵；母親勸父親別生氣。</td></tr>
+      <tr><td>三</td><td>5～7</td><td>妹妹跌倒大哭；母親答應偷偷請師傅修照片，作者鬆口氣。</td></tr>
+      <tr><td>四</td><td>8～9</td><td>到庭院排位置；照相師傅的樣子讓作者強忍笑意。</td></tr>
+      <tr><td>五</td><td>10～12</td><td>父親整理鬍子、祖母擤鼻涕、弟弟大笑，鎂光燈一閃，混亂結束。</td></tr>
+      <tr><td>六</td><td>13</td><td>再看泛黃相片，發現弟弟忍笑；彷彿看見櫻島、聞到故鄉香氣。</td></tr>
+    </table>
+  </div>
+  <div class="card" style="--c:var(--pink)">
+    <h3>🔎 第 13 段為什麼最重要？</h3>
+    <p>作者寫出照片裡<b>根本沒有拍到</b>的東西：</p>
+    <div class="grid g3">
+      <div class="mini">👀 <b>看到</b>：不是拍攝背景的<b>櫻島</b>（鹿兒島的象徵）</div>
+      <div class="mini">👂 <b>聽到</b>：大風把果實吹落、<b>敲打遮雨板</b></div>
+      <div class="mini">👃 <b>聞到</b>：後山的<b>橘子和枇杷香</b></div>
+    </div>
+    <div class="note">📣 照片只是一個「開關」，一打開就把作者帶回故鄉 → 這是全文<b>思鄉之情</b>最濃的地方。</div>
+  </div>
+</section>
+
+<!-- ================= WORDS ================= -->
+<section class="page" id="words">
+  <div class="card" style="--c:var(--mint)">
+    <h2><span class="ico">🔤</span>生字卡（點一下翻面）</h2>
+    <p>正面：字＋注音。背面：部首、筆畫、造詞、易錯提醒。</p>
+    <div class="grid g4" id="wordGrid"></div>
+  </div>
+  <div class="card" style="--c:var(--orange)">
+    <h2><span class="ico">👯</span>形近字・同音字大考驗</h2>
+    <table style="--c:var(--orange)" id="lookTable"></table>
+  </div>
+  <div class="card" style="--c:var(--sky)">
+    <h2><span class="ico">📖</span>重要語詞</h2>
+    <table style="--c:var(--sky)" id="vocabTable"></table>
+  </div>
+  <div class="card" style="--c:var(--pink)">
+    <h2><span class="ico">✍️</span>小測驗：改錯字</h2>
+    <p>下面這段話有 <b>4 個錯字</b>，你找得到嗎？</p>
+    <div class="ctx q" style="font-family:var(--f-display);font-size:1.15rem;line-height:2">我的鼻子中<u>泱</u>長了一顆青春<u>豆</u>，這幾天明顯紅<u>踵</u>發炎，醫生叮嚀我記得按時<u>孵</u>藥。</div>
+    <button class="btn" style="--bc:var(--pink)" onclick="this.nextElementSibling.classList.toggle('show')">看答案</button>
+    <div class="ans">泱 → <b>央</b>（中央）｜豆 → <b>痘</b>（青春痘，跟皮膚病有關要用「疒」）｜踵 → <b>腫</b>（紅腫，跟身體有關用「月(肉)」）｜孵 → <b>敷</b>（敷藥）</div>
+  </div>
+</section>
+
+<!-- ================= M1 ================= -->
+<section class="page" id="m1">
+  <div class="card" style="--c:var(--sky)">
+    <h2><span class="ico">🔍</span>模組一｜閱讀理解</h2>
+    <p class="lead">口訣：<b>答案一定在文章裡，不在腦袋裡！</b></p>
+    <div class="grid g3">
+      <div class="mini"><span class="lvl" style="background:var(--mint);margin:0">第一層</span><h4>表層：找資訊</h4>答案直接寫在課文裡。</div>
+      <div class="mini"><span class="lvl" style="background:var(--orange);margin:0">第二層</span><h4>推論：連資訊</h4>把兩段以上的線索連起來想。</div>
+      <div class="mini"><span class="lvl" style="background:var(--grape);margin:0">第三層</span><h4>評鑑：判斷主旨</h4>想想作者為什麼這樣寫。</div>
+    </div>
+  </div>
+  <div class="card" style="--c:var(--sky)"><div id="quiz-m1"></div></div>
+  <div class="card" style="--c:#4DABF7">
+    <h3>📝 簡答題：寫出證據（先自己寫，再看參考答案）</h3>
+    <div id="sa-m1"></div>
+  </div>
+</section>
+
+<!-- ================= M2 ================= -->
+<section class="page" id="m2">
+  <div class="card" style="--c:var(--orange)">
+    <h2><span class="ico">🧩</span>模組二｜成語情境判斷</h2>
+    <p class="lead">不只知道意思，還要會<b>用在對的情境</b>！</p>
+    <table style="--c:var(--orange)" id="idiomTable"></table>
+  </div>
+  <div class="card" style="--c:var(--orange)"><div id="quiz-m2"></div></div>
+</section>
+
+<!-- ================= M3 ================= -->
+<section class="page" id="m3">
+  <div class="card" style="--c:var(--grape)">
+    <h2><span class="ico">🩺</span>模組三｜語病句型結構</h2>
+    <p class="lead">當個<b>句子小醫生</b>：找出「多餘的字」和「不搭的結構」。</p>
+    <table style="--c:var(--grape)">
+      <tr><th>語病類型</th><th>怎麼看出來</th><th>例子</th></tr>
+      <tr><td>語意重複</td><td>兩個詞意思一樣</td><td>「大約五歲<u>左右</u>」</td></tr>
+      <tr><td>關聯詞誤用</td><td>連接詞配錯對</td><td>「雖然……<u>而且</u>……」</td></tr>
+      <tr><td>成分殘缺</td><td>找不到誰做這件事（缺主語）</td><td>「<u>透過</u>照片，<u>讓</u>我想起童年」</td></tr>
+      <tr><td>搭配不當</td><td>動詞和名詞不搭</td><td>「<u>欣賞</u>枇杷的香味」→ 聞</td></tr>
+      <tr><td>詞序錯誤</td><td>修飾語放錯位置</td><td>「整理一臉嚴肅的鬍子」</td></tr>
+    </table>
+  </div>
+  <div class="card" style="--c:#9775FA">
+    <h2><span class="ico">🧱</span>本課句型小教室</h2>
+    <div class="grid g2" id="patternBox"></div>
+  </div>
+  <div class="card" style="--c:var(--grape)"><div id="quiz-m3"></div></div>
+  <div class="card" style="--c:#B197FC">
+    <h3>🛠️ 改寫病句（拆句練習）</h3>
+    <div id="sa-m3"></div>
+  </div>
+</section>
+
+<!-- ================= M4 ================= -->
+<section class="page" id="m4">
+  <div class="card" style="--c:var(--lime)">
+    <h2><span class="ico">🎨</span>模組四｜修辭（畫面＋情緒）</h2>
+    <p class="lead">把文字變成<b>畫面</b>，再從畫面讀出<b>情緒</b>。</p>
+    <table style="--c:var(--lime)">
+      <tr><th>修辭</th><th>本課例句</th><th>效果</th></tr>
+      <tr><td><b>類疊</b></td><td>「<u>一遍又一遍</u>的將……鞋子<u>擦了又擦</u>」「<u>鑽進鑽出</u>」</td><td>重複字詞，強調作者<b>興奮期待</b>、師傅<b>忙碌</b>。</td></tr>
+      <tr><td><b>摹寫</b>（視覺）</td><td>「頭上蓋著外紅裡黑的布，鼻尖冒著汗珠的鑽進鑽出」</td><td>畫面清楚，突顯師傅<b>滑稽</b>。</td></tr>
+      <tr><td><b>摹寫</b>（聽覺）</td><td>「『砰』的一響」「哇哇哭叫」</td><td>好像聽到聲音，很有臨場感。</td></tr>
+      <tr><td><b>摹寫</b>（嗅覺）</td><td>「橘子和枇杷香」</td><td>用味道帶出<b>思鄉</b>的回憶。</td></tr>
+      <tr><td><b>映襯</b></td><td>近來拍照<u>勾肩搭背、自然表情</u>；從前<u>露出笑容會被斥責</u></td><td>今昔對比，突顯從前拍照的<b>嚴肅</b>。</td></tr>
+      <tr><td><b>轉化</b>（擬虛為實）</td><td>「被吹落，<u>敲打</u>我們家遮雨板的橘子和枇杷香」</td><td>看不見的香氣好像能「敲打」，讓思念變得<b>具體</b>。</td></tr>
+    </table>
+    <div class="scaffold" style="margin-top:14px">🪜 修辭答題鷹架：<br>這句話用了【　　】修辭。<br>畫面：我看到了＿＿＿＿<br>情緒：這讓我感覺＿＿＿＿<br>作者想強調的是＿＿＿＿</div>
+  </div>
+  <div class="card" style="--c:var(--lime)"><div id="quiz-m4"></div></div>
+  <div class="card" style="--c:#94D82D">
+    <h3>🖌️ 修辭效果分析＋仿寫</h3>
+    <div id="sa-m4"></div>
+  </div>
+</section>
+
+<!-- ================= M5 ================= -->
+<section class="page" id="m5">
+  <div class="card" style="--c:var(--pink)">
+    <h2><span class="ico">✏️</span>模組五｜寫作整合</h2>
+    <div class="grid g2">
+      <div class="mini"><h4>⏪ 倒敘法</h4>先寫現在（看到照片），再倒回去寫當時發生的事，引起讀者興趣。</div>
+      <div class="mini"><h4>🔁 首尾呼應</h4>結尾再回到開頭的照片，讓文章完整、主題更深刻。</div>
+      <div class="mini"><h4>🎭 寫人物</h4>用<b>說的話＋做的事</b>表現個性，不要只寫「他很兇」。</div>
+      <div class="mini"><h4>🌈 五感摹寫</h4>看到、聽到、聞到、摸到、嘗到，讓回憶變立體。</div>
+    </div>
+    <div class="note">寫作升級三招：①加感覺（五感）②加畫面 ③加心情轉折（一開始→後來→最後我發現……）</div>
+  </div>
+  <div class="card" style="--c:#F783AC">
+    <h3>🧪 短語仿寫（自己寫完再看參考）</h3>
+    <div id="sa-m5"></div>
+  </div>
+  <div class="card" style="--c:var(--pink)">
+    <h2><span class="ico">🖼️</span>短文寫作：一張照片的故事</h2>
+    <p><b>題目</b>：找一張你最喜歡的照片（全家福、畢業照、旅行照都可以），用<b>倒敘法</b>寫一篇 150～250 字的短文。</p>
+    <ol class="clean">
+      <li><b>開頭（現在）</b>：我手邊有一張……照片，照片裡……</li>
+      <li><b>中間（回憶）</b>：那天發生了什麼事？每個人說了什麼、做了什麼？加入五感。</li>
+      <li><b>結尾（現在）</b>：再看這張照片，我發現／我想起……（首尾呼應＋心情）</li>
+    </ol>
+    <textarea id="essay" rows="9" placeholder="在這裡寫下你的短文…（會自動儲存在這台裝置）"></textarea>
+    <div class="counter">字數：<span id="essayN">0</span> 字（目標 150～250）</div>
+    <h3 style="margin-top:14px">✅ 寫完自我檢查</h3>
+    <div class="check" id="essayCheck"></div>
+    <button class="btn" style="--bc:var(--pink);margin-top:8px" onclick="this.nextElementSibling.classList.toggle('show')">📖 看範文</button>
+    <div class="ans" style="font-family:var(--f-display);font-size:1.08rem;line-height:2">
+      　　書桌上有一張畢業旅行的合照，照片裡的我們笑得東倒西歪，只有阿哲閉著眼睛。<br>
+      　　還記得那天在海邊，老師大喊：「看這邊，一、二、三！」浪花剛好「嘩」的一聲打上來，鹹鹹的海風吹得我睜不開眼。小美一邊尖叫一邊往後跳，阿哲為了躲水，用力一眨眼，快門就在那一刻按下了。大家看到照片後笑到肚子痛，阿哲卻一臉委屈的說：「再拍一張啦！」<br>
+      　　如今再看這張照片，我好像又聽見浪花聲，聞到海風的味道。原來，最珍貴的不是完美的姿勢，而是我們一起笑的時光。
+      <div class="tip" style="font-family:var(--f-body);font-size:.9rem">👀 範文用到：倒敘（現在→回憶→現在）、首尾呼應、聽覺「嘩」、觸覺／味覺「鹹鹹的海風」、用說話和動作寫人物、最後寫出領悟。</div>
+    </div>
+  </div>
+  <div class="card" style="--c:var(--yellow)">
+    <h3>📏 評分標準（自己打分數）</h3>
+    <table style="--c:#F59F00">
+      <tr><th>向度</th><th>3 分（優）</th><th>2 分（良）</th><th>1 分（加油）</th></tr>
+      <tr><td>內容</td><td>具體，有細節與感受</td><td>完整但平淡</td><td>空洞或偏題</td></tr>
+      <tr><td>結構</td><td>倒敘清楚、首尾呼應</td><td>結構尚可</td><td>缺乏組織</td></tr>
+      <tr><td>語言</td><td>用詞精準，有修辭</td><td>通順但平淡</td><td>語病多、句型重複</td></tr>
+      <tr><td>書寫</td><td>整齊清楚</td><td>尚整齊</td><td>潦草難辨</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ================= WRONG ================= -->
+<section class="page" id="wrong">
+  <div class="card" style="--c:var(--bad)">
+    <h2><span class="ico">📕</span>錯題本</h2>
+    <p>答錯的題目會自動收進來。再答對一次，就可以把它移出錯題本！</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" style="--bc:var(--bad)" onclick="renderWrong()">🔄 重新整理</button>
+      <button class="btn ghost" style="--bc:var(--bad)" onclick="clearWrong()">🧹 清空錯題本</button>
+      <button class="btn ghost" style="--bc:var(--sky)" onclick="resetAll()">↩️ 全部題目重新作答</button>
+    </div>
+  </div>
+  <div class="card" style="--c:#FFA8A8"><div id="wrongBox"></div></div>
+</section>
+
+<footer>📸 第十一課 紀念照｜自學寶典 ・ 加油！你一定可以的 💪</footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===================== DATA ===================== */
+const MUST = [
+  "大意：透過紀念照，追憶童年、家人與故鄉。",
+  "結構：倒敘法（現在→過去→現在），第 13 段與第 1 段首尾呼應。",
+  "人物：父親嚴肅易怒、母親慈愛體貼、弟弟愛笑、妹妹活潑、祖母節儉。",
+  "「好像煎蛋用的銀色東西」＝鎂光燈。",
+  "在庭院拍照的原因：即使冬天，鹿兒島也很暖和。",
+  "最後一段：看見櫻島、聽到敲打遮雨板、聞到橘子和枇杷香 → 思鄉。",
+  "向田邦子：日本電視劇作家；向田邦子賞紀念她對「劇本」的貢獻。",
+  "句型：……反而……／又是……又是……／是……還是……",
+  "修辭：類疊（一遍又一遍、擦了又擦）、摹寫、映襯、轉化（香氣敲打）。",
+  "易錯字：央（不是泱）、痘、腫、敷、瞞、徽（不是徵）、擤、涕。"
+];
+
+const PARAS = [
+  {n:1,t:"現在",main:"現在拍紀念照大家會勾肩搭背、表情自然；從前笑了會被罵。作者手邊有張小學五年級在鹿兒島家門口拍的照片。",key:"全家七人神情嚴肅的一字排開",tip:"開頭用「今昔對比」（映襯）帶出照片，是倒敘的起點。"},
+  {n:2,t:"回憶",main:"拍照前一天去理髮；當天興奮得一大早就起床，一直擦鞋、摸外出服。鼻頭的青春痘越抓越紅腫，被父親罵。",key:"又不是要拍你的鼻子！",tip:"句型「反而」「又是……又是……」都在這段！心情：期待＋擔心。"},
+  {n:3,t:"回憶",main:"母親趕緊央求父親不要發脾氣，因為生氣會影響孩子的表情。",key:"今天請不要發脾氣",tip:"看出母親溫柔、處處為孩子著想。"},
+  {n:4,t:"回憶",main:"父親否認自己生氣，其實已經怒火沖天。",key:"我什麼時候生氣了",tip:"嘴上說沒生氣、其實很生氣 → 言行矛盾，很好笑也很真實。"},
+  {n:5,t:"回憶",main:"五歲妹妹興奮的跑來跑去，從玄關石階跌下來，擦傷膝蓋大哭。",key:"擦傷了膝蓋而哇哇哭叫",tip:"「哇哇」是聽覺摹寫；看出妹妹活潑好動，場面越來越亂。"},
+  {n:6,t:"回憶",main:"母親悄悄答應作者：會瞞著父親，請照相師傅把青春痘修掉。",key:"我會瞞著你父親",tip:"母親懂女兒的心，又不想跟父親起衝突。"},
+  {n:7,t:"回憶",main:"作者鬆了一口氣時，照相師傅帶著助手上門了。",key:"因母親的安慰而鬆了口氣",tip:"心情轉折：擔心 → 放心。"},
+  {n:8,t:"回憶",main:"鹿兒島冬天也暖和，所以在庭院拍。父親、祖母坐椅子，弟弟在父親旁，作者和妹妹在祖母旁，母親抱小妹站後面。",key:"我已經覺得整個場景十分好笑",tip:"注意座位安排（常考）；「即使……也……」句型。"},
+  {n:9,t:"回憶",main:"照相師傅頭蓋外紅裡黑的布鑽進鑽出，還高舉像煎蛋用的銀色東西；作者想到「砰」一聲冒煙，就忍笑忍到發抖。",key:"強忍著笑意而渾身顫抖",tip:"視覺＋聽覺摹寫；「銀色東西」就是鎂光燈。"},
+  {n:10,t:"回憶",main:"父親穿家徽褲裝，一臉嚴肅的整理鬍子；祖母從袖口拿草紙擤鼻涕，用過的草紙風乾後還要再用。",key:"一臉嚴肅的整理鬍子",tip:"用動作寫人物：父親重視形象；祖母節儉。（以前物資少，現在要注意衛生喔）"},
+  {n:11,t:"回憶",main:"一向愛笑的弟弟終於忍不住大笑。",key:"終於忍不住大笑了",tip:"「一向」說明弟弟本來就愛笑；「終於」表示忍很久了。"},
+  {n:12,t:"回憶",main:"父親才剛罵「不可以亂笑」，鎂光燈就閃了，混亂終於結束。",key:"終於告一段落",tip:"「才剛……便……」表示兩件事緊接著發生。回憶到這裡結束。"},
+  {n:13,t:"現在",main:"再看泛黃相片，發現弟弟握緊拳頭強忍笑意；彷彿看見不是背景的櫻島，聞到後山的橘子和枇杷香。",key:"強忍著渾身的笑意",tip:"首尾呼應＋五感（看、聽、聞）→ 思鄉之情最濃的一段。"}
+];
+
+const WORDS = [
+  {ch:"斥",zy:"ㄔˋ",bs:"斤",bh:5,ci:"斥責、排斥、充斥",warn:"「斥」比「斤」多一點。"},
+  {ch:"肅",zy:"ㄙㄨˋ",bs:"聿",bh:12,ci:"嚴肅、肅靜、肅立",warn:"成語：肅然起敬。"},
+  {ch:"遍",zy:"ㄅㄧㄢˋ",bs:"辵",bh:13,ci:"一遍、普遍、遍布",warn:"和「篇、編、偏」分清楚。"},
+  {ch:"玄",zy:"ㄒㄩㄢˊ",bs:"玄",bh:5,ci:"玄關、玄妙、玄機",warn:"玄關＝進門處的空間。"},
+  {ch:"痘",zy:"ㄉㄡˋ",bs:"疒",bh:12,ci:"青春痘、水痘、痘子",warn:"皮膚病相關→疒，不是「豆」。"},
+  {ch:"腫",zy:"ㄓㄨㄥˇ",bs:"肉(月)",bh:13,ci:"紅腫、腫脹、臃腫",warn:"和「種」分清楚。"},
+  {ch:"敷",zy:"ㄈㄨ",bs:"攴",bh:15,ci:"敷藥、冷敷、敷衍",warn:"成語：敷衍塞責。"},
+  {ch:"央",zy:"ㄧㄤ",bs:"大",bh:5,ci:"央求、中央、央請",warn:"央求＝懇求。不要加水變「泱」。"},
+  {ch:"瞞",zy:"ㄇㄢˊ",bs:"目",bh:16,ci:"隱瞞、欺瞞、瞞騙",warn:"用眼睛騙人→目字旁。"},
+  {ch:"庭",zy:"ㄊㄧㄥˊ",bs:"广",bh:10,ci:"庭院、家庭、法庭",warn:"和「艇、挺、廷」分清楚。"},
+  {ch:"徽",zy:"ㄏㄨㄟ",bs:"彳",bh:17,ci:"家徽、徽章、校徽",warn:"不要寫成「徵」（徵兆）。"},
+  {ch:"袖",zy:"ㄒㄧㄡˋ",bs:"衣",bh:10,ci:"袖口、短袖、領袖",warn:"成語：袖手旁觀。"},
+  {ch:"擤",zy:"ㄒㄧㄥˇ",bs:"手",bh:17,ci:"擤鼻涕",warn:"用手捏鼻→手＋鼻。"},
+  {ch:"涕",zy:"ㄊㄧˋ",bs:"水",bh:10,ci:"鼻涕、涕淚、感激涕零",warn:"和「梯」分清楚。"},
+  {ch:"鎂",zy:"ㄇㄟˇ",bs:"金",bh:17,ci:"鎂光燈",warn:"金屬→金字旁。"},
+  {ch:"枇",zy:"ㄆㄧˊ",bs:"木",bh:8,ci:"枇杷",warn:"和「批、屁」分清楚。"},
+  {ch:"杷",zy:"ㄆㄚˊ",bs:"木",bh:8,ci:"枇杷、枇杷膏",warn:"和「爬、笆」分清楚。"},
+  {ch:"泛",zy:"ㄈㄢˋ",bs:"水",bh:8,ci:"泛黃、泛淚、廣泛",warn:"泛黃＝東西變舊發黃。"}
+];
+
+const LOOK = [
+  ["遍／篇／編／偏","一<b>遍</b>又一遍｜一<b>篇</b>文章｜<b>編</b>寫｜<b>偏</b>心"],
+  ["央／映／英","<b>央</b>求｜<b>映</b>襯｜<b>英</b>雄"],
+  ["痘／逗","青春<b>痘</b>｜<b>逗</b>留"],
+  ["腫／種","紅<b>腫</b>｜<b>種</b>植"],
+  ["瞞／滿","隱<b>瞞</b>｜<b>滿</b>意"],
+  ["庭／艇／挺／廷","<b>庭</b>院｜快<b>艇</b>｜<b>挺</b>胸｜宮<b>廷</b>"],
+  ["徽／徵","家<b>徽</b>｜<b>徵</b>兆"],
+  ["袖／油","<b>袖</b>口｜<b>油</b>田"],
+  ["涕／梯","鼻<b>涕</b>｜滑<b>梯</b>"],
+  ["枇／批／屁","<b>枇</b>杷｜<b>批</b>評｜<b>屁</b>股"],
+  ["杷／爬／笆","枇<b>杷</b>｜<b>爬</b>山｜籬<b>笆</b>"],
+  ["斥／斤","<b>斥</b>責｜<b>斤</b>兩"]
+];
+
+const VOCAB = [
+  ["勾肩搭背","互相用手搭在對方肩膀或背上，形容感情好。"],
+  ["斥責","大聲責罵。（相反：稱讚）"],
+  ["嚴肅","態度嚴正莊重，不嘻嘻哈哈。"],
+  ["玄關","住宅入門處與正廳之間的空間。"],
+  ["紅腫","皮膚發炎腫起來、變紅。"],
+  ["愁眉苦臉","皺著眉頭、哭喪著臉，形容憂愁的樣子。"],
+  ["央求","懇求、請求。"],
+  ["怒火沖天","形容非常生氣。"],
+  ["瞞","隱藏真相，不讓人知道。"],
+  ["庭院","圍牆內房子以外的空地。"],
+  ["家徽","代表家族的標誌。"],
+  ["擤鼻涕","捏住鼻子用力呼氣，把鼻涕排出。"],
+  ["鎂光燈","早期照相時用來加強亮度的照明設備。"],
+  ["告一段落","事情暫時停止或結束。"],
+  ["泛黃","東西因為髒汙或時間久了變黃。"],
+  ["端詳","仔細的看。"],
+  ["渾身顫抖","全身發抖。"]
+];
+
+const IDIOMS = [
+  ["勾肩搭背","感情親密","畢業照大家搭肩合照"],
+  ["愁眉苦臉","憂愁、煩惱","作者擔心青春痘照鏡子"],
+  ["怒火沖天","非常生氣","父親被說生氣反而更氣"],
+  ["告一段落","事情暫時結束","鎂光燈一閃，混亂結束"],
+  ["肅然起敬","因感動而產生敬佩","看到英勇救人的消防員"],
+  ["敷衍塞責","做事不認真、表面應付","打掃隨便掃一掃"],
+  ["袖手旁觀","在旁邊看，不幫忙","看到同學被欺負卻不管"]
+];
+
+const PATTERNS = [
+  {p:"……反而……",type:"轉折",ex:"我不時擔心的用手去抓，<b>反而</b>讓它更加紅腫。",how:"結果和希望的<b>相反</b>。"},
+  {p:"又是……又是……",type:"並列",ex:"父親見我<b>又是</b>用冷水敷，<b>又是</b>愁眉苦臉的照鏡子。",how:"兩件事<b>同時、平行</b>發生，沒有主次。"},
+  {p:"是……還是……",type:"選擇",ex:"不知道<b>是</b>以前的人都如此，<b>還是</b>只有我們家的人這麼做。",how:"兩個可能<b>選一個</b>。"},
+  {p:"即使……也……",type:"讓步",ex:"<b>即使</b>在冬天，鹿兒島<b>也</b>很暖和。",how:"就算條件不利，結果<b>不變</b>。"},
+  {p:"先是……然後……",type:"承接",ex:"<b>先是</b>搬出兩張椅子，<b>然後</b>排定位置。",how:"按照<b>順序</b>發生。"},
+  {p:"才剛……便……",type:"緊接",ex:"父親<b>才剛</b>罵完，鎂光燈<b>便</b>閃了。",how:"前一件事一結束，後一件<b>馬上</b>發生。"}
+];
+
+const LV = {1:["表層","var(--mint)"],2:["推論","var(--orange)"],3:["評鑑","var(--grape)"]};
+
+const QUIZ = {
+m1:[
+ {lv:1,q:"根據第 1 段，作者手邊那張紀念照裡，全家人的樣子是？",o:["勾肩搭背、笑容滿面","神情嚴肅的一字排開","擺出各種有趣的姿勢","每個人都閉著眼睛"],a:1,e:"第 1 段直接寫出全家七人「神情嚴肅的一字排開」。A 是「近來」拍照的樣子，不是作者的照片。",ev:"證據：第 1 段"},
+ {lv:1,q:"作者一家最後在哪裡拍照？原因是什麼？",o:["照相館，因為設備比較好","玄關前，因為鞋子已經擺好","後山上，因為可以看到櫻島","庭院，因為即使冬天鹿兒島也很暖和"],a:3,e:"第 8 段：「即使在冬天，鹿兒島也很暖和，因此我們決定到庭院拍照。」",ev:"證據：第 8 段"},
+ {lv:1,q:"照相師傅高舉的「好像煎蛋用的銀色東西」，指的是什麼？",o:["鎂光燈","平底鍋","反光板","相機鏡頭"],a:0,e:"第 9 段說它會「砰」的一響冒出白色煙霧，第 12 段寫「鎂光燈便閃了」，可知是鎂光燈。",ev:"證據：第 9、12 段"},
+ {lv:1,q:"拍照時，坐在椅子上的是哪兩位？",o:["母親和小妹","作者和妹妹","父親和祖母","父親和弟弟"],a:2,e:"第 8 段：「從客廳搬出兩張椅子讓父親和祖母坐著」。弟弟站在父親旁邊，母親抱小妹站後面。",ev:"證據：第 8 段"},
+ {lv:2,q:"從第 2 段來看，拍照前作者的心情最接近哪一個？",o:["生氣又難過","興奮又擔心","無聊又疲倦","害怕又後悔"],a:1,e:"興奮：興奮得睡不著、一直擦鞋、摸外出服。擔心：鼻頭的青春痘越抓越紅腫，一直照鏡子。兩種心情都要找到證據！",ev:"證據：第 2 段"},
+ {lv:2,q:"父親說：「又不是要拍你的鼻子！」這句話的意思最接近？",o:["父親要請照相師傅不要拍鼻子","父親在稱讚作者的鼻子很好看","父親覺得拍的是全家合照，不必太在意一顆痘痘","父親根本不想拍照"],a:2,e:"父親認為拍照看的是整體，嫌作者太在意小痘痘，所以用責罵的語氣說出來。",ev:"證據：第 2 段"},
+ {lv:2,q:"母親說「你一生氣就會影響到孩子們的表情」，可以看出母親是怎樣的人？",o:["很怕丈夫，不敢說話","自己也很想發脾氣","覺得拍照一點都不重要","在乎孩子的心情，溫柔體貼"],a:3,e:"母親先為孩子求情，又答應偷偷幫作者修掉青春痘（第 6 段），兩件事都看得出她的慈愛體貼。",ev:"證據：第 3、6 段"},
+ {lv:2,q:"父親說「我什麼時候生氣了，你在胡說些什麼！」這句話最有趣的地方是？",o:["嘴上說沒生氣，其實已經怒火沖天","父親真的一點都沒有生氣","父親在跟大家開玩笑","母親說錯了話"],a:0,e:"作者緊接著寫「父親已經是怒火沖天了」，言語和表現剛好相反，讓父親的形象更鮮明、更好笑。",ev:"證據：第 4 段"},
+ {lv:2,q:"最後一段寫弟弟「握緊了小拳頭，強忍著渾身的笑意」，和前面哪件事有關？",o:["妹妹跌倒擦傷膝蓋","弟弟一向愛笑，拍照前終於忍不住大笑被父親罵","祖母從袖口拿出草紙","作者鼻頭長了青春痘"],a:1,e:"第 11、12 段：一向愛笑的弟弟大笑，父親罵「不可以亂笑」，鎂光燈就閃了。所以照片中的弟弟正在拼命忍笑。",ev:"證據：第 11～13 段"},
+ {lv:2,q:"作者說「彷彿看見原本不是拍攝背景的櫻島」，為什麼會這樣？",o:["照片背景其實就是櫻島","櫻島在照片的角落","照相師傅後來把櫻島修進去","看著照片勾起回憶，想起了家鄉的景物"],a:3,e:"「原本不是拍攝背景」表示照片裡沒有櫻島，是作者看照片時想起故鄉，在心裡「看見」的。",ev:"證據：第 13 段"},
+ {lv:3,q:"本文的寫作順序是哪一種？",o:["順敘：照時間從早寫到晚","倒敘：先寫現在，再回憶過去，最後回到現在","只寫現在發生的事","只寫未來的願望"],a:1,e:"第 1 段（現在看照片）→ 第 2～12 段（回憶拍照那天）→ 第 13 段（現在再看照片），是倒敘法。",ev:"看第 1、13 段的時間"},
+ {lv:3,q:"最後一段回到「再看這張泛黃的相片」，與第一段呼應。這種寫法的作用是？",o:["開門見山，一開始就說出答案","故意留下懸念，讓讀者猜結局","首尾呼應，使結構完整、加深印象","前後對比，批評過去的人"],a:2,e:"結尾呼應開頭的照片，叫做「首尾呼應」，能讓文章結構嚴謹完整、強化主題。",ev:"第 1 段 ↔ 第 13 段"},
+ {lv:3,q:"作者寫「聞到」後山的橘子和枇杷香，最主要想表達什麼？",o:["鹿兒島的水果很好吃","照片的顏色很漂亮","後山的果樹長得很茂密","對故鄉和童年的深深思念"],a:3,e:"照片不可能有味道！作者用嗅覺把回憶寫得很真實，表達濃濃的思鄉之情。",ev:"證據：第 13 段"},
+ {lv:3,q:"下列哪一個最符合本課大意？",o:["介紹日本拍照的特殊習俗","比較古今相機的不同","說明青春痘的照顧方法","透過紀念照，追憶童年、家人與故鄉"],a:3,e:"全文從一張紀念照出發，寫拍照時的家人和最後的思鄉，所以是 D。A、B 只是文章的一小部分。",ev:"全文"},
+ {lv:3,q:"如果要幫本文換一個標題，哪一個最適合？",o:["一張照片裡的家","我的青春痘","鹿兒島旅遊指南","照相師傅的一天"],a:0,e:"文章重點是照片中的家人和家鄉回憶，「一張照片裡的家」最能涵蓋全文。其他選項都只抓到小細節。",ev:"想想全文主題"},
+ {lv:3,q:"下列人物和性格的配對，哪一個「錯誤」？",o:["父親—嚴肅易怒","母親—慈愛體貼","祖母—浪費","弟弟—開朗愛笑"],a:2,e:"祖母把擤過鼻涕的草紙風乾後再用，表現的是「節儉」，不是浪費。",ev:"證據：第 10 段"}
+],
+m2:[
+ {q:"情境：考試成績發下來，小明發現自己考得很差，整天皺著眉頭、悶悶不樂。最適合用哪個成語？",o:["眉開眼笑","愁眉苦臉","怒火沖天","勾肩搭背"],a:1,e:"皺眉、悶悶不樂＝憂愁 → 愁眉苦臉。怒火沖天也是負面情緒，但它是「生氣」，不是「憂愁」。"},
+ {q:"情境：畢業旅行拍大合照時，同學們把手搭在彼此的肩膀上，笑得好開心。最適合用哪個成語？",o:["勾肩搭背","肅然起敬","袖手旁觀","告一段落"],a:0,e:"手搭在肩膀上、感情好 → 勾肩搭背。課文第 1 段就是用它形容現在的拍照方式。"},
+ {q:"情境：弟弟不小心摔壞了爸爸珍藏的模型，爸爸氣得臉紅脖子粗，大聲吼叫。最適合用哪個成語？",o:["心平氣和","喜出望外","怒火沖天","愁眉苦臉"],a:2,e:"氣到大聲吼叫 → 怒火沖天。愁眉苦臉是「憂愁」，意思接近但情緒不同，要小心！"},
+ {q:"情境：經過三個月的排練，班級話劇終於順利演出完畢，大家終於可以好好休息了。最適合用哪個成語？",o:["半途而廢","告一段落","前功盡棄","一敗塗地"],a:1,e:"事情（順利）結束 → 告一段落。半途而廢、前功盡棄都是「沒完成」，意思不對。"},
+ {q:"情境：看到消防員冒著生命危險衝進火場救人，大家心中都充滿敬佩。最適合用哪個成語？",o:["肅然起敬","敷衍塞責","勾肩搭背","怒火沖天"],a:0,e:"因為感動而產生敬佩 → 肅然起敬（「肅」是本課生字）。"},
+ {q:"情境：打掃時間，小華只把垃圾隨便掃到角落就說掃完了。老師說他做事太過……",o:["袖手旁觀","肅然起敬","敷衍塞責","告一段落"],a:2,e:"表面應付、不認真 → 敷衍塞責（「敷」是本課生字）。袖手旁觀是「不幫忙」，小華有做，只是做得隨便。"},
+ {q:"情境：看到有同學在走廊被欺負，我們不能＿＿＿＿，應該馬上告訴老師。",o:["勾肩搭背","袖手旁觀","愁眉苦臉","敷衍塞責"],a:1,e:"在旁邊看、不幫忙 → 袖手旁觀（「袖」是本課生字）。"},
+ {q:"下列哪一句，成語使用「最恰當」？",o:["聽到要去郊遊，弟弟愁眉苦臉的跳了起來。","大掃除告一段落後，大家坐下來喝杯茶。","媽媽看到我考一百分，氣得怒火沖天。","好朋友吵架了，兩人勾肩搭背的互不理睬。"],a:1,e:"A 開心跳起來不會愁眉苦臉；C 考一百分不會生氣；D 吵架不會勾肩搭背。只有 B 情境合理。"},
+ {q:"承接上文，□中依序填入哪一組最適合？「拍照前，姊姊因為鼻頭的痘痘□□□□；爸爸看了大聲罵她，簡直□□□□；直到鎂光燈一閃，這場混亂才□□□□。」",o:["眉開眼笑／心平氣和／告一段落","愁眉苦臉／怒火沖天／告一段落","愁眉苦臉／肅然起敬／半途而廢","勾肩搭背／怒火沖天／袖手旁觀"],a:1,e:"擔心痘痘→愁眉苦臉；大聲罵→怒火沖天；混亂結束→告一段落。這正是課文的情節！"}
+],
+m3:[
+ {q:"下列哪一句「沒有」語病？",o:["透過這次拍照，讓我們全家留下美好的回憶。","弟弟一向愛笑，拍照時終於忍不住大笑了。","雖然青春痘很小，而且作者還是很擔心。","作者過於興奮，所以因此睡不著。"],a:1,e:"A 成分殘缺：「透過」「讓」一起用，找不到主語（刪掉「讓」）。C 關聯詞錯：雖然…<b>但是</b>。D 語意重複：「所以」「因此」意思一樣。"},
+ {q:"下列哪一句「有」語病？",o:["我不時用手去抓痘痘，反而讓它更加紅腫。","即使在冬天，鹿兒島也很暖和。","大約五歲左右的妹妹在玄關前跑來跑去。","父親才剛罵完，鎂光燈便閃了。"],a:2,e:"「大約」和「左右」都表示不確定的數字，意思重複，只留一個即可：「五歲左右的妹妹」或「大約五歲的妹妹」。"},
+ {q:"下列哪一句，關聯詞使用「正確」？",o:["不但爸爸很嚴肅，而且媽媽很溫柔。","只要你不生氣，才能拍出好照片。","雖然弟弟很想笑，但是他還是拼命忍住了。","與其拍照時大笑，而是應該保持安靜。"],a:2,e:"A 嚴肅和溫柔不是「更進一步」的關係，不能用不但…而且。B 應為「只要…就」。D 應為「與其…不如」。"},
+ {q:"下列哪一句，詞語搭配「不當」？",o:["照相師傅高舉著鎂光燈。","母親溫柔的安撫生氣的父親。","祖母從袖口取出草紙。","我彷彿欣賞到橘子和枇杷的香味。"],a:3,e:"香味是用「聞」的，不能「欣賞」。應改為：我彷彿聞到橘子和枇杷的香味。"},
+ {q:"「看到這張泛黃的相片，使我想起了故鄉。」這句話的問題是？",o:["缺少主語，「看到」和「使」讓句子找不到是誰","語意重複","關聯詞誤用","沒有問題"],a:0,e:"「看到……，使我……」造成主語不清。改法：「看到這張泛黃的相片，我想起了故鄉。」（刪掉「使」）"},
+ {q:"「週末媽媽忙得團團轉，□□煮飯，□□洗衣服。」□中應填入？",o:["既然／就","又是／又是","與其／不如","因為／所以"],a:1,e:"煮飯、洗衣服兩件事平行發生 → 並列複句「又是……又是……」，和課文「又是用冷水敷，又是愁眉苦臉的照鏡子」一樣。"},
+ {q:"「我想幫忙整理房間，沒想到□□越弄越亂。」□中應填入？",o:["反而","而且","於是","果然"],a:0,e:"想幫忙卻越弄越亂，結果和期望相反 → 轉折「反而」。"},
+ {q:"「不知道是風太大，□□窗戶沒關好，桌上的紙全飛走了。」□中應填入？",o:["而且","所以","還是","便"],a:2,e:"兩種可能選一個 → 選擇複句「是……還是……」。"}
+],
+m4:[
+ {q:"「我一遍又一遍的將排好在玄關前的鞋子擦了又擦」主要用了哪種修辭？",o:["誇飾","譬喻","類疊","設問"],a:2,e:"「一遍又一遍」「擦了又擦」重複字詞 → 類疊，強調作者有多興奮、多期待。"},
+ {q:"「頭上蓋著外紅裡黑的布，鼻尖冒著汗珠的鑽進鑽出」主要描寫哪一種感覺？",o:["視覺摹寫","聽覺摹寫","嗅覺摹寫","味覺摹寫"],a:0,e:"布的顏色、汗珠、鑽進鑽出的動作都是「看到」的 → 視覺摹寫，讓照相師傅的樣子又清楚又好笑。"},
+ {q:"下列哪一句使用了「聽覺摹寫」？",o:["一臉嚴肅的整理鬍子","裡面會「砰」的一響，冒出白色煙霧","穿著印有家徽圖案的傳統褲裝","母親則是抱著小妹站在後面"],a:1,e:"「砰」是聲音 → 聽覺摹寫。（後半句「冒出白色煙霧」則是視覺）"},
+ {q:"「颳大風的日子會被吹落，敲打我們家遮雨板的橘子和枇杷香」——香味怎麼會「敲打」？這是什麼修辭？",o:["排比：三個句子結構相同","誇飾：故意把香味說得很大","設問：作者在問問題","轉化（擬虛為實）：把看不見的香氣寫得像能敲打的東西"],a:3,e:"香氣本來摸不到、看不到，作者寫它會「敲打」遮雨板，把抽象變具體 → 轉化。讓思鄉的感覺更鮮明。"},
+ {q:"第 1 段把「近來拍照勾肩搭背、表情自然」和「從前露出笑容會被斥責」放在一起，用了什麼修辭？",o:["映襯","類疊","譬喻","擬人"],a:0,e:"把兩種相反的情況放在一起比較 → 映襯，突顯從前拍照有多嚴肅。"}
+]
+};
+
+const SA = {
+ m1:[
+  {q:"父親為什麼會責罵作者？請寫出文中的證據。",a:"父親看到作者「又是用冷水敷，又是愁眉苦臉的照鏡子」，認為拍照是拍全家，不必在意鼻頭的青春痘，所以罵她「又不是要拍你的鼻子！」（第 2 段）"},
+  {q:"作者為什麼覺得整個拍照場景「十分好笑」？至少寫出兩個原因。",a:"①全家人在庭院嚴肅的一字排開；②又不是過年，照相師傅卻頭蓋外紅裡黑的布、鼻尖冒汗鑽進鑽出；③還高舉像煎蛋用的銀色東西，想到會「砰」的一響冒白煙。（第 8、9 段）"},
+  {q:"你認為從前拍照時「露出笑容會被嚴厲斥責」，可能是什麼原因？",a:"從前拍照不普及、很慎重（要請師傅到家裡），社會風氣比較保守，加上父親個性嚴肅，所以拍照被當成正式的事，不能嘻嘻哈哈。"}
+ ],
+ m3:[
+  {q:"原句：「透過這張紀念照，讓我想起了童年。」→ 有什麼問題？怎麼改？",a:"問題：成分殘缺（缺主語），「透過」和「讓」一起用，句子找不到主角。<br>改寫：「透過這張紀念照，我想起了童年。」或「這張紀念照讓我想起了童年。」"},
+  {q:"原句：「雖然鼻頭長了青春痘，而且我還是很期待拍照。」→ 有什麼問題？怎麼改？",a:"問題：關聯詞誤用，「雖然」要配「但是／可是」。<br>改寫：「雖然鼻頭長了青春痘，但是我還是很期待拍照。」"},
+  {q:"原句：「弟弟終於忍不住，最後終於大笑了出來。」→ 有什麼問題？怎麼改？",a:"問題：語意重複，「終於」出現兩次，「最後」也重複了意思。<br>改寫：「弟弟最後終於忍不住大笑了出來。」"},
+  {q:"原句：「我們應該要學習祖母愛惜節儉的精神。」→ 有什麼問題？怎麼改？",a:"問題：「應該」和「要」意思重複；「愛惜節儉」也可以更通順。<br>改寫：「我們應該學習祖母節儉惜物的精神。」"}
+ ],
+ m4:[
+  {q:"修辭效果分析：「我就因強忍著笑意而渾身顫抖。」請用鷹架回答：畫面？情緒？",a:"這句話用了【摹寫（視覺）】修辭。<br>畫面：我看到作者憋著笑，全身都在發抖。<br>情緒：讓我感覺場面又好笑又緊張——不能笑卻好想笑。<br>作者想強調：照相師傅真的太滑稽，連作者都快忍不住了。"},
+  {q:"仿寫類疊：例句「我一遍又一遍的將鞋子擦了又擦」→ 我＿＿＿＿又＿＿＿＿的＿＿＿了又＿＿＿。",a:"參考：我一次又一次的把作文改了又改。／他一頁又一頁的把故事書看了又看。"},
+  {q:"仿寫五感摹寫：寫一句「看到照片後想起某個地方」，要用到「聞到」或「聽到」。",a:"參考：看著這張海邊的照片，我彷彿又聽到浪花「嘩啦嘩啦」的聲音，聞到鹹鹹的海風味道。"}
+ ],
+ m5:[
+  {q:"仿寫短語①：「一臉嚴肅的整理鬍子」→ 一臉＿＿＿的＿＿＿（表情＋動作）",a:"參考：一臉崇拜的看著明星／一臉驚恐的緊盯黑影／一臉得意的舉起獎盃"},
+  {q:"仿寫短語②：「強忍著渾身的笑意」→ 動詞＋著＋＿＿的＋情緒",a:"參考：飽含著無限的委屈／掩飾著滿臉的倦意／藏不住滿心的期待<br>擴寫：為了補貼家用，這位母親掩飾著滿臉的倦意，打起精神出門送報。"},
+  {q:"仿寫短語③：「穿著印有家徽圖案的傳統褲裝」→ 描寫人物身上的東西",a:"參考：戴著繡有小花圖案的粉紅帽子／插著鑲有珍珠的典雅髮簪"},
+  {q:"造句：用「又是……又是……」寫一句話。",a:"參考：生日那天，媽媽又是做蛋糕，又是布置客廳，忙得不得了。"},
+  {q:"造句：用「……反而……」寫一句話。",a:"參考：我越想快點寫完作業，反而越常寫錯字。"}
+ ]
+};
+
+const ESSAY_CHECK = [
+  "開頭寫「現在」看到照片（倒敘）",
+  "中間有寫當時發生的事情經過",
+  "有用人物「說的話」或「做的動作」表現個性",
+  "至少用了兩種感官（看、聽、聞、摸、嘗）",
+  "結尾回到照片（首尾呼應）",
+  "結尾寫出心情或領悟",
+  "字數在 150～250 字之間，沒有錯字"
+];
+
+/* ===================== STORAGE ===================== */
+const KEY="memorial-photo-l11-v1";
+let store={answers:{},wrong:{},checks:{},essay:""};
+try{const s=localStorage.getItem(KEY);if(s)store=Object.assign(store,JSON.parse(s));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
+
+/* ===================== HELPERS ===================== */
+const $=s=>document.querySelector(s);
+const K=["A","B","C","D"];
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("show"),1600);}
+function esc(s){return s.replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]))}
+
+/* tabs */
+function go(id){
+  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===id));
+  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id===id));
+  if(id==="wrong")renderWrong();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>go(b.dataset.tab));
+document.querySelectorAll(".mod").forEach(b=>b.onclick=()=>go(b.dataset.go));
+
+/* must list */
+function renderChecks(boxId,list,prefix){
+  $(boxId).innerHTML=list.map((t,i)=>`<label><input type="checkbox" data-k="${prefix}${i}" ${store.checks[prefix+i]?"checked":""}><span>${t}</span></label>`).join("");
+  $(boxId).querySelectorAll("input").forEach(c=>c.onchange=()=>{store.checks[c.dataset.k]=c.checked;save();if(c.checked)toast("👍 記住了！");});
+}
+renderChecks("#mustList",MUST,"must");
+renderChecks("#essayCheck",ESSAY_CHECK,"es");
+
+/* paragraphs */
+$("#paraBox").innerHTML=PARAS.map(p=>`<div class="para"><div class="pn" style="--c:${p.t==="現在"?"var(--pink)":"var(--orange)"}">${p.n}</div><div class="pbody"><span class="chip" style="--cc:${p.t==="現在"?"var(--pink)":"var(--orange)"}">${p.t}</span><div>${p.main}</div><div class="quote">「${p.key}」</div><div style="font-size:.9rem;color:var(--soft)">💡 ${p.tip}</div></div></div>`).join("");
+
+/* words */
+const WC=["var(--pink)","var(--orange)","var(--mint)","var(--sky)","var(--grape)","#F59F00"];
+$("#wordGrid").innerHTML=WORDS.map((w,i)=>`<div class="flip" style="--c:${WC[i%WC.length]}" onclick="this.classList.toggle('on')"><div class="flip-in"><div class="face1"><div class="big">${w.ch}</div><div class="zy">${w.zy}</div><div class="hint">點我翻面 👆</div></div><div class="face2"><div style="font-family:var(--f-display);font-size:1.6rem;font-weight:700">${w.ch}　${w.zy}</div><div>部首：<b>${w.bs}</b>　共 <b>${w.bh}</b> 畫</div><div>造詞：${w.ci}</div><div style="margin-top:4px">⚠️ ${w.warn}</div></div></div></div>`).join("");
+$("#lookTable").innerHTML="<tr><th>比一比</th><th>怎麼用</th></tr>"+LOOK.map(r=>`<tr><td style="font-family:var(--f-display);font-size:1.15rem">${r[0]}</td><td>${r[1]}</td></tr>`).join("");
+$("#vocabTable").innerHTML="<tr><th>語詞</th><th>意思</th></tr>"+VOCAB.map(r=>`<tr><td style="font-family:var(--f-display);font-weight:700;font-size:1.1rem;white-space:nowrap">${r[0]}</td><td>${r[1]}</td></tr>`).join("");
+$("#idiomTable").innerHTML="<tr><th>成語</th><th>意思</th><th>對的情境</th></tr>"+IDIOMS.map(r=>`<tr><td style="font-family:var(--f-display);font-weight:700;font-size:1.1rem;white-space:nowrap">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
+$("#patternBox").innerHTML=PATTERNS.map(p=>`<div class="mini"><h4>${p.p} <span class="chip" style="--cc:var(--grape)">${p.type}</span></h4><div style="font-family:var(--f-display)">${p.ex}</div><div style="font-size:.9rem;color:var(--soft)">👉 ${p.how}</div></div>`).join("");
+
+/* short answers */
+function renderSA(mod){
+  const box=$("#sa-"+mod);
+  box.innerHTML=SA[mod].map((s,i)=>{
+    const k="sa-"+mod+"-"+i;
+    return `<div class="q"><div class="stem">${i+1}. ${s.q}</div><textarea rows="2" data-k="${k}" placeholder="先自己寫寫看…">${esc(store.checks[k]||"")}</textarea><div class="reveal"><button class="btn ghost" style="--bc:var(--mint)" onclick="this.parentNode.nextElementSibling.classList.toggle('show')">💡 看參考答案</button></div><div class="ans">${s.a}</div></div>`;
+  }).join("");
+  box.querySelectorAll("textarea").forEach(t=>t.oninput=()=>{store.checks[t.dataset.k]=t.value;save();});
+}
+["m1","m3","m4","m5"].forEach(renderSA);
+
+/* essay */
+const essay=$("#essay");
+essay.value=store.essay||"";
+function countEssay(){const n=essay.value.replace(/\s/g,"").length;$("#essayN").textContent=n;$("#essayN").style.color=(n>=150&&n<=250)?"var(--good)":"var(--soft)";}
+essay.oninput=()=>{store.essay=essay.value;save();countEssay();};
+countEssay();
+
+/* ===================== QUIZ ENGINE ===================== */
+let TOTAL=0;
+Object.values(QUIZ).forEach(l=>TOTAL+=l.length);
+$("#totalN").textContent=TOTAL;
+
+function qCard(mod,i,q,idx,inWrong){
+  const id=mod+"-"+i;
+  const st=store.answers[id];
+  const lv=q.lv?`<span class="lvl" style="background:${LV[q.lv][1]}">${LV[q.lv][0]}</span>`:"";
+  let html=`<div class="q" data-id="${id}"><div><span class="qn">第 ${idx} 題</span>${lv}</div><div class="stem">${q.q}</div><div class="opts">`;
+  q.o.forEach((o,j)=>{html+=`<button class="opt" data-j="${j}"><span class="k">${K[j]}</span>${o}</button>`;});
+  html+=`</div><div class="exp"></div></div>`;
+  return html;
+}
+
+function bindCard(el,mod,i,q,inWrong){
+  const id=mod+"-"+i;
+  const opts=el.querySelectorAll(".opt");
+  const exp=el.querySelector(".exp");
+  function show(pick,fresh){
+    opts.forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add("right");if(j===pick&&pick!==q.a)b.classList.add("wrong");});
+    const ok=pick===q.a;
+    el.classList.add(ok?"ok":"ng");
+    exp.innerHTML=`<div class="verdict" style="color:${ok?"var(--good)":"var(--bad)"}">${ok?"🎉 答對了！":"💪 再想想～正確答案是 "+K[q.a]}</div><div>${q.e}</div>${q.ev?`<span class="ev">📍 ${q.ev}</span>`:""}`;
+    if(inWrong&&ok){exp.innerHTML+=`<div style="margin-top:8px"><button class="btn" style="--bc:var(--good)">✅ 我會了，移出錯題本</button></div>`;exp.querySelector("button").onclick=()=>{delete store.wrong[id];save();renderWrong();toast("🌟 太棒了，又少一題！");};}
+    exp.classList.add("show");
+  }
+  if(!inWrong&&store.answers[id]!==undefined){show(store.answers[id],false);}
+  opts.forEach(b=>b.onclick=()=>{
+    const j=+b.dataset.j;
+    if(!inWrong){
+      store.answers[id]=j;
+      if(j!==q.a){store.wrong[id]=1;toast("📕 已收進錯題本");}else{toast(["🎉 好厲害！","⭐ 答對了！","👏 太棒了！"][Math.floor(Math.random()*3)]);}
+      save();updateStats();
+    }
+    show(j,true);
+  });
+}
+
+function renderQuiz(mod){
+  const list=QUIZ[mod];
+  const box=$("#quiz-"+mod);
+  box.innerHTML=`<div class="qtop"><div class="prog"><i id="pg-${mod}"></i></div><div class="qstat" id="st-${mod}"></div><button class="btn ghost" style="--bc:var(--sky)" onclick="resetMod('${mod}')">↩️ 重做這一關</button></div>`+list.map((q,i)=>qCard(mod,i,q,i+1,false)).join("");
+  box.querySelectorAll(".q").forEach((el,i)=>bindCard(el,mod,i,list[i],false));
+}
+function updateStats(){
+  let stars=0;
+  Object.keys(QUIZ).forEach(mod=>{
+    const list=QUIZ[mod];let done=0,ok=0;
+    list.forEach((q,i)=>{const a=store.answers[mod+"-"+i];if(a!==undefined){done++;if(a===q.a)ok++;}});
+    stars+=ok;
+    const pg=$("#pg-"+mod);if(pg)pg.style.width=(done/list.length*100)+"%";
+    const st=$("#st-"+mod);if(st)st.textContent=`已作答 ${done}/${list.length}｜答對 ${ok} ⭐`+(done===list.length?(ok===list.length?"　🏆 全對！":"　去錯題本複習吧！"):"");
+  });
+  $("#starN").textContent=stars;
+}
+function resetMod(mod){QUIZ[mod].forEach((q,i)=>delete store.answers[mod+"-"+i]);save();renderQuiz(mod);updateStats();toast("重新開始！加油 💪");}
+function resetAll(){store.answers={};save();Object.keys(QUIZ).forEach(renderQuiz);updateStats();toast("所有題目已重置");}
+function clearWrong(){store.wrong={};save();renderWrong();toast("錯題本清空了");}
+const MODNAME={m1:"🔍 閱讀理解",m2:"🧩 成語情境",m3:"🩺 語病句型",m4:"🎨 修辭"};
+function renderWrong(){
+  const box=$("#wrongBox");
+  const ids=Object.keys(store.wrong);
+  if(!ids.length){box.innerHTML=`<div class="empty"><div class="e">🌈</div>錯題本是空的！<br>去各關卡挑戰，或你已經全部學會了 🎉</div>`;return;}
+  box.innerHTML=`<p><b>共 ${ids.length} 題</b>，再答一次看看：</p>`+ids.map((id,k)=>{const [mod,i]=id.split("-");return `<div style="font-weight:900;color:var(--soft);margin-top:10px">${MODNAME[mod]}</div>`+qCard(mod,+i,QUIZ[mod][+i],k+1,true);}).join("");
+  box.querySelectorAll(".q").forEach(el=>{const [mod,i]=el.dataset.id.split("-");bindCard(el,mod,+i,QUIZ[mod][+i],true);});
+}
+
+Object.keys(QUIZ).forEach(renderQuiz);
+updateStats();
+</script>
+</body>
+</html>
