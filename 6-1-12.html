@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第十二課 少年筆耕｜自學寶典</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff8e7; --card:#ffffff; --ink:#3b2c4a; --soft:#7a6a88;
+  --pink:#ff5fa2; --orange:#ff9f1c; --sun:#ffd23f; --mint:#14c3a2;
+  --sky:#3a86ff; --grape:#8f5cff; --lime:#5fc24f; --bad:#ff4d6d; --good:#16b364;
+  --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --f-display:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --r:22px;
+}
+*{box-sizing:border-box}
+html{font-size:19px}
+@media (min-width:900px){html{font-size:20px}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.75;
+  background-image:radial-gradient(circle at 10% 10%,#ffe3f0 0 120px,transparent 121px),
+  radial-gradient(circle at 90% 30%,#dff4ff 0 160px,transparent 161px),
+  radial-gradient(circle at 20% 85%,#e4fbe9 0 140px,transparent 141px);background-attachment:fixed}
+header{padding:22px 16px 8px;text-align:center}
+.logo{display:inline-flex;align-items:center;gap:14px;background:#fff;border-radius:999px;padding:10px 26px 10px 12px;
+  box-shadow:0 6px 0 #ffd6e8,0 10px 24px rgba(255,95,162,.18)}
+.logo h1{margin:0;font-family:var(--f-display);font-weight:900;font-size:1.7rem;letter-spacing:2px;
+  background:linear-gradient(90deg,var(--pink),var(--orange),var(--grape));-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo small{display:block;font-size:.8rem;color:var(--soft);font-weight:700;letter-spacing:1px}
+.mascot{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+.tabs{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:12px 14px;background:rgba(255,248,231,.92);
+  backdrop-filter:blur(6px);scrollbar-width:thin}
+.tab{flex:0 0 auto;border:3px solid var(--tc);background:#fff;color:var(--ink);font-family:var(--f-body);font-weight:900;font-size:.95rem;
+  padding:8px 16px;border-radius:999px;cursor:pointer;transition:.15s}
+.tab:hover{transform:translateY(-2px)}
+.tab.on{background:var(--tc);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+main{max-width:980px;margin:0 auto;padding:8px 16px 80px}
+.panel{display:none;animation:pop .25s ease}
+.panel.on{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border-radius:var(--r);padding:20px 22px;margin:16px 0;box-shadow:0 6px 0 rgba(59,44,74,.06),0 8px 22px rgba(59,44,74,.07);
+  border-top:8px solid var(--cc,var(--sky))}
+h2{font-family:var(--f-display);font-weight:900;font-size:1.45rem;margin:6px 0 4px}
+h3{font-weight:900;font-size:1.15rem;margin:4px 0 8px}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+@media (max-width:640px){.hero{grid-template-columns:1fr;text-align:center}.hero svg{margin:auto}}
+.bubble{background:#fff4b8;border-radius:18px;padding:12px 16px;position:relative;font-weight:700}
+.pill{display:inline-block;padding:2px 12px;border-radius:999px;font-weight:900;font-size:.82rem;color:#fff;background:var(--pc,var(--sky));margin:2px 4px 2px 0}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.tile{border-radius:18px;padding:14px 16px;background:var(--tb,#f3f0ff);font-weight:500}
+.tile b{font-weight:900}
+.big{font-size:1.15rem;font-weight:900}
+.hl{background:linear-gradient(transparent 55%,#ffe066 55%);font-weight:900}
+.hlp{background:linear-gradient(transparent 55%,#ffc2dc 55%);font-weight:900}
+.hlb{background:linear-gradient(transparent 55%,#bfe0ff 55%);font-weight:900}
+.btn{border:none;border-radius:999px;padding:10px 20px;font-family:var(--f-body);font-weight:900;font-size:1rem;cursor:pointer;color:#fff;
+  background:var(--bc,var(--sky));box-shadow:0 4px 0 rgba(0,0,0,.15);transition:.12s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.btn.ghost{background:#fff;color:var(--ink);border:3px solid var(--bc,var(--sky));box-shadow:none}
+/* timeline */
+.tl{position:relative;padding-left:30px}
+.tl:before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:6px;border-radius:6px;background:linear-gradient(var(--pink),var(--orange),var(--sun),var(--mint),var(--sky),var(--grape))}
+.tl .st{position:relative;margin:0 0 14px;background:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 3px 10px rgba(0,0,0,.06)}
+.tl .st:before{content:"";position:absolute;left:-26px;top:16px;width:16px;height:16px;border-radius:50%;background:#fff;border:5px solid var(--dc,var(--pink))}
+/* paragraphs */
+.para{border-left:8px solid var(--pc2,var(--orange));background:#fffdf6;border-radius:14px;padding:14px 16px;margin:12px 0}
+.para .tag{font-weight:900;color:var(--pc2,var(--orange))}
+details{background:#f2fbff;border-radius:14px;padding:10px 14px;margin-top:10px;border:2px dashed #9cc9ff}
+details summary{cursor:pointer;font-weight:900;color:var(--sky)}
+details[open] summary{margin-bottom:6px}
+/* words */
+.wcard{background:#fff;border-radius:18px;padding:12px;text-align:center;border:3px solid #ffe3f0;cursor:pointer;perspective:600px;min-height:150px;position:relative}
+.wcard .ch{font-size:2.6rem;font-weight:900;line-height:1.2;color:var(--pink)}
+.wcard .zy{font-weight:700;color:var(--grape)}
+.wcard .back{display:none;font-size:.9rem;text-align:left}
+.wcard.flip .front{display:none}.wcard.flip .back{display:block}
+.wcard.flip{border-color:var(--mint);background:#f0fffb}
+table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:16px}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:2px solid #f3ecff}
+th{background:#f3ecff;font-weight:900}
+tr:nth-child(even) td{background:#fffbf3}
+/* quiz */
+.score{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:#fff;border-radius:18px;padding:12px 16px;
+  box-shadow:0 4px 0 rgba(0,0,0,.05);position:sticky;top:64px;z-index:10}
+.bar{flex:1 1 200px;height:16px;background:#f1e9ff;border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--lime),var(--sun));transition:.4s}
+.q{background:#fff;border-radius:20px;padding:16px 18px;margin:14px 0;box-shadow:0 3px 12px rgba(0,0,0,.06);border:3px solid transparent}
+.q.right{border-color:#9be8bd}.q.wrong{border-color:#ffb3c1}
+.q .qh{font-weight:900;font-size:1.08rem;margin-bottom:10px}
+.q .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--qc,var(--sky));color:#fff;font-weight:900;margin-right:8px;font-size:.95rem}
+.ctx{background:#fff7d6;border-radius:12px;padding:10px 14px;margin:6px 0 10px;font-weight:500}
+.opts{display:grid;gap:10px}
+@media (min-width:700px){.opts.two{grid-template-columns:1fr 1fr}}
+.opt{text-align:left;border:3px solid #e9e2f5;background:#fff;border-radius:14px;padding:10px 14px;font-family:var(--f-body);font-size:1rem;cursor:pointer;color:var(--ink);font-weight:500;transition:.12s}
+.opt:hover:not(:disabled){border-color:var(--qc,var(--sky));background:#f6faff}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--good);background:#e8fbf0;font-weight:900}
+.opt.no{border-color:var(--bad);background:#fff0f3;text-decoration:line-through}
+.fb{display:none;margin-top:12px;border-radius:14px;padding:12px 14px;background:#f4f9ff}
+.fb.show{display:block}
+.fb .ev{margin-top:6px;background:#fff;border-radius:10px;padding:8px 12px;border-left:6px solid var(--sun)}
+.lv{font-size:.78rem;font-weight:900;padding:2px 10px;border-radius:999px;color:#fff;margin-left:6px;vertical-align:middle}
+textarea{width:100%;min-height:110px;border:3px solid #e9e2f5;border-radius:14px;padding:10px 12px;font-family:var(--f-body);font-size:1rem;color:var(--ink);resize:vertical}
+textarea:focus{outline:none;border-color:var(--pink)}
+.scaf{background:#fff0f7;border-radius:14px;padding:12px 16px;font-weight:700;white-space:pre-line}
+.burst{position:fixed;pointer-events:none;font-size:1.8rem;z-index:99;animation:fly 1s ease-out forwards}
+@keyframes fly{to{transform:translateY(-120px) scale(1.4);opacity:0}}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 20px;border-radius:999px;font-weight:900;opacity:0;transition:.3s;z-index:100}
+.toast.show{opacity:1}
+.mod{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:12px 14px;cursor:pointer;border:3px solid var(--mc);transition:.15s}
+.mod:hover{transform:translateY(-3px)}
+.mod .ic{font-size:2rem}
+.mod .mb{flex:1}
+.mod .mb .bar{height:10px;margin-top:4px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flow span{background:#fff;border:3px solid var(--fc,var(--pink));border-radius:14px;padding:6px 12px;font-weight:900}
+.flow em{font-style:normal;font-weight:900;color:var(--soft)}
+footer{text-align:center;color:var(--soft);font-size:.85rem;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <svg class="mascot" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+      <g transform="rotate(-18 32 32)">
+        <rect x="20" y="6" width="24" height="40" rx="6" fill="#ffd23f" stroke="#3b2c4a" stroke-width="2.5"/>
+        <rect x="20" y="6" width="24" height="8" rx="4" fill="#ff5fa2" stroke="#3b2c4a" stroke-width="2.5"/>
+        <path d="M20 46 L32 60 L44 46 Z" fill="#ffe2b8" stroke="#3b2c4a" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M29 56 L32 60 L35 56 Z" fill="#3b2c4a"/>
+        <circle cx="27" cy="27" r="2.6" fill="#3b2c4a"/><circle cx="37" cy="27" r="2.6" fill="#3b2c4a"/>
+        <circle cx="24" cy="32" r="2.4" fill="#ff8fbf"/><circle cx="40" cy="32" r="2.4" fill="#ff8fbf"/>
+        <path d="M28 33 Q32 37 36 33" stroke="#3b2c4a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <div><h1>少年筆耕</h1><small>六上第十二課｜筆筆陪你自學 ✨</small></div>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="tab on" data-tab="home" style="--tc:var(--pink)">🏠 重點總覽</button>
+  <button class="tab" data-tab="text" style="--tc:var(--orange)">📜 課文精讀</button>
+  <button class="tab" data-tab="words" style="--tc:var(--mint)">🔤 生字語詞</button>
+  <button class="tab" data-tab="m1" style="--tc:var(--sky)">🔍 閱讀理解</button>
+  <button class="tab" data-tab="m2" style="--tc:var(--orange)">🧩 成語情境</button>
+  <button class="tab" data-tab="m3" style="--tc:var(--grape)">🩺 語病句型</button>
+  <button class="tab" data-tab="m4" style="--tc:var(--lime)">🎨 修辭</button>
+  <button class="tab" data-tab="m5" style="--tc:var(--pink)">✏️ 寫作</button>
+  <button class="tab" data-tab="wrong" style="--tc:var(--bad)">📕 錯題本</button>
+</nav>
+
+<main>
+
+<!-- ================= HOME ================= -->
+<section class="panel on" id="home">
+  <div class="card" style="--cc:var(--pink)">
+    <div class="hero">
+      <svg width="120" height="120" viewBox="0 0 64 64" aria-hidden="true" class="mascot">
+        <circle cx="32" cy="32" r="30" fill="#fff0f7"/>
+        <g transform="rotate(-12 32 32) translate(0 2)">
+          <rect x="22" y="8" width="20" height="34" rx="5" fill="#ffd23f" stroke="#3b2c4a" stroke-width="2"/>
+          <rect x="22" y="8" width="20" height="7" rx="3.5" fill="#ff5fa2" stroke="#3b2c4a" stroke-width="2"/>
+          <path d="M22 42 L32 54 L42 42 Z" fill="#ffe2b8" stroke="#3b2c4a" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M29.5 51 L32 54 L34.5 51 Z" fill="#3b2c4a"/>
+          <circle cx="28" cy="25" r="2.2" fill="#3b2c4a"/><circle cx="36" cy="25" r="2.2" fill="#3b2c4a"/>
+          <path d="M29 30 Q32 33 35 30" stroke="#3b2c4a" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <div>
+        <h2>嗨！我是筆筆 ✏️</h2>
+        <div class="bubble">這一課講的是一支「深夜偷偷寫字的筆」的故事。<br>跟著我：先看重點 → 讀課文 → 背生字 → 做題目，錯的題目會自動收進「錯題本」喔！</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="--cc:var(--orange)">
+    <h2>📌 一分鐘認識這一課</h2>
+    <div class="grid g2">
+      <div class="tile" style="--tb:#fff1df"><b>📚 出處</b><br>改寫自義大利作家 <span class="hl">亞米契斯</span> 的《<span class="hl">愛的教育</span>》。全書是十歲男孩恩利科的日記，這篇是他記下老師講的故事。</div>
+      <div class="tile" style="--tb:#e9f4ff"><b>📝 文體</b><br><span class="hlb">記敘文本（小說）</span><br>單元四「文學之窗」的最後一課。</div>
+      <div class="tile" style="--tb:#ffe9f3"><b>💡 主旨</b><br>成長需要親情陪伴，<span class="hlp">孩子也能體諒父母辛勞，盡一己之力。</span>（父子互相關愛、彼此體諒）</div>
+      <div class="tile" style="--tb:#e7fbef"><b>🎯 學習重點</b><br>① 讀懂人物對<b>同一事件</b>的不同觀點<br>② 用「<b>摹寫畫面</b>」當文章結尾<br>③ 連結自己的經驗，想想親子怎麼溝通</div>
+    </div>
+  </div>
+
+  <div class="card" style="--cc:var(--sun)">
+    <h2>📖 故事大意（背下來！）</h2>
+    <p class="big" style="font-weight:700">敘里奧家生活<span class="hl">拮据</span>，爸爸兼職<span class="hl">抄寫訂單</span>，卻因重視課業不讓兒子幫忙。敘里奧擔心爸爸太累，<span class="hlp">每晚偷偷模仿筆跡幫忙抄寫</span>，睡眠不足而打瞌睡，被爸爸<span class="hlb">誤會、責備</span>。最後爸爸發現真相，<span class="hlp">懊悔又心疼</span>，陪著他度過一夜。</p>
+  </div>
+
+  <div class="card" style="--cc:var(--mint)">
+    <h2>🗺️ 故事結構（起承轉合）</h2>
+    <div class="tl">
+      <div class="st" style="--dc:var(--pink)"><span class="pill" style="--pc:var(--pink)">背景</span> 12歲的敘里奧是長子，爸爸是<b>鐵路局員工</b>，家裡窮，但爸爸很重視他的課業。</div>
+      <div class="st" style="--dc:var(--orange)"><span class="pill" style="--pc:var(--orange)">開始</span> 爸爸兼職抄訂單（<b>500張＝3個銅幣</b>）。敘里奧想幫忙，爸爸說「學業比訂單更重要」而拒絕。</div>
+      <div class="st" style="--dc:var(--sun)"><span class="pill" style="--pc:#e0a800">發展①</span> 夜裡偷偷模仿筆跡抄了<b>170張（值1個銅幣）</b>。爸爸沒發現，還高興的說「你爸爸還沒老呢！」</div>
+      <div class="st" style="--dc:var(--mint)"><span class="pill" style="--pc:var(--mint)">發展②</span> 爸爸說「<b>燈油</b>突然用多了」，敘里奧一陣緊張，幸好沒被發現。</div>
+      <div class="st" style="--dc:var(--sky)"><span class="pill" style="--pc:var(--sky)">發展③</span> 睡不夠、複習時<b>打瞌睡</b>，被爸爸責備「判若兩人」。他不辯解，覺得不幫忙就像偷用了家裡的錢。</div>
+      <div class="st" style="--dc:var(--grape)"><span class="pill" style="--pc:var(--grape)">高潮</span> 兩個月後，書掉到地上「啪」一聲，爸爸站到他身後，看著<b>不停滑動的筆尖</b>，終於明白真相，充滿<b>懊悔和慈愛</b>。</div>
+      <div class="st" style="--dc:var(--pink)"><span class="pill" style="--pc:var(--pink)">結局</span> 爸爸抱他上床。早晨醒來，<b>一頭白髮</b>靠在床沿，爸爸把額頭貼著他的胸口<b>酣睡</b>。</div>
+    </div>
+  </div>
+
+  <div class="card" style="--cc:var(--grape)">
+    <h2>💗 兩人的心情變化（超常考）</h2>
+    <h3>👦 敘里奧</h3>
+    <div class="flow" style="--fc:var(--pink)"><span>心疼爸爸</span><em>→</em><span>既歡喜又恐懼</span><em>→</em><span>受到鼓舞</span><em>→</em><span>緊張</span><em>→</em><span>難過、煎熬</span><em>→</em><span>心如刀割</span><em>→</em><span>被發現：驚嚇</span><em>→</em><span>安心熟睡</span></div>
+    <h3 style="margin-top:14px">👨 爸爸</h3>
+    <div class="flow" style="--fc:var(--sky)"><span>寄予厚望</span><em>→</em><span>高興（以為自己沒老）</span><em>→</em><span>困惑（燈油）</span><em>→</em><span>生氣責備</span><em>→</em><span>失望冷淡</span><em>→</em><span>懊悔與慈愛</span></div>
+  </div>
+
+  <div class="card" style="--cc:var(--sky)">
+    <h2>👀 觀點大不同：同一件事，兩種想法</h2>
+    <p>事件：<b>敘里奧想幫忙抄寫訂單</b></p>
+    <div class="grid g2">
+      <div class="tile" style="--tb:#e9f4ff">👨 <b>爸爸的觀點</b><br>「孩子的學業比訂單更重要，學習時間不能被剝奪。」</div>
+      <div class="tile" style="--tb:#ffe9f3">👦 <b>敘里奧的觀點</b><br>「爸爸年紀大了很辛苦，我長大了，要為家裡出一分力！」</div>
+    </div>
+    <p style="margin-bottom:0">🔑 <b>誤會怎麼來的？</b>兩人都<span class="hl">只看到表面</span>（爸爸只看到兒子打瞌睡，就以為他偷懶），沒有<span class="hl">問清楚原因、好好溝通</span>。</p>
+  </div>
+
+  <div class="card" style="--cc:var(--lime)">
+    <h2>🏆 我的闖關進度</h2>
+    <div class="grid g2" id="progress"></div>
+    <div style="margin-top:14px;text-align:center"><button class="btn" style="--bc:var(--pink)" onclick="startMix()">🎲 隨機抽 10 題綜合測驗</button></div>
+    <div id="mix"></div>
+  </div>
+</section>
+
+<!-- ================= TEXT ================= -->
+<section class="panel" id="text">
+  <div class="card" style="--cc:var(--orange)">
+    <h2>📜 課文精讀：七個意義段</h2>
+    <p>每一段先看「重點」，再按「🤔 想一想」測自己。<span class="hl">黃色</span>＝課文關鍵句，<span class="hlp">粉紅</span>＝心情。</p>
+  </div>
+  <div id="paras"></div>
+  <div class="card" style="--cc:var(--sky)">
+    <h2>🧭 句型整理（課本語句練習）</h2>
+    <table>
+      <tr><th>句型</th><th>種類</th><th>課文例句（重點）</th></tr>
+      <tr><td><b>為了……</b></td><td>目的複句</td><td>為了增加收入，最近爸爸兼職工作。</td></tr>
+      <tr><td><b>一面……一面……</b></td><td>並列複句</td><td>他一面寫一面側耳細聽動靜。</td></tr>
+      <tr><td><b>當……才……</b></td><td>條件複句</td><td>當寫到一百七十張……才停筆熄了燈。</td></tr>
+      <tr><td><b>……所以……</b></td><td>因果複句</td><td>幸好爸爸沒多說什麼，所以他還是一直做下去。</td></tr>
+      <tr><td><b>只要……一定……</b></td><td>條件複句</td><td>只要爸爸能再愛我，我一定好好用功。</td></tr>
+      <tr><td><b>既……又有些……</b></td><td>並列短語</td><td>心裡既歡喜又有些恐懼。</td></tr>
+      <tr><td><b>無限的……和……</b></td><td>程度短語</td><td>無限的懊悔和慈愛。</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ================= WORDS ================= -->
+<section class="panel" id="words">
+  <div class="card" style="--cc:var(--mint)">
+    <h2>🔤 生字卡（點卡片翻面）</h2>
+    <p>正面：字＋注音；背面：部首筆畫、造詞、<b>易混字</b>。</p>
+    <div class="grid g3" id="wcards"></div>
+  </div>
+  <div class="card" style="--cc:var(--orange)">
+    <h2>📗 重要語詞</h2>
+    <table id="vocab"><tr><th style="width:28%">語詞</th><th>意思／例句</th></tr></table>
+  </div>
+  <div class="card" style="--cc:var(--pink)">
+    <h2>⚠️ 易錯字大集合</h2>
+    <div class="grid g2">
+      <div class="tile" style="--tb:#ffe9f3"><b>ㄅㄧㄢˋ 四兄弟</b><br>言字旁<b>辯</b>：用嘴說 → 辯解、辯論<br>刀字旁<b>辨</b>：用眼分 → 辨認、辨別<br>力字旁<b>辦</b>：出力做 → 辦公、辦法<br>瓜字旁<b>瓣</b>：花瓣、橘瓣</div>
+      <div class="tile" style="--tb:#e9f4ff"><b>讀音陷阱</b><br>拮据 ㄐㄧㄝˊ <b>ㄐㄩ</b>（不是ㄐㄩˋ）<br>一臂之力 ㄅㄧˋ（不是ㄅㄟˋ）<br>啜泣 <b>ㄔㄨㄛˋ</b>（不唸ㄓㄨㄛˋ）<br>長吁短嘆 ㄒㄩ（不唸ㄩ）</div>
+      <div class="tile" style="--tb:#e7fbef"><b>形近字</b><br>躡（足）手躡腳 ↔ 攝（手）取<br>撫（手）摸 ↔ 嫵（女）媚<br>酣（酉）睡 ↔ 甜（舌）蜜<br>徒（彳）然 ↔ 遷徙（彳）多一筆</div>
+      <div class="tile" style="--tb:#fff1df"><b>隨堂卷改錯</b><br>安<s>無</s>→安<b>撫</b>｜哭<s>企</s>→哭<b>泣</b><br><s>欬</s>嗽→<b>咳</b>嗽｜<s>叟</s>弱→<b>瘦</b>弱<br><s>奧誨</s>→<b>懊悔</b></div>
+    </div>
+  </div>
+  <div class="card" style="--cc:var(--sky)">
+    <h2>🎮 字音字形小測驗</h2>
+    <div id="qwq"></div>
+  </div>
+</section>
+
+<!-- ================= M1 ================= -->
+<section class="panel" id="m1">
+  <div class="card" style="--cc:var(--sky)">
+    <h2>🔍 模組一｜閱讀理解</h2>
+    <div class="bubble">💡 秘訣：<b>答案一定在文章裡，不在腦袋裡！</b>每題答完都會告訴你「證據在第幾段」。</div>
+    <p style="margin-bottom:0"><span class="lv" style="background:var(--mint)">表層</span> 直接找資訊　<span class="lv" style="background:var(--orange)">推論</span> 連結兩段以上　<span class="lv" style="background:var(--grape)">評鑑</span> 判斷主旨與寫法</p>
+  </div>
+  <div id="qm1"></div>
+  <div class="card" style="--cc:var(--grape)">
+    <h2>✍️ 問答題（先自己寫，再看參考答案）</h2>
+    <div id="open1"></div>
+  </div>
+</section>
+
+<!-- ================= M2 ================= -->
+<section class="panel" id="m2">
+  <div class="card" style="--cc:var(--orange)">
+    <h2>🧩 模組二｜成語情境判斷</h2>
+    <div class="bubble">💡 秘訣：不只要知道意思，還要放進<b>對的情境</b>。先圈出情境裡的「關鍵動作或感覺」，再找相配的成語！</div>
+    <table style="margin-top:12px">
+      <tr><th>成語／四字詞</th><th>意思</th><th>小心！</th></tr>
+      <tr><td>躡手躡腳</td><td>放輕手腳、小心不敢出聲</td><td>重點是「輕、小聲」</td></tr>
+      <tr><td>判若兩人</td><td>容貌舉止前後完全不同</td><td>同一個人「變了」</td></tr>
+      <tr><td>固執己見</td><td>堅持自己的意見，不肯變通</td><td>帶有負面意思</td></tr>
+      <tr><td>一臂之力</td><td>從旁給予的幫助</td><td>常說「助他一臂之力」</td></tr>
+      <tr><td>心如刀割</td><td>內心痛苦像被刀割</td><td>是心痛，不是身體痛</td></tr>
+      <tr><td>情不自禁</td><td>感情激動，無法控制自己</td><td>「忍不住」做某事</td></tr>
+      <tr><td>氣喘吁吁</td><td>大聲喘氣、呼吸急促</td><td>≠ 長吁短嘆（嘆氣、憂愁）</td></tr>
+      <tr><td>叫苦連天</td><td>不斷喊苦、抱怨辛苦</td><td>一直「喊」出來</td></tr>
+      <tr><td>年事已高</td><td>年紀已經很大</td><td>≠ 寶刀未老（老了仍很厲害）</td></tr>
+      <tr><td>渾身無力</td><td>全身沒有力氣</td><td>累、病的時候用</td></tr>
+    </table>
+  </div>
+  <div id="qm2"></div>
+</section>
+
+<!-- ================= M3 ================= -->
+<section class="panel" id="m3">
+  <div class="card" style="--cc:var(--grape)">
+    <h2>🩺 模組三｜語病句型結構</h2>
+    <div class="bubble">💡 秘訣：找出句子裡「<b>多餘的字</b>」和「<b>配錯的關聯詞</b>」，說得出錯在哪才算真的會！</div>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="tile" style="--tb:#f3ecff"><b>① 關聯詞誤用</b><br>✗ 為了增加收入，<s>所以</s>爸爸兼職。<br>✓ 為了增加收入，爸爸兼職。</div>
+      <div class="tile" style="--tb:#ffe9f3"><b>② 語意重複</b><br>✗ <s>大約</s>抄了一百張<s>左右</s><br>✓ 大約抄了一百張</div>
+      <div class="tile" style="--tb:#e9f4ff"><b>③ 成分殘缺（缺主詞）</b><br>✗ <s>透過</s>這個故事，<s>讓</s>我明白……<br>✓ 這個故事讓我明白……</div>
+      <div class="tile" style="--tb:#e7fbef"><b>④ 搭配不當</b><br>✗ 臉色越來越<s>提高</s><br>✓ 臉色越來越<b>蒼白</b></div>
+    </div>
+    <p><b>關聯詞好朋友：</b>只要……<b>就／一定</b>｜只有……<b>才</b>｜雖然……<b>但是／仍</b>｜因為……<b>所以</b>｜不但……<b>而且</b></p>
+  </div>
+  <div id="qm3"></div>
+  <div class="card" style="--cc:var(--pink)">
+    <h2>🔧 語病拆句：改寫練習</h2>
+    <div id="open3"></div>
+  </div>
+</section>
+
+<!-- ================= M4 ================= -->
+<section class="panel" id="m4">
+  <div class="card" style="--cc:var(--lime)">
+    <h2>🎨 模組四｜修辭（畫面＋情緒）</h2>
+    <div class="bubble">💡 秘訣：先把文字變成<b>畫面</b>，再從畫面讀出<b>情緒</b>！</div>
+    <table style="margin-top:12px">
+      <tr><th>修辭</th><th>課文句子</th><th>帶來的感覺</th></tr>
+      <tr><td><span class="pill" style="--pc:var(--sky)">摹寫・聽覺</span></td><td>發出「啪」的聲響，嚇了自己一大跳</td><td>安靜深夜裡的聲音，讓人跟著緊張</td></tr>
+      <tr><td><span class="pill" style="--pc:var(--pink)">摹寫・視覺</span></td><td>看見一頭白髮靠在床沿上……正在酣睡</td><td>白髮＝爸爸老了、辛苦；畫面溫暖又心疼</td></tr>
+      <tr><td><span class="pill" style="--pc:var(--orange)">轉化（擬虛為實）</span></td><td>他硬是把真相吞回去</td><td>「真相」看不見，卻像東西被吞下，寫出忍住委屈</td></tr>
+      <tr><td><span class="pill" style="--pc:var(--grape)">譬喻（明喻）</span></td><td>不幫忙，就好像偷用了一個銅幣</td><td>強調他的罪惡感和內心煎熬</td></tr>
+      <tr><td><span class="pill" style="--pc:var(--mint)">類疊</span></td><td>原諒我！原諒我！</td><td>重複強調急切、愧疚</td></tr>
+      <tr><td><span class="pill" style="--pc:var(--bad)">感嘆</span></td><td>是我對不起你呀！</td><td>爸爸強烈的懊悔</td></tr>
+    </table>
+    <h3 style="margin-top:14px">🖐️ 五感摹寫小卡</h3>
+    <div class="flow"><span style="--fc:var(--pink)">👁️ 視覺：顏色、樣子</span><span style="--fc:var(--sky)">👂 聽覺：聲音</span><span style="--fc:var(--grape)">👃 嗅覺：氣味</span><span style="--fc:var(--orange)">👅 味覺：味道</span><span style="--fc:var(--mint)">✋ 觸覺：冷熱軟硬</span></div>
+  </div>
+  <div id="qm4"></div>
+  <div class="card" style="--cc:var(--sun)">
+    <h2>🖼️ 修辭效果分析（用鷹架回答）</h2>
+    <div class="scaf">這句話用了【　　】修辭。
+畫面：我看到了＿＿＿＿
+情緒：這讓我感覺＿＿＿＿
+作者想強調的是＿＿＿＿</div>
+    <div id="open4"></div>
+  </div>
+</section>
+
+<!-- ================= M5 ================= -->
+<section class="panel" id="m5">
+  <div class="card" style="--cc:var(--pink)">
+    <h2>✏️ 模組五｜寫作整合</h2>
+    <div class="grid g3">
+      <div class="tile" style="--tb:#ffe9f3"><b>① 加感覺（五感）</b><br>✗ 我很累<br>✓ 眼皮像掛了鉛塊，一直往下垂</div>
+      <div class="tile" style="--tb:#e9f4ff"><b>② 加畫面</b><br>✗ 爸爸睡著了<br>✓ 一頭白髮靠在床沿，額頭貼著我的胸口</div>
+      <div class="tile" style="--tb:#e7fbef"><b>③ 加心情轉折</b><br>一開始……→後來……→最後我發現……</div>
+    </div>
+    <p style="margin-bottom:0">📝 寫的內容會自動暫存在這台裝置的瀏覽器裡（換電腦就看不到喔）。</p>
+  </div>
+  <div id="write"></div>
+</section>
+
+<!-- ================= WRONG ================= -->
+<section class="panel" id="wrong">
+  <div class="card" style="--cc:var(--bad)">
+    <h2>📕 我的錯題本</h2>
+    <p>做錯的題目會自動來這裡。再答對一次，它就會「畢業」離開！</p>
+    <button class="btn ghost" style="--bc:var(--bad)" onclick="clearWrong()">🧹 清空錯題本</button>
+  </div>
+  <div id="qwrong"></div>
+</section>
+
+</main>
+<footer>第十二課〈少年筆耕〉自學寶典｜題目依課本、習作與隨堂卷重點整理</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- storage (safe) ---------- */
+const KEY='l12_shaonian_v1';
+let store={};
+try{store=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){store={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
+store.ans=store.ans||{}; store.wrong=store.wrong||{}; store.txt=store.txt||{};
+
+/* ---------- content ---------- */
+const PARAS=[
+ {t:'意義段一｜背景',c:'var(--pink)',p:'第1段',
+  s:'敘里奧<b>十二歲</b>，是家中<b>長子</b>。爸爸是<span class="hl">鐵路局員工</span>。家裡人口多、<span class="hl">生活拮据</span>，但爸爸仍<b>疼愛有加</b>，對敘里奧的課業<b>絲毫不放鬆</b>。',
+  q:'從這一段可以看出爸爸是怎樣的人？',a:'疼愛孩子、很重視孩子課業、管教嚴格的人。'},
+ {t:'意義段二｜開始',c:'var(--orange)',p:'第2～5段',
+  s:'<b>為了增加收入</b>，爸爸兼職替雜誌社<span class="hl">抄寫訂單</span>，<b>每五百張賺三個銅幣</b>。可是爸爸<b>年事已高</b>，累得<b>叫苦連天</b>。敘里奧說「爸爸，我來替你寫吧！」爸爸卻說：<span class="hl">「你的學業比訂單更重要」</span>。敘里奧不再<b>固執己見</b>，但<span class="hlp">心中已產生了想法</span>。',
+  q:'「心中已產生了想法」是什麼想法？',a:'偷偷在晚上幫爸爸抄寫訂單（為後面的情節埋下伏筆）。'},
+ {t:'意義段三｜發展①',c:'#e0a800',p:'第6～7段',
+  s:'當晚等爸爸睡了，他<b>躡手躡腳</b>走進書房，點上油燈，<b>模仿爸爸的筆跡</b>抄寫，心裡<span class="hlp">既歡喜又有些恐懼</span>。他<b>一面寫一面側耳細聽動靜</b>，寫到<span class="hl">一百七十張（值一個銅幣）</span>才停筆。第二天爸爸開心的說：<span class="hl">「你爸爸還沒老呢！」</span>以為自己比平常多做了三分之一。這次成功<span class="hlp">大大的鼓舞了敘里奧</span>。',
+  q:'為什麼他「既歡喜又有些恐懼」？',a:'歡喜：能替爸爸分擔工作。恐懼：怕被爸爸發現而責怪他。'},
+ {t:'意義段四｜發展②',c:'var(--mint)',p:'第8～9段',
+  s:'好幾天過去，爸爸什麼也沒發現。只有一次晚餐時，爸爸困惑的說：<span class="hl">「奇怪！近來燈油突然用多了。」</span>敘里奧<span class="hlp">心裡一陣緊張</span>，幸好爸爸沒多說，<b>所以</b>他一直做下去。',
+  q:'燈油用多了，爸爸為什麼沒懷疑敘里奧？',a:'爸爸先入為主，以為是自己工作效率變高；而且敘里奧掩飾得很好。'},
+ {t:'意義段五｜發展③',c:'var(--sky)',p:'第10～13段',
+  s:'敘里奧每晚睡不好，早上<b>渾身無力</b>，複習功課時總<b>打瞌睡</b>。爸爸擊掌吼叫，責備他「和從前<span class="hl">判若兩人</span>……你讓我太失望了！」他很難過，但<b>為了助爸爸一臂之力</b>，<span class="hl">硬是把真相吞回去，不做辯解</span>。他知道該停了，可是覺得不幫忙<span class="hl">就好像偷用了一個銅幣</span>，<span class="hlp">內心煎熬</span>，無法停息。',
+  q:'被誤會了，敘里奧為什麼不解釋？',a:'因為他想繼續偷偷幫爸爸抄寫，減輕爸爸的負擔；說出來就不能幫了。'},
+ {t:'意義段六｜高潮',c:'var(--grape)',p:'第14～17段',
+  s:'兩個月後，媽媽擔心他愈來愈<b>消瘦</b>，爸爸卻說他「現在完全變了」，敘里奧<span class="hlp">心如刀割</span>。他下定決心停止，但決心仍是<b>徒然</b>。夜裡又<b>情不自禁</b>起床抄寫，不小心碰落書本發出<span class="hl">「啪」</span>的聲響。爸爸已站在他身後，看著<span class="hl">在紙上不停滑動的筆尖，頓時恍然，胸中充滿了無限的懊悔和慈愛</span>。爸爸用顫抖的手抱住他，發出<b>啜泣</b>聲，敘里奧急忙說：「原諒我！原諒我！」',
+  q:'哪一句最能寫出爸爸發現真相時的心情？',a:'「爸爸看著在紙上不停滑動的筆尖，頓時恍然，胸中充滿了無限的懊悔和慈愛。」'},
+ {t:'意義段七｜結局',c:'var(--pink)',p:'第18～19段',
+  s:'爸爸含著淚說：<span class="hl">「我全明白了！孩子，是我對不起你呀！」</span>心疼的把他抱到床上，<b>氣喘吁吁</b>的撫摸他，想親眼看著他睡。早晨醒來，敘里奧看見<span class="hl">一頭白髮靠在床沿上</span>——爸爸把額頭貼近他的胸口，正在<b>酣睡</b>，就這樣度過了一夜。',
+  q:'作者用「一頭白髮靠在床沿」的畫面當結尾，有什麼好處？',a:'用視覺摹寫留下清楚的畫面：白髮寫出爸爸年老辛苦，靠著兒子睡著寫出父愛與和解，讓讀者印象深刻、感動又回味。'}
+];
+
+const WORDS=[
+ ['拮','ㄐㄧㄝˊ','手／6／9','拮据','結：結合'],
+ ['据','ㄐㄩ','手／8／11','拮据','據：根據（不同字）'],
+ ['抄','ㄔㄠ','手／4／7','抄寫、抄錄','吵：吵鬧｜砂：砂糖'],
+ ['躡','ㄋㄧㄝˋ','足／18／25','躡手躡腳、躡足','攝：攝取'],
+ ['仿','ㄈㄤˇ','人／4／6','模仿、仿效','訪：拜訪｜防：防備'],
+ ['昨','ㄗㄨㄛˊ','日／5／9','昨天、昨夜','炸：炸彈｜作：作業'],
+ ['熬','ㄠˊ','火／11／15','煎熬、熬夜','傲：孤傲'],
+ ['咳','ㄎㄜˊ','口／6／9','咳嗽、止咳','該：應該｜孩：孩童'],
+ ['瘦','ㄕㄡˋ','疒／10／15','消瘦、瘦弱','搜：搜尋'],
+ ['辯','ㄅㄧㄢˋ','辛／14／21','辯解、爭辯','辨／辦／瓣'],
+ ['憊','ㄅㄟˋ','心／12／16','疲憊、困憊','備：準備'],
+ ['徒','ㄊㄨˊ','彳／7／10','徒然、徒步','徙：遷徙'],
+ ['啜','ㄔㄨㄛˋ','口／8／11','啜泣、啜飲','綴：點綴'],
+ ['懊','ㄠˋ','心／13／16','懊悔、懊惱','奧：奧妙'],
+ ['悔','ㄏㄨㄟˇ','心／7／10','懊悔、後悔','海：海洋｜誨：教誨'],
+ ['泣','ㄑㄧˋ','水／5／8','啜泣、哭泣','垃：垃圾'],
+ ['撫','ㄈㄨˇ','手／12／15','撫摸、安撫','嫵：嫵媚'],
+ ['吁','ㄒㄩ','口／3／6','氣喘吁吁','汙：汙染'],
+ ['酣','ㄏㄢ','酉／5／12','酣睡、酣眠','甜：甜蜜']
+];
+
+const VOCAB=[
+ ['拮据','經濟困難、境況窘迫。<br>例：家中生活拮据，爸爸只好兼職賺錢。'],
+ ['抄寫','照原文書寫下來。'],
+ ['叫苦連天','不斷喊苦、發出痛苦的叫喊。'],
+ ['固執己見','堅持自己的意見，不肯變通。'],
+ ['躡手躡腳','放輕手腳，行動小心而不敢聲張。'],
+ ['模仿','仿照、仿效。'],
+ ['判若兩人','容貌舉止前後完全不同，好像兩個人。'],
+ ['一臂之力','比喻從旁給予的幫助。'],
+ ['辯解','解釋事實或理由。'],
+ ['疲憊','極為疲勞困倦。'],
+ ['煎熬','內心受折磨而焦急痛苦。'],
+ ['消瘦','身體變瘦、變虛弱。'],
+ ['心如刀割','內心痛苦得像被刀割一樣。'],
+ ['徒然','白費、沒有用。'],
+ ['情不自禁','感情激動得無法控制自己。'],
+ ['懊悔','做錯事後深深後悔。'],
+ ['啜泣','低聲的哭泣。'],
+ ['氣喘吁吁','大聲喘氣、呼吸急促的樣子。'],
+ ['撫摸','用手輕輕的觸摸。'],
+ ['酣睡','睡得很熟、很香。'],
+ ['延伸：骨瘦如柴','瘦到骨頭都露出來，像木柴一樣。'],
+ ['延伸：長吁短嘆','一直嘆氣，形容非常憂愁。']
+];
+
+/* 題目：q 題目, o 選項(第一個是正確答案, 顯示時會打亂), w 解析, e 證據, lv 層次, c 情境 */
+const Q={
+wq:[
+ {q:'「拮据」的正確讀音是？',o:['ㄐㄧㄝˊ ㄐㄩ','ㄐㄧㄝˊ ㄐㄩˋ','ㄐㄧˊ ㄐㄩ','ㄐㄧㄝˋ ㄐㄩˋ'],w:'「据」在「拮据」裡唸一聲 ㄐㄩ。'},
+ {q:'下列「　」中的讀音，哪一個正確？',o:['「啜」泣：ㄔㄨㄛˋ','一「臂」之力：ㄅㄟˋ','模「仿」：ㄈㄤˊ','長「吁」短嘆：ㄩ'],w:'臂唸ㄅㄧˋ、仿唸ㄈㄤˇ、吁唸ㄒㄩ。（隨堂卷考題）'},
+ {q:'「ㄅㄢˋ公室／ㄅㄧㄢˋ論／ㄅㄧㄢˋ別」依序是？',o:['辦／辯／辨','辨／辯／辦','辯／辦／辨','辦／辨／辯'],w:'出力做事用「辦」，用嘴說用「辯」，用眼分辨用「辨」。'},
+ {q:'「她輕輕的安ㄈㄨˇ哭ㄑㄧˋ的妹妹」應寫成？',o:['安撫、哭泣','安無、哭泣','安撫、哭企','安嫵、哭泣'],w:'撫：用手（手部）；泣：有眼淚（水部）。'},
+ {q:'「爺爺整天ㄎㄜˊ嗽，身體越來越ㄕㄡˋ弱」應寫成？',o:['咳嗽、瘦弱','欬嗽、瘦弱','咳嗽、叟弱','孩嗽、搜弱'],w:'咳是口部；瘦是疒部（生病的「病」字頭）。'},
+ {q:'「他對自己犯的錯感到ㄠˋ ㄏㄨㄟˇ」應寫成？',o:['懊悔','奧誨','懊誨','傲悔'],w:'懊、悔都是心部，跟心情有關。'},
+ {q:'「躡手躡腳」的「躡」是什麼部首？',o:['足部','手部','耳部','身部'],w:'跟走路有關，所以是「足」部，共 25 畫。'}
+],
+m1:[
+ {lv:'表層',q:'敘里奧的爸爸「正職」是做什麼工作？',o:['鐵路局員工','雜誌社員工','學校老師','書店老闆'],w:'抄寫訂單是「兼職」，是替雜誌社做的；正職是鐵路局員工。',e:'第1段：「他的爸爸是一名鐵路局員工。」'},
+ {lv:'表層',q:'爸爸兼職抄寫訂單，可以賺多少錢？',o:['每五百張訂單賺三個銅幣','每一百張訂單賺三個銅幣','每五百張訂單賺一個銅幣','每抄一張賺一個銅幣'],w:'記住「500張 → 3個銅幣」，所以170張大約值1個銅幣。',e:'第2段：「每五百張訂單可賺三個銅幣。」'},
+ {lv:'表層',q:'敘里奧第一次偷偷抄寫，寫到多少張才停筆？',o:['一百七十張','一百張','三百張','五百張'],w:'一百七十張「算起來值一個銅幣」，他才停筆熄燈。',e:'第6段：「當寫到一百七十張，算起來值一個銅幣，才停筆熄了燈。」'},
+ {lv:'表層',q:'晚餐時，爸爸說了哪件事，讓敘里奧「心裡一陣緊張」？',o:['燈油突然用多了','訂單的筆跡不一樣','訂單少了好幾張','墨水突然用完了'],w:'晚上抄寫要點油燈，燈油用多了差點露出馬腳。',e:'第9段：「奇怪！近來燈油突然用多了。」'},
+ {lv:'推論',q:'敘里奧第一次抄寫時「心裡既歡喜又有些恐懼」，原因是？',o:['能替爸爸分擔工作而歡喜，又怕被發現被責怪而恐懼','能賺錢買玩具而歡喜，又怕油燈太暗而恐懼','能熬夜不睡而歡喜，又怕作業寫不完而恐懼','能模仿爸爸筆跡而歡喜，又怕寫錯字而恐懼'],w:'要連結第4段（爸爸拒絕他幫忙）和第6段（偷偷寫）：做了爸爸不准的事，所以會害怕。',e:'第4段爸爸說「我不願剝奪你的時間」→第6段「心裡既歡喜又有些恐懼」'},
+ {lv:'推論',q:'第二天爸爸拍著敘里奧的肩說：「你爸爸還沒老呢！」他為什麼這麼說？',o:['他以為一晚多做三分之一是自己的功勞','他發現兒子幫忙，故意開玩笑','他想鼓勵兒子要好好用功','他剛換了一盞比較亮的油燈'],w:'爸爸不知道兒子幫忙，以為自己手還俐落、眼力還好。這是「誤會」的開始。',e:'第7段：「昨晚工作三小時裡，比平常多做三分之一。手還很俐落……」'},
+ {lv:'推論',q:'爸爸發現燈油用多了，為什麼仍沒懷疑是敘里奧在幫忙？',o:['爸爸先入為主，以為是自己效率變高，加上敘里奧掩飾得很好','爸爸早就知道，只是假裝不知道','爸爸以為是媽媽晚上在看書','爸爸認為油燈壞掉了'],w:'推論題要找文中線索：爸爸已經認定「自己還沒老」，就不會往兒子身上想。',e:'第7段「你爸爸還沒老呢」＋第9段「幸好爸爸沒多說什麼」'},
+ {lv:'推論',q:'被爸爸責備時，敘里奧為什麼「把真相吞回去，不做辯解」？',o:['為了能繼續助爸爸一臂之力','因為他害怕爸爸打他','因為他覺得自己真的在偷懶','因為媽媽叫他不要說'],w:'一說出來，爸爸一定不准他再抄寫，就不能幫忙了。',e:'第12段：「但為了助爸爸一臂之力，他硬是把真相吞回去，不做辯解。」'},
+ {lv:'推論',q:'敘里奧知道「非停止不可」，為什麼還是停不下來？',o:['覺得不幫忙就像偷用了家裡一個銅幣，內心煎熬','因為抄寫可以讓他變得更聰明','因為爸爸偷偷要求他繼續','因為他想存錢買新書包'],w:'停止抄寫，家裡每天就少一個銅幣的收入，他會有罪惡感。',e:'第13段：「覺得不幫忙，就好像偷用了一個銅幣，受內心煎熬，無法停息。」'},
+ {lv:'推論',q:'哪一句最能具體寫出爸爸「發現真相」時的心情？',o:['看著在紙上不停滑動的筆尖，頓時恍然，胸中充滿了無限的懊悔和慈愛','你最近行為反常，和從前判若兩人','以前他是個用功的好孩子，現在完全變了','奇怪！近來燈油突然用多了'],w:'「懊悔」是後悔誤會兒子，「慈愛」是心疼兒子。其他選項是誤會時說的話。',e:'第16段'},
+ {lv:'評鑑',q:'下列何者最能說明本課的主旨？',o:['父子間互相關愛、彼此體諒的深厚親情','勤勞與節儉才能讓家裡變有錢','為了好成績熬夜念書是錯誤的','誤會是殘酷的考驗，會改變人的一生'],w:'敘里奧體諒爸爸辛苦，爸爸重視、心疼兒子，主題是「愛」。（隨堂卷考題）',e:'全文；課本主旨：孩子也能體諒父母辛勞，盡一己之力。'},
+ {lv:'評鑑',q:'爸爸對敘里奧的態度，從開始到最後的變化是？',o:['寄予厚望 → 責備 → 失望 → 懊悔','失望 → 責備 → 寄予厚望 → 懊悔','責備 → 懊悔 → 失望 → 寄予厚望','寄予厚望 → 懊悔 → 責備 → 失望'],w:'先要他專心學習，然後因打瞌睡責備、覺得他變了而失望，最後發現真相而懊悔。',e:'第1、11、14、16段'},
+ {lv:'評鑑',q:'根據課文，下列敘述何者正確？',o:['爸爸最後發現自己誤會了敘里奧，心裡感到懊悔','爸爸是雜誌社員工，在鐵路局兼差','敘里奧偷用了家裡一枚銅幣，內心煎熬','敘里奧因為熬夜念書，寫作業時打瞌睡'],w:'敘里奧沒有真的偷錢，只是「覺得好像」偷用；他是熬夜「抄寫」不是熬夜念書。（隨堂卷考題）',e:'第13、16段'},
+ {lv:'評鑑',q:'作者用「一頭白髮靠在床沿上……正在酣睡」結尾，最主要的好處是？',o:['用視覺摹寫留下清楚畫面，讓人感受父愛、印象深刻','用誇飾法說明爸爸頭髮很多','交代爸爸隔天還要上班','說明敘里奧以後不再抄寫了'],w:'這就是本課學習重點「摹寫畫面的結尾」：不用說「爸爸很愛他」，讀者看到畫面就懂了。',e:'第19段；課本加油小站「摹寫畫面的結尾」'},
+ {lv:'評鑑',q:'父子之間的誤會，最主要是怎麼造成的？',o:['只看到表面，沒有深入了解原因、好好溝通','因為家裡太窮，買不起燈油','因為敘里奧真的不愛念書','因為媽媽沒有告訴爸爸真相'],w:'爸爸只看到「打瞌睡」就認定兒子偷懶；敘里奧也選擇不說。這是課本「想一想」的重點。',e:'課本第125頁提問：父子倆的誤會是怎麼造成的？'}
+],
+m2:[
+ {c:'深夜，姊姊怕吵醒剛睡著的小寶寶，踮著腳尖、輕輕的走進房間，連呼吸都放慢了。',q:'最適合用哪個詞語形容姊姊？',o:['躡手躡腳','氣喘吁吁','情不自禁','渾身無力'],w:'關鍵是「輕輕的、不敢出聲」→ 躡手躡腳。'},
+ {c:'以前上課總愛搗蛋的阿凱，這學期每天準時交作業，還主動幫同學，大家都說他像換了一個人。',q:'最適合用哪個成語？',o:['判若兩人','固執己見','疼愛有加','叫苦連天'],w:'同一個人前後完全不同 → 判若兩人。'},
+ {c:'大家都說這條路正在施工過不去，阿強卻堅持非走這條不可，誰勸都不聽。',q:'最適合用哪個成語？',o:['固執己見','情不自禁','躡手躡腳','心如刀割'],w:'堅持己見、不肯變通 → 固執己見。'},
+ {c:'運動會上，廣播播出小美最喜歡的歌，她忍不住跟著哼唱，還扭動起身體。',q:'最適合用哪個成語？',o:['情不自禁','固執己見','判若兩人','氣喘吁吁'],w:'「忍不住」、控制不了自己 → 情不自禁。'},
+ {c:'搬家那天，鄰居陳叔叔主動來幫我們扛箱子，讓我們很快就搬完了。',q:'「陳叔叔助我們＿＿＿＿」，空格最適合填入？',o:['一臂之力','叫苦連天','心如刀割','年事已高'],w:'從旁給予幫助 → 助人一臂之力。'},
+ {c:'看到受傷的小狗縮在角落發抖，小芳難過得眼淚掉下來，心裡好痛好痛。',q:'最適合用哪個成語？',o:['心如刀割','渾身無力','氣喘吁吁','躡手躡腳'],w:'內心非常痛苦 → 心如刀割（是心痛，不是身體痛）。'},
+ {c:'爺爺一口氣爬了一百多階樓梯，停下來大口大口的喘氣，說不出話來。',q:'最適合用哪個詞語？',o:['氣喘吁吁','長吁短嘆','渾身無力','叫苦連天'],w:'「大聲喘氣」→ 氣喘吁吁。「長吁短嘆」是憂愁嘆氣，意思不同。'},
+ {c:'工廠的工人每天加班到深夜，累得一直抱怨「好累喔！快撐不下去了！」',q:'最適合用哪個成語？',o:['叫苦連天','情不自禁','固執己見','判若兩人'],w:'不斷喊苦 → 叫苦連天。'},
+ {c:'媽媽為了養家，白天上班、晚上打工；儘管生活＿＿＿＿，她仍然把孩子照顧得很好。',q:'空格最適合填入？',o:['拮据','疲憊','酣睡','徒然'],w:'形容「經濟困難」→ 拮据。'},
+ {c:'雨已經停了，你現在才急著把傘送來，也是＿＿＿＿。',q:'空格最適合填入？',o:['徒然','突然','當然','仍然'],w:'「徒然」＝白費、沒有用。小心不要跟「突然」搞混。'},
+ {q:'【辨析】下列哪一句「成語使用最恰當」？',o:['王伯伯七十歲了，跑馬拉松還不輸年輕人，真是寶刀未老','王伯伯七十歲了，跑馬拉松還不輸年輕人，真是年事已高','他考試失利，跑完操場後氣喘吁吁的嘆氣說好難過','弟弟情不自禁的乖乖把青菜吃完了'],w:'「年事已高」只說年紀大；誇老人家仍很厲害要用「寶刀未老」。'},
+ {q:'【辨析】下列哪一句「長吁短嘆」用得正確？',o:['考試沒考好，哥哥整晚長吁短嘆，悶悶不樂','跑完一千公尺，哥哥累得長吁短嘆','聽到好笑的笑話，哥哥長吁短嘆','哥哥長吁短嘆的跑進教室'],w:'長吁短嘆＝一直嘆氣、很憂愁；跑步喘氣要用「氣喘吁吁」。'}
+],
+m3:[
+ {q:'下列哪一句「沒有」語病？',o:['敘里奧一面抄寫，一面側耳細聽動靜。','為了增加收入，所以爸爸兼職抄寫訂單。','只要你肯努力，才會成功。','雖然生活拮据，而且爸爸仍疼愛子女。'],w:'「為了」不必配「所以」；「只要」配「就」；「雖然」配「但是」。',e:'關聯詞誤用'},
+ {q:'下列哪一句「有」語意重複的毛病？',o:['那一夜，爸爸大約抄了一百張左右的訂單。','敘里奧趴在作業本上睡熟了。','媽媽看著消瘦的敘里奧，十分擔心。','爸爸含著淚，親吻兒子的臉。'],w:'「大約」和「左右」意思相同，只能留一個。',e:'語意重複'},
+ {q:'下列哪一句「有」語病（缺少主詞）？',o:['透過這個故事，讓我明白了親情的可貴。','這個故事讓我明白了親情的可貴。','讀了這個故事，我明白了親情的可貴。','我從這個故事明白了親情的可貴。'],w:'「透過……讓我……」誰讓我？主詞不見了。刪掉「透過」或「讓」就好。',e:'成分殘缺'},
+ {q:'下列哪一句「有」搭配不當的問題？',o:['敘里奧越來越消瘦，臉色也越來越提高。','敘里奧越來越消瘦，臉色也越來越蒼白。','爸爸的工作效率提高了。','敘里奧的成績退步了。'],w:'「臉色」不能「提高」，應該說臉色越來越蒼白。',e:'搭配不當'},
+ {q:'下列哪一句的關聯詞「最正確」？',o:['爸爸不但沒有責怪他，反而緊緊抱住他。','爸爸不但沒有責怪他，反而敘里奧被緊緊抱住。','爸爸雖然沒有責怪他，所以緊緊抱住他。','爸爸因為沒有責怪他，但是緊緊抱住他。'],w:'「不但……反而……」前後主詞要一致（都是爸爸）；「雖然」不配「所以」。',e:'結構不對稱'},
+ {c:'＿＿敘里奧每天都很疲倦，＿＿他還是每晚起床抄寫。',q:'空格依序填入哪一組最恰當？',o:['雖然……但是','因為……所以','只要……就','不但……而且'],w:'「很疲倦」和「還是抄寫」意思相反 → 轉折，用「雖然……但是」。',e:'轉折複句'},
+ {c:'＿＿增加收入，最近爸爸兼職替雜誌社抄寫訂單。',q:'空格最適合填入？',o:['為了','因為','雖然','只要'],w:'後面的「兼職」是為了達到「增加收入」的目的 → 目的複句「為了」。',e:'目的複句'},
+ {q:'下列哪一句「前後意思矛盾」？',o:['敘里奧每晚都沒睡好，所以精神飽滿的複習功課。','敘里奧每晚都沒睡好，所以複習功課時常打瞌睡。','當爸爸看見筆尖，才明白了真相。','只要爸爸能再愛我，我一定好好用功。'],w:'沒睡好卻「精神飽滿」，因果說不通。',e:'語意矛盾'}
+],
+m4:[
+ {q:'「不小心把一本書碰落到地，發出『啪』的聲響」使用了哪一種修辭？',o:['摹寫（聽覺）','摹寫（視覺）','譬喻','誇飾'],w:'把耳朵聽到的聲音寫出來 → 聽覺摹寫。'},
+ {q:'「他看見一頭白髮靠在床沿上」使用了哪一種修辭？',o:['摹寫（視覺）','摹寫（觸覺）','轉化','類疊'],w:'寫眼睛看到的顏色、樣子 → 視覺摹寫。'},
+ {q:'「他硬是把真相吞回去」使用了哪一種修辭？',o:['轉化（擬虛為實）','譬喻（明喻）','摹寫（味覺）','設問'],w:'「真相」是看不見的抽象東西，卻寫成可以「吞」的具體東西 → 擬虛為實。'},
+ {q:'「覺得不幫忙，就好像偷用了一個銅幣」使用了哪一種修辭？',o:['譬喻（明喻）','轉化','誇飾','摹寫'],w:'有喻詞「好像」，把「不幫忙」比作「偷用銅幣」→ 明喻。'},
+ {q:'「爸爸！原諒我！原諒我！」使用了哪一種修辭？',o:['類疊','譬喻','設問','摹寫'],w:'同一句話重複出現 → 類疊（疊句），強調急切。'},
+ {q:'下列哪一句使用了「嗅覺摹寫」？',o:['走進倉庫，一股潮溼的霉味撲鼻而來。','咖啡在口中化開，苦苦的又帶點甜。','雨珠滴答滴答的落在屋頂上。','我踩在灼熱的沙灘上。'],w:'鼻子聞到的氣味 → 嗅覺。其他依序是味覺、聽覺、觸覺。'},
+ {q:'下列哪一句使用了「觸覺摹寫」？',o:['冰涼的海水一陣陣拍打著我的腳踝。','媽媽穿著一件鮮紅色的外套。','炸雞的香味飄滿整條街。','檸檬酸得我瞇起了眼睛。'],w:'身體感受到的冷熱 → 觸覺。'},
+ {q:'「我全明白了！孩子，是我對不起你呀！」這句主要表達爸爸的什麼情緒？',o:['懊悔、心疼','生氣、失望','驚喜、得意','害怕、緊張'],w:'這是感嘆句，「對不起你呀」表現強烈的懊悔。'}
+]
+};
+
+const OPEN1=[
+ {q:'敘里奧是個怎麼樣的孩子？請從文中找兩個理由。',a:'孝順體貼的孩子。①爸爸年紀大、很疲累，他主動想幫忙抄寫，減輕負擔。②為了助爸爸一臂之力，即使被誤會、被責罵也不辯解。'},
+ {q:'敘里奧的爸爸是個怎麼樣的人？請從文中找理由。',a:'①疼愛孩子：生活拮据仍疼愛有加，發現真相後含淚把兒子抱上床。②重視課業、很嚴格：認為學業比訂單重要；兒子打瞌睡就嚴厲責備。'},
+ {q:'媽媽和爸爸看到日漸消瘦的敘里奧，態度有什麼不同？',a:'媽媽十分擔心他的身體；爸爸卻因為他表現不如以往而生氣、冷淡，說他「完全變了」。'},
+ {q:'如果你被家人誤會了，你會怎麼做？（請用「事件、感受、需求」說說看）',a:'參考：先讓自己冷靜，再找時間好好說。事件：「昨天我晚回家是因為幫老師整理教室。」感受：「被罵的時候我覺得很委屈。」需求：「希望下次可以先聽我說原因。」'}
+];
+const OPEN3=[
+ {q:'原句：「透過這次誤會，使爸爸了解了敘里奧的用心。」',a:'問題：成分殘缺（缺主詞）。\n改寫：「這次誤會使爸爸了解了敘里奧的用心。」或「透過這次誤會，爸爸了解了敘里奧的用心。」'},
+ {q:'原句：「為了不讓爸爸太累，所以敘里奧偷偷幫忙抄寫。」',a:'問題：關聯詞誤用，「為了」不需要配「所以」。\n改寫：「為了不讓爸爸太累，敘里奧偷偷幫忙抄寫。」'},
+ {q:'原句：「爸爸昨晚大概工作了三小時左右。」',a:'問題：語意重複，「大概」和「左右」意思一樣。\n改寫：「爸爸昨晚大概工作了三小時。」'},
+ {q:'原句：「只要爸爸能再愛我，我才會好好用功。」',a:'問題：關聯詞搭配錯誤，「只要」應配「就／一定」。\n改寫：「只要爸爸能再愛我，我一定好好用功。」'}
+];
+const OPEN4=[
+ {q:'「爸爸看著在紙上不停滑動的筆尖，頓時恍然。」作者為什麼特別寫「筆尖」？',a:'畫面：深夜燈下，兒子的筆尖一直在紙上移動。\n情緒：爸爸突然明白一切，又心疼又後悔。\n強調：不用說明，一個「筆尖」的畫面就讓真相揭曉，比直接說「爸爸發現了」更有震撼力。'},
+ {q:'「敘里奧聽了，心如刀割。」除了字面意思，還表達了什麼？',a:'修辭：譬喻（把心痛比作刀割）。\n情緒：被最愛的爸爸說「完全變了」，又不能解釋，委屈痛苦到了極點。\n強調：敘里奧為了家人默默犧牲的辛酸。'},
+ {q:'結尾「一頭白髮靠在床沿上……正在酣睡」，畫面和情緒是什麼？',a:'畫面：早晨，滿頭白髮的爸爸趴在床邊，額頭貼著兒子胸口睡著了。\n情緒：溫暖、感動，也有一點心酸（爸爸年老又辛苦）。\n強調：父子誤會解開，親情重新連結。'}
+];
+const WRITE=[
+ {id:'w1',t:'A｜造句：為了……',ex:'例：為了避免蚊蟲孳生，我們要定期清理積水的容器。'},
+ {id:'w2',t:'A｜造句：當……才……',ex:'例：當妹妹看到媽媽傷心落淚，才驚覺自己說錯了話。'},
+ {id:'w3',t:'A｜造句：只要……一定……',ex:'例：只要阿姨到國外出差，就一定會買伴手禮給我們。'},
+ {id:'w4',t:'B｜仿寫：「無限的懊悔和慈愛」',ex:'例：無盡的關懷和包容／無比的歡笑和喜悅\n你的：＿＿的＿＿和＿＿'},
+ {id:'w5',t:'B｜仿寫：「心裡既歡喜又有些恐懼」',ex:'例：心中既期待又有些不安\n你的：＿＿既＿＿又有些＿＿'},
+ {id:'w6',t:'C｜摹寫畫面的結尾：把平淡的句子變成畫面',ex:'原句：「最後，媽媽太累了，就睡著了。」\n提示：她在哪裡睡？看得到什麼？聽得到什麼？\n參考：「夜深了，客廳只剩電視微弱的光，媽媽歪著頭靠在沙發上，手裡還握著我的作業簿，發出輕輕的鼾聲。」'}
+];
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),1500)}
+function burst(x,y,ok){const em=ok?['🌟','🎉','✨','💖']:['💪','🤔'];for(let i=0;i<(ok?5:2);i++){const s=document.createElement('span');s.className='burst';s.textContent=em[i%em.length];s.style.left=(x+(Math.random()*80-40))+'px';s.style.top=(y-10)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),1000)}}
+const LVC={'表層':'var(--mint)','推論':'var(--orange)','評鑑':'var(--grape)'};
+const MODC={wq:'var(--mint)',m1:'var(--sky)',m2:'var(--orange)',m3:'var(--grape)',m4:'var(--lime)'};
+const MODN={wq:'🔤 字音字形',m1:'🔍 閱讀理解',m2:'🧩 成語情境',m3:'🩺 語病句型',m4:'🎨 修辭'};
+const OK_MSG=['答對了！你好棒 🌟','完全正確 🎉','筆筆幫你拍拍手 👏','厲害喔 ✨'];
+const NO_MSG=['再看一下證據喔 🔍','差一點點，看看解析 💪','沒關係，錯題本幫你記住了 📕'];
+
+/* ---------- quiz renderer ---------- */
+function qCard(key,i,num,host,onDone){
+  const d=Q[key][i]; const id=key+':'+i;
+  const el=document.createElement('div'); el.className='q'; el.style.setProperty('--qc',MODC[key]);
+  const lv=d.lv?`<span class="lv" style="background:${LVC[d.lv]}">${d.lv}</span>`:'';
+  const tag=d.e&&key==='m3'?`<span class="lv" style="background:var(--grape)">語病</span>`:'';
+  el.innerHTML=`<div class="qh"><span class="num">${num}</span>${esc(d.q)}${lv}</div>${d.c?`<div class="ctx">📍 ${esc(d.c)}</div>`:''}<div class="opts ${d.o.every(o=>o.length<14)?'two':''}"></div><div class="fb"></div>`;
+  const box=el.querySelector('.opts'), fb=el.querySelector('.fb');
+  const opts=shuffle(d.o.map((t,k)=>({t,k})));
+  opts.forEach((o,n)=>{const b=document.createElement('button');b.className='opt';b.textContent='ABCD'[n]+'. '+o.t;b.dataset.k=o.k;
+    b.onclick=ev=>{
+      const ok=o.k===0;
+      box.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.k===0)x.classList.add('ok')});
+      if(!ok)b.classList.add('no');
+      el.classList.add(ok?'right':'wrong');
+      fb.innerHTML=`<b style="color:${ok?'var(--good)':'var(--bad)'}">${ok?'✅ '+OK_MSG[Math.floor(Math.random()*OK_MSG.length)]:'❌ '+NO_MSG[Math.floor(Math.random()*NO_MSG.length)]}</b><div>💡 ${esc(d.w)}</div>${d.e?`<div class="ev">📌 ${key==='m3'?'語病類型':'證據'}：${esc(d.e)}</div>`:''}`;
+      fb.classList.add('show');
+      store.ans[id]=ok; if(ok)delete store.wrong[id]; else store.wrong[id]=1; save();
+      burst(ev.clientX,ev.clientY,ok); renderProgress(); if(onDone)onDone();
+    };
+    box.appendChild(b)});
+  host.appendChild(el);
+}
+function renderQuiz(key,hostId){
+  const host=document.getElementById(hostId); host.innerHTML='';
+  const sc=document.createElement('div'); sc.className='score';
+  const n=Q[key].length;
+  sc.innerHTML=`<b>${MODN[key]}</b><div class="bar"><i></i></div><span class="st"></span><button class="btn ghost" style="--bc:${MODC[key]};padding:6px 14px;font-size:.9rem">🔄 重新作答</button>`;
+  host.appendChild(sc);
+  const upd=()=>{let a=0,r=0;for(let i=0;i<n;i++){const v=store.ans[key+':'+i];if(v!==undefined){a++;if(v)r++}}
+    const done=host.querySelectorAll('.q.right,.q.wrong').length;
+    let rr=host.querySelectorAll('.q.right').length;
+    sc.querySelector('.st').textContent=`這回：答對 ${rr} / 已答 ${done} / 共 ${n} 題`;
+    sc.querySelector('.bar i').style.width=(done/n*100)+'%';
+    if(done===n){toast(rr===n?'🏆 全對！太厲害了！':`完成！答對 ${rr} 題，錯的去錯題本複習吧`)}};
+  sc.querySelector('button').onclick=()=>{renderQuiz(key,hostId);window.scrollTo({top:host.offsetTop-80,behavior:'smooth'})};
+  Q[key].forEach((_,i)=>qCard(key,i,i+1,host,upd)); upd();
+}
+function renderOpen(list,hostId,color){
+  const h=document.getElementById(hostId);
+  h.innerHTML=list.map((o,i)=>`<div class="q" style="--qc:${color}"><div class="qh"><span class="num">${i+1}</span>${esc(o.q)}</div>
+   <textarea data-k="${hostId+i}" placeholder="先自己寫寫看…"></textarea>
+   <details><summary>👀 看參考答案</summary><div style="white-space:pre-line">${esc(o.a)}</div></details></div>`).join('');
+  bindTA(h);
+}
+function bindTA(h){h.querySelectorAll('textarea').forEach(t=>{t.value=store.txt[t.dataset.k]||'';const c=t.parentElement.querySelector('.cnt');
+  const f=()=>{store.txt[t.dataset.k]=t.value;save();if(c)c.textContent='目前 '+t.value.replace(/\s/g,'').length+' 字'};t.oninput=f;if(c)f()})}
+
+/* ---------- static sections ---------- */
+$('#paras').innerHTML=PARAS.map(p=>`<div class="para" style="--pc2:${p.c}"><div class="tag">${p.t}　<span style="color:var(--soft);font-weight:700">${p.p}</span></div><div>${p.s}</div><details><summary>🤔 想一想：${esc(p.q)}</summary>${esc(p.a)}</details></div>`).join('');
+$('#wcards').innerHTML=WORDS.map(w=>`<div class="wcard" onclick="this.classList.toggle('flip')"><div class="front"><div class="ch">${w[0]}</div><div class="zy">${w[1]}</div><div style="font-size:.8rem;color:var(--soft)">點我翻面 👆</div></div><div class="back"><b style="font-size:1.4rem;color:var(--mint)">${w[0]}</b> ${w[1]}<br>📐 ${w[2]}<br>✏️ ${w[3]}<br>⚠️ ${w[4]}</div></div>`).join('');
+$('#vocab').innerHTML+=VOCAB.map(v=>`<tr><td><b>${v[0]}</b></td><td>${v[1]}</td></tr>`).join('');
+renderOpen(OPEN1,'open1','var(--grape)');
+renderOpen(OPEN3,'open3','var(--pink)');
+renderOpen(OPEN4,'open4','#e0a800');
+$('#write').innerHTML=WRITE.map((w,i)=>`<div class="q" style="--qc:var(--pink)"><div class="qh"><span class="num">${i+1}</span>${esc(w.t)}</div><div class="ctx" style="white-space:pre-line">${esc(w.ex)}</div><textarea data-k="${w.id}" placeholder="寫在這裡…加一種修辭會更棒！"></textarea></div>`).join('')+`
+<div class="card" style="--cc:var(--orange)">
+ <h2>📝 D｜短文寫作（150～250 字）</h2>
+ <p class="big">題目：〈一次被誤會的經驗〉</p>
+ <div class="scaf">提示：
+① 第一段：說明發生了什麼事（誰誤會了你？為什麼？）
+② 第二段：寫出你當下的感受——用五感描寫，例如心跳聲、臉發燙
+③ 第三段：寫出心情轉折，怎麼解開誤會？你學到什麼？
+④ 結尾：學課文，用一個「畫面」收尾，不要只寫「我很感動」！</div>
+ <textarea data-k="essay" style="min-height:240px;margin-top:12px" placeholder="開始寫作吧！"></textarea>
+ <div class="cnt" style="text-align:right;font-weight:900;color:var(--pink)"></div>
+ <details><summary>📊 自我檢查表（寫完打勾）</summary>
+  <p>☐ <b>內容</b>：有具體的事件和細節，有寫出感受<br>☐ <b>結構</b>：有開始→經過→轉折→結尾<br>☐ <b>語言</b>：至少用了一種修辭（摹寫／譬喻／轉化）<br>☐ <b>結尾</b>：用畫面收尾<br>☐ <b>檢查</b>：沒有錯字、關聯詞配對正確</p>
+  <table><tr><th>向度</th><th>3分（優）</th><th>2分（良）</th><th>1分（加油）</th></tr>
+  <tr><td>內容</td><td>具體，有細節與感受</td><td>完整但平淡</td><td>空洞或離題</td></tr>
+  <tr><td>結構</td><td>有起承轉合</td><td>結構尚可</td><td>缺乏組織</td></tr>
+  <tr><td>語言</td><td>用詞精準，有修辭</td><td>通順但平淡</td><td>語病多</td></tr>
+  <tr><td>書寫</td><td>整齊、標點正確</td><td>尚整齊</td><td>潦草難辨</td></tr></table>
+ </details>
+ <details><summary>🌟 參考範文片段（看完再自己寫）</summary>
+  <p>那天放學，我比平常晚了半小時到家。門一打開，媽媽板著臉說：「又跑去哪裡玩了？」我的臉一下子燙了起來，心裡像塞了一團溼答答的棉花，悶得說不出話。……其實，我是留下來幫老師搬新到的圖書。晚餐時，我鼓起勇氣，把事情慢慢說清楚。媽媽聽完，放下筷子，輕輕摸了摸我的頭。那天晚上，桌上多了一盤我最愛的炒蛋，熱氣在燈光下慢慢的飄起來。</p>
+ </details>
+</div>`;
+bindTA($('#write'));
+
+/* ---------- progress ---------- */
+function renderProgress(){
+  $('#progress').innerHTML=['wq','m1','m2','m3','m4'].map(k=>{const n=Q[k].length;let r=0,a=0;for(let i=0;i<n;i++){const v=store.ans[k+':'+i];if(v!==undefined){a++;if(v)r++}}
+   const stars=r===n?'⭐⭐⭐':r>=n*.7?'⭐⭐':a>0?'⭐':'';
+   const tab=k==='wq'?'words':k;
+   return `<div class="mod" style="--mc:${MODC[k]}" onclick="go('${tab}')"><div class="ic">${MODN[k].split(' ')[0]}</div><div class="mb"><b>${MODN[k].split(' ')[1]}</b> ${stars}<br><small>答對 ${r} / ${n}</small><div class="bar"><i style="width:${r/n*100}%"></i></div></div></div>`}).join('')+
+   `<div class="mod" style="--mc:var(--bad)" onclick="go('wrong')"><div class="ic">📕</div><div class="mb"><b>錯題本</b><br><small>還有 ${Object.keys(store.wrong).length} 題待複習</small></div></div>`;
+}
+function startMix(){
+  const all=[];['wq','m1','m2','m3','m4'].forEach(k=>Q[k].forEach((_,i)=>all.push([k,i])));
+  const pick=shuffle(all).slice(0,10); const h=$('#mix'); h.innerHTML='<h3 style="margin-top:16px">🎲 綜合測驗（10 題）</h3>';
+  let done=0,right=0; pick.forEach(([k,i],n)=>qCard(k,i,n+1,h,()=>{done=h.querySelectorAll('.q.right,.q.wrong').length;right=h.querySelectorAll('.q.right').length;if(done===10)toast(`綜合測驗完成：${right} / 10 ${right>=9?'🏆':right>=7?'👍':'💪'}`)}));
+}
+function renderWrong(){
+  const h=$('#qwrong'); h.innerHTML=''; const ks=Object.keys(store.wrong);
+  if(!ks.length){h.innerHTML='<div class="card" style="--cc:var(--good);text-align:center"><div style="font-size:3rem">🎉</div><b class="big">錯題本是空的！</b><br>去做題目，或是你已經全部搞懂了！</div>';return}
+  ks.forEach((id,n)=>{const [k,i]=id.split(':');if(Q[k]&&Q[k][+i])qCard(k,+i,n+1,h,null)});
+}
+function clearWrong(){store.wrong={};save();renderWrong();renderProgress();toast('錯題本清空囉 🧹')}
+
+/* ---------- tabs ---------- */
+function go(t){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===t));
+  if(t==='wrong')renderWrong(); if(t==='home')renderProgress();
+  window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>go(b.dataset.tab));
+
+renderQuiz('wq','qwq'); renderQuiz('m1','qm1'); renderQuiz('m2','qm2'); renderQuiz('m3','qm3'); renderQuiz('m4','qm4');
+renderProgress();
+</script>
+</body>
+</html>
